@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talabia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f7fa,#0d1220);--surface:light-dark(#ffffff,#161c2c);--ink:light-dark(#14213d,#e9edf5);--soft:light-dark(#5b6577,#a3acbd);--line:light-dark(#e3e7ee,#283149);--tint:light-dark(#f0f3f7,#1e2638);
+--navy:light-dark(#14213d,#e9edf5);--navyInk:light-dark(#ffffff,#0d1220);
+--brand:light-dark(#0b7a40,#3fcf7e);--brandDark:light-dark(#0a6b39,#6ee7a5);--brandInk:light-dark(#ffffff,#07210f);--brandSoft:light-dark(#e8f5ee,#12301f);
+--warn:light-dark(#fff6e0,#3a2c05);--warnInk:light-dark(#7a4b00,#ffd88a);
+--ok:light-dark(#0b7a40,#4ade80);--okSoft:light-dark(#e8f5ee,#123222);--bad:light-dark(#c62828,#f87171);--badSoft:light-dark(#fdecec,#3a1414);--wa:light-dark(#0b7a40,#3fcf7e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Arabic",Inter,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+html[lang=fr] body,html[lang=en] body{font-family:Inter,"IBM Plex Sans Arabic",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--brand)}
+textarea{resize:vertical;min-height:70px}
+:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+button{cursor:pointer;border:0;border-radius:12px;min-height:46px;padding:0 16px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn{background:var(--brand);color:var(--brandInk)}
+.ghost{background:var(--surface);border:1px solid var(--line);color:var(--navy)}
+.danger{background:var(--surface);color:var(--bad);border:1px solid var(--line)}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+[hidden]{display:none!important}
+svg.i{width:20px;height:20px;flex:none}
+.app{max-width:560px;margin:0 auto;min-height:100vh;background:var(--bg);padding-bottom:84px}
+@media(min-width:600px){body{background:light-dark(#eceef2,#0a0c10)}.app{border-inline:1px solid var(--line)}}
+.top{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;min-height:60px}
+.store{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.slogo{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;overflow:hidden;color:var(--navy);flex:none}
+.slogo img{width:100%;height:100%;object-fit:cover}
+.slogo svg{width:22px;height:22px}
+.topend{display:flex;align-items:center;gap:6px}
+.lang select{width:auto;min-height:38px;padding:4px 10px;border-radius:10px;font-size:14px;font-weight:600;background:var(--tint);border-color:transparent}
+.iconbtn{width:40px;min-height:40px;padding:0;background:var(--tint);border-radius:10px;color:var(--ink);text-decoration:none;display:grid;place-items:center}
+.trial{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--warn);color:var(--warnInk);padding:8px 14px;font-size:14px;font-weight:600;border-bottom:1px solid var(--line)}
+.trial button{min-height:34px;padding:0 12px;font-size:13px;background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.page{padding:16px 14px}
+.page h1{margin:0;font-size:24px;color:var(--navy)}
+.sub{color:var(--soft);font-size:14px;margin:2px 0 0}
+.chip{display:inline-block;background:var(--tint);color:var(--soft);font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;margin-top:4px}
+.sharebar{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 12px;margin-bottom:16px}
+[dir=rtl] .sharebar{padding:8px 12px 8px 8px}
+.sharebar code{flex:1;font:600 14px/1.3 Inter,monospace;direction:ltr;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sharebar button{min-height:36px;padding:0 12px;font-size:13.5px}
+.headrow{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.empty{text-align:center;padding:30px 16px}
+.empty .ic{width:56px;height:56px;border-radius:50%;background:var(--tint);display:grid;place-items:center;margin:0 auto 10px;color:var(--navy)}
+.empty p{color:var(--soft);margin:0 0 16px;font-size:15px}
+.plist{display:flex;flex-direction:column;gap:8px}
+.pitem{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px}
+.thumb{width:56px;height:56px;border-radius:10px;background:var(--tint);overflow:hidden;display:grid;place-items:center;color:var(--soft)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.pitem h3{margin:0;font-size:15px;font-weight:600;line-height:1.3}
+.pitem .meta{font-size:13.5px;color:var(--soft)}
+.pitem .meta b{color:var(--ink)}
+.acts{display:flex;align-items:center;gap:8px}
+.acts .ed{width:38px;min-height:38px;padding:0;background:var(--tint)}
+.sw{position:relative;width:44px;height:26px;min-height:0;border-radius:99px;background:#d1d5db;padding:0;flex:none}
+.sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw[aria-checked=true]{background:var(--ok)}
+.sw[aria-checked=true]::after{transform:translateX(18px)}
+[dir=rtl] .sw[aria-checked=true]::after{transform:translateX(-18px)}
+.pill{font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:99px;background:var(--okSoft);color:var(--ok)}
+.pill.out{background:var(--badSoft);color:var(--bad)}
+.catadd{display:flex;gap:8px;margin-bottom:12px}
+.catadd button{flex:none}
+.clist{display:flex;flex-direction:column}
+.crow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 4px;border-bottom:1px solid var(--line)}
+.crow:last-child{border-bottom:0}
+.crow span{color:var(--soft);font-size:13.5px}
+.crow button{min-height:36px;padding:0 10px;font-size:13px}
+.field{margin-bottom:14px}
+.hint{font-size:13px;color:var(--soft);margin:6px 0 0}
+.prefix{display:flex;align-items:stretch;direction:ltr}
+.prefix span{display:flex;align-items:center;padding:0 10px;background:var(--tint);border:1px solid var(--line);border-inline-end:0;border-radius:12px 0 0 12px;color:var(--soft);font-size:14px}
+.prefix input{border-radius:0 12px 12px 0}
+.logoup{display:flex;align-items:center;gap:12px}
+.logoup .slogo{width:64px;height:64px;border-radius:14px}
+.logoup label.ghost{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;cursor:pointer;margin:0;font-size:14px}
+.logoup input{display:none}
+.tabbar{position:fixed;bottom:0;inset-inline:0;max-width:560px;margin:0 auto;z-index:12;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar button,.tabbar a{background:transparent;border-radius:0;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:500;color:var(--soft);text-decoration:none}
+.tabbar [aria-selected=true]{color:var(--navy);font-weight:700;box-shadow:inset 0 3px 0 var(--navy)}
+/* shop */
+.searchrow{display:flex;gap:8px;padding:12px 14px 4px}
+.searchrow input{flex:1}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 14px 4px;scrollbar-width:none}
+.chips button{flex:none;min-height:36px;padding:0 14px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:14px;color:var(--soft)}
+.chips button[aria-pressed=true]{background:var(--navy);color:var(--navyInk);border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px 14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.card .pic{aspect-ratio:1/1;border-radius:10px;background:var(--tint);overflow:hidden;display:grid;place-items:center;color:var(--soft);position:relative}
+.card .pic img{width:100%;height:100%;object-fit:contain;background:#fff}
+.card .tag{position:absolute;top:6px;inset-inline-start:6px}
+.card h3{margin:0;font-size:14.5px;font-weight:600;line-height:1.35;min-height:2.7em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .pr{color:var(--navy);font:700 17px/1.2 Inter,"IBM Plex Sans Arabic",sans-serif}
+.card .pr small{font:500 12px "IBM Plex Sans Arabic",Inter,sans-serif;color:var(--soft)}
+.card .row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto}
+.wai{width:34px;height:34px;display:grid;place-items:center;color:var(--wa);flex:none;border-radius:50%}
+.wai svg{width:24px;height:24px}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:99px;padding:2px}
+.qty button{width:36px;height:36px;min-height:0;padding:0;border-radius:50%;font-size:18px;line-height:1}
+.qty .p{background:var(--brand);color:var(--brandInk)}
+.qty .m{background:var(--tint);color:var(--ink)}
+.qty button:disabled{opacity:.35;cursor:default}
+.qty input{width:30px;border:0;padding:0;text-align:center;font:600 15px Inter,sans-serif;background:transparent}
+.soldout{font-size:13px;color:var(--bad);font-weight:600;text-align:center;padding:7px 0}
+.contact{margin:16px 14px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.contact h3{margin:0 0 8px;font-size:16px}
+.contact a{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:600;direction:ltr;justify-content:flex-end}
+.contact a svg{width:26px;height:26px;color:var(--wa)}
+.foot{text-align:center;color:var(--soft);font-size:12.5px;padding:8px 14px 20px}
+.cartbar{position:fixed;bottom:0;inset-inline:0;max-width:560px;margin:0 auto;z-index:12;background:var(--surface);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.cartrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cartbar b{font:700 18px/1.2 Inter,"IBM Plex Sans Arabic",sans-serif;display:block}
+.cartbar .cnt{font-size:13px;color:var(--soft)}
+.prog{font-size:12.5px;color:var(--soft);margin-bottom:8px}
+.prog .b{height:5px;border-radius:9px;background:var(--tint);margin-top:4px;overflow:hidden}
+.prog .b i{display:block;height:100%;background:var(--navy)}
+.prog.done .b i{background:var(--wa)}
+.wa{background:var(--wa);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border-radius:12px;min-height:48px;padding:0 18px;font-weight:700;font-size:15px;border:0}
+.wa svg{width:22px;height:22px}
+.wa[aria-disabled=true],.wa:disabled{opacity:.45;pointer-events:none}
+/* sheets and onboarding */
+.veil{position:fixed;inset:0;background:rgba(17,24,39,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--surface);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom))}
+.sheet h2{margin:0 0 12px;font-size:20px}
+.lines{list-style:none;margin:0 0 8px;padding:0}
+.lines li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.lines li span:last-child{font-weight:700;white-space:nowrap}
+.total{display:flex;justify-content:space-between;font-size:19px;font-weight:700;margin:6px 0 14px}
+.warn{background:var(--warn);color:var(--warnInk);border-radius:10px;padding:10px 12px;font-size:14px;margin:0 0 12px}
+.preview{white-space:pre-wrap;background:var(--tint);border-radius:10px;padding:12px;font-size:14px;margin:8px 0 12px}
+details summary{cursor:pointer;color:var(--navy);font-weight:600;min-height:40px;display:flex;align-items:center}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.acts2{display:flex;gap:10px}
+.acts2>*{flex:1}
+.picker{display:flex;gap:12px;align-items:center}
+.picker .thumb{width:76px;height:76px}
+.onb{position:fixed;inset:0;z-index:25;background:var(--surface);display:flex;flex-direction:column;max-width:560px;margin:0 auto}
+.onbtop{display:flex;align-items:center;gap:12px;padding:16px}
+.trialbox{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0 4px;background:var(--bg)}
+.trialbox .tr{display:flex;align-items:center;gap:10px;padding:6px 0}.trialbox .tr div{flex:1}.trialbox b{display:block;font-size:15px}.trialbox small{color:var(--soft);font-size:13px}
+.trialbox .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:700}
+.trialbox .tag{font:700 13px Inter,"IBM Plex Sans Arabic",sans-serif;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.logobox{background:var(--tint);border-radius:14px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer;margin:0}
+.logobox .slogo{width:96px;height:96px;border-radius:18px;border:1.5px dashed var(--soft)}
+.logobox .slogo svg{width:30px;height:30px}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}.sugg button{min-height:36px;padding:0 14px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:14px;color:var(--ink)}
+.sugg button[aria-pressed=true]{background:var(--navy);color:var(--navyInk);border-color:var(--navy)}
+.okline{color:var(--ok);font-weight:600;font-size:14px;margin:8px 0}
+.onbtop small{color:var(--soft);font-weight:600;white-space:nowrap}
+.steps{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.steps i{height:5px;border-radius:9px;background:var(--line)}
+.steps i.on{background:var(--navy)}
+.onbbody{flex:1;padding:8px 18px;overflow:auto}
+.onbbody .step{display:inline-block;background:var(--tint);color:var(--navy);font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:10px}
+.onbbody h2{margin:0 0 6px;font-size:24px}
+.onbbody p{color:var(--soft);margin:0 0 18px}
+.done{width:60px;height:60px;border-radius:50%;background:var(--okSoft);color:var(--ok);display:grid;place-items:center;margin-bottom:12px}
+.onbfoot{padding:14px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line)}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.plan.pro{border:2px solid var(--navy)}
+.plan .ph{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.plan .nm{font-weight:700;font-size:17px}
+.plan .badge{background:var(--navy);color:var(--navyInk);font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px}
+.plan .pr{font:700 34px/1.1 Inter,sans-serif;margin:8px 0 2px}
+.plan .pr small{font-size:15px;color:var(--soft);font-weight:600}
+.plan .once{display:block;background:var(--brandSoft);color:var(--brandDark);font-size:14px;font-weight:700;border-radius:10px;padding:8px 12px;margin:6px 0 12px}
+.plan .wa{width:100%}
+.plan h4{margin:14px 0 6px;font-size:14px}
+.feat{list-style:none;margin:0;padding:0}
+.feat li{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14.5px}
+.feat li i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;flex:none}
+.feat li.y i{background:var(--brandSoft);color:var(--brand)}
+.feat li.n{color:var(--soft)}
+.feat li.n i{background:var(--badSoft);color:var(--bad)}
+.planlink{width:100%;margin-top:10px}
+.msgbox{text-align:center;padding:60px 20px}.msgbox h2{margin:0 0 8px;color:var(--navy)}.msgbox p{color:var(--soft);margin:0 0 16px}
+.keyline{background:var(--warn);color:var(--warnInk);border-radius:12px;padding:12px;font-size:14px;margin:0 0 12px}
+.otable{display:flex;flex-direction:column;gap:10px}.orow{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+.orow h3{margin:0;font-size:16px}.orow .meta{color:var(--soft);font-size:13.5px;margin:2px 0 8px}.orow .acts2{flex-wrap:wrap}.orow .acts2>*{flex:1 1 30%;min-height:38px;font-size:13px;padding:0 8px}
+.busy{opacity:.6;pointer-events:none}
+@media print{.top,.trial,.searchrow,.chips,.cartbar,.qty,.wai,#pdfWrap,.tabbar,.toast{display:none!important}.app{max-width:none;border:0}.grid{grid-template-columns:repeat(3,1fr)}.card{break-inside:avoid}body{background:#fff}}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:10px;z-index:30;font-size:14px}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="store"><div class="slogo" id="topLogo"></div><span id="topName"></span></div>
+  <div class="topend"><div class="lang"><select id="lang" aria-label="Langue / Language / اللغة"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select></div><a class="iconbtn" id="tabAdmin" href="#grossiste" aria-label="Admin"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></a></div>
+</header>
+
+<div id="viewMsg" class="msgbox" hidden></div>
+<div id="viewOwner" class="page" hidden></div>
+<div id="viewAdmin" hidden>
+  <div class="trial"><span id="tTrial"></span><button id="tActivate" type="button"></button></div>
+
+  <section class="page" data-pane="products">
+    <div class="sharebar"><code id="linkText"></code><button class="ghost" id="copyLink" type="button"></button><button class="btn" id="copyShare" type="button"></button></div>
+    <div class="headrow"><div><h1 id="tProducts"></h1><span class="chip" id="pCount"></span></div><div class="acts" id="addTop"><button class="btn" id="addProd" type="button"></button></div></div>
+    <div class="plist" id="plist"></div>
+  </section>
+
+  <section class="page" data-pane="cats" hidden>
+    <div class="headrow"><div><h1 id="tCats"></h1><p class="sub" id="tCatsSub"></p></div></div>
+    <div class="box">
+      <form class="catadd" id="catForm"><input id="catName" autocomplete="off"><button class="btn" type="submit" id="catAddBtn"></button></form>
+      <div class="clist" id="clist"></div>
+    </div>
+  </section>
+
+  <section class="page" data-pane="settings" hidden>
+    <div class="headrow"><div><h1 id="tSettings"></h1><p class="sub" id="tSettingsSub"></p></div></div>
+    <div class="box">
+      <div class="field"><label id="tLogo"></label><div class="logoup"><div class="slogo" id="setLogo"></div><label class="ghost" for="logoFile"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg><span id="tLogoBtn"></span></label><input id="logoFile" type="file" accept="image/*"></div></div>
+      <div class="field"><label for="bName" id="tBName"></label><input id="bName" autocomplete="organization"></div>
+      <div class="field"><label for="bSlug" id="tBSlug"></label><div class="prefix"><span>#/s/</span><input id="bSlug" autocomplete="off"></div><p class="hint" id="tSlugHint"></p></div>
+      <div class="field"><label for="bPhone" id="tBPhone"></label><input id="bPhone" inputmode="tel" placeholder="06 12 34 56 78" dir="ltr"><p class="hint" id="phoneMsg"></p></div>
+      <div class="row2">
+        <div class="field"><label for="bCity" id="tBCity"></label><input id="bCity"></div>
+        <div class="field"><label for="bMin" id="tBMin"></label><input id="bMin" inputmode="decimal"></div>
+      </div>
+      <div class="field" id="colorField" hidden><label for="bColor" id="tBColor"></label><input id="bColor" type="color" style="height:46px;padding:4px;width:90px"></div>
+      <button class="btn" id="saveSet" type="button" style="width:100%"></button>
+    </div>
+    <button class="ghost planlink" id="openPlans" type="button"></button>
+  </section>
+
+  <section class="page" data-pane="plans" hidden>
+    <div class="headrow"><div><h1 id="tPlans"></h1><p class="sub" id="tPlansSub"></p></div></div>
+    <div id="plansBox"></div>
+  </section>
+
+  <nav class="tabbar" role="tablist">
+    <button role="tab" data-tab="products" aria-selected="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg><span id="tNavP"></span></button>
+    <button role="tab" data-tab="cats" aria-selected="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span id="tNavC"></span></button>
+    <button role="tab" data-tab="settings" aria-selected="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span id="tNavS"></span></button>
+    <a href="#" id="tabShop" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg><span id="tNavShop"></span></a>
+  </nav>
+</div>
+
+<div id="viewShop" hidden>
+  <div class="searchrow"><input id="q" type="search" autocomplete="off"></div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+  <div id="pdfWrap" style="padding:6px 14px 0" hidden><button class="ghost" id="pdfBtn" type="button" style="width:100%"></button></div>
+  <div class="contact" id="contact"><h3 id="tContact"></h3><a id="contactLink" target="_blank" rel="noopener"></a></div>
+  <p class="foot" id="tFoot"></p>
+  <div class="cartbar" id="cartbar">
+    <div class="prog" id="prog" hidden><span id="progText"></span><div class="b"><i id="progBar"></i></div></div>
+    <div class="cartrow"><div><b id="barTotal">0</b><span class="cnt" id="barCount"></span></div><button class="wa" id="openCart" type="button"></button></div>
+  </div>
+</div>
+</div>
+
+<div class="onb" id="onb" hidden>
+  <div class="onbtop"><small id="onbCount"></small><div class="steps"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="onbbody" id="onbBody"></div>
+  <div class="onbfoot"><button class="btn" id="onbNext" type="button"></button><button class="ghost" id="onbSkip" type="button"></button></div>
+</div>
+
+<div class="veil" id="cartVeil" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="tCart">
+    <h2 id="tCart"></h2>
+    <ul class="lines" id="lines"></ul>
+    <div class="total"><span id="tTotal"></span><span id="cTotal"></span></div>
+    <div class="warn" id="minWarn" hidden></div>
+    <div class="row2"><div class="field"><label for="oShop" id="tOShop"></label><input id="oShop"></div><div class="field"><label for="oName" id="tOName"></label><input id="oName" autocomplete="name"></div></div>
+    <div class="field"><label for="oAddr" id="tOAddr"></label><input id="oAddr" autocomplete="street-address"></div>
+    <div class="field"><label for="oNote" id="tONote"></label><textarea id="oNote"></textarea></div>
+    <details><summary id="tPreview"></summary><div class="preview" id="preview"></div></details>
+    <p class="hint" id="tWaHelp" style="margin:0 0 12px"></p>
+    <div class="acts2"><button class="ghost" id="closeCart" type="button"></button><a class="wa" id="sendWa" target="_blank" rel="noopener"></a></div>
+  </div>
+</div>
+
+<div class="veil" id="prodVeil" hidden>
+  <form class="sheet" id="prodForm" role="dialog" aria-modal="true" aria-labelledby="tProdTitle" novalidate>
+    <h2 id="tProdTitle"></h2>
+    <div class="field picker"><div class="thumb" id="pThumb"></div><div style="flex:1"><label for="pFile" id="tPPhoto"></label><input id="pFile" type="file" accept="image/*"></div></div>
+    <div class="field"><label for="pName" id="tPName"></label><input id="pName" required></div>
+    <div class="row2"><div class="field"><label for="pPrice" id="tPPrice"></label><input id="pPrice" inputmode="decimal" required></div><div class="field"><label for="pUnit" id="tPUnit"></label><select id="pUnit"></select></div></div>
+    <div class="row2"><div class="field"><label for="pStock" id="tPStock"></label><input id="pStock" inputmode="numeric"></div><div class="field"><label for="pCat" id="tPCat"></label><select id="pCat"></select></div></div>
+    <p class="hint" id="tStockHelp" style="margin:-4px 0 12px"></p>
+    <p class="warn" id="pErr" hidden></p>
+    <div class="acts2"><button type="button" class="ghost" id="pCancel"></button><button type="submit" class="btn" id="pSave"></button></div>
+    <button type="button" class="danger" id="pDel" style="width:100%;margin-top:10px"></button>
+  </form>
+</div>
+
+<div class="veil" id="bulkVeil" hidden>
+  <form class="sheet" id="bulkForm" role="dialog" aria-modal="true" aria-labelledby="tBulkTitle" novalidate>
+    <h2 id="tBulkTitle"></h2><p class="hint" id="tBulkHelp" style="margin:-6px 0 12px"></p>
+    <div id="bulkRows"></div>
+    <p class="warn" id="bulkErr" hidden></p>
+    <div class="acts2"><button type="button" class="ghost" id="bulkCancel"></button><button type="submit" class="btn" id="bulkSave"></button></div>
+  </form>
+</div>
+<input id="bulkFile" type="file" accept="image/*" multiple hidden>
+<input id="onbFiles" type="file" accept="image/*" multiple hidden>
+<input id="onbLogo" type="file" accept="image/*" hidden>
+
+<div class="toast" id="toast" hidden></div>
+<script>
+{
+/* ---------- texts: Arabic (standard), French, English ---------- */
+const T={
+ar:{dir:"rtl",trialOver:"انتهت التجربة المجانية. اختر خطة لإعادة فتح الكتالوج، فهو محفوظ كما هو.",lockedShop:"هذا الكتالوج غير متاح حاليا.",missing:"لم نجد هذا الكتالوج. تأكد من الرابط.",setup:"الخدمة قيد الإعداد.",
+privTitle:"رابط لوحة التحكم الخاص بك",privHint:"احفظ هذا الرابط ولا ترسله لأحد: هو مفتاح تعديل متجرك. ستجده أيضا في هذا الهاتف.",copyPriv:"نسخ رابط لوحة التحكم",shopTitle:"رابط المتجر لزبنائك",
+err:"وقع خطأ، حاول مرة أخرى.",errs:{bad_phone:"رقم الهاتف غير صحيح.",bad_name:"اكتب اسم المتجر.",too_many_for_phone:"هذا الرقم عنده متاجر كثيرة.",busy_try_later:"ضغط كبير الآن، حاول بعد دقائق.",slug_taken:"هذا الرابط مستعمل، اختر غيره.",bad_slug:"الرابط غير صالح.",too_many_products:"وصلت إلى الحد الأقصى للمنتجات في خطتك.",locked:"انتهت التجربة المجانية.",bad_token:"رابط لوحة التحكم غير صالح.",bad_admin_key:"مفتاح الإدارة غير صحيح."},
+pdf:"تحميل الكتالوج PDF",bColor:"لون الكتالوج",paidBasic:"خطة الأساسية مفعلة",paidPro:"خطة المحترفة مفعلة",
+aTitle:"إدارة Talabia",aKey:"مفتاح الإدارة",aEnter:"دخول",aEmpty:"لا توجد متاجر بعد.",aTrial:d=>"تجربة: باقي "+d+" يوم",aLocked:"مغلق",aPaid:p=>"مدفوع ("+p+")",aProducts:n=>n+" منتج",aBasic:"تفعيل الأساسية",aPro:"تفعيل المحترفة",aExtend:"+3 أيام",aLock:"إغلاق",aNewLink:"رابط جديد",aShop:"المتجر",aSure:"اضغط مرة أخرى للتأكيد",aLinkMade:"رابط لوحة التحكم الجديد:",suTitle:"أنشئ كتالوج متجرك في دقائق",suName:"اسم المتجر",suNamePh:"مثال: متجر النور",suPhone:"رقم واتساب",suPhoneHint:"عليه تصلك طلبيات زبنائك.",suBtn:"ابدأ مجانا",
+tr1:"تجربة مجانية · 3 أيام",tr1s:"أنشئ متجرك وجرب كل المميزات",tr2:"ثم مدى الحياة",tr2s:"دفعة واحدة · بدون اشتراك شهري",free0:"0 درهم",from249:"249 درهم",
+logoT:"أضف شعار متجرك",logoP:"يظهر أعلى الكتالوج. يمكنك تغييره لاحقا.",logoTap:"اضغط لاختيار صورة",
+cityT:"المدينة والحد الأدنى للطلب",cityP:"يظهران لزبنائك في أعلى الكتالوج. اترك الحد الأدنى فارغا إذا لم يكن عندك.",
+catT:"أضف فئات منتجاتك",catP:"الفئات تسهل البحث على زبنائك. اختر من الأمثلة أو اكتب فئتك.",catSugg:["ملابس","أحذية","تجميل","عطور","إلكترونيات","إكسسوارات الهاتف","قطع الغيار","مواد غذائية","منتجات الحيوانات","أدوات منزلية"],
+prodT:"أضف أول منتجاتك",prodP:"اختر صور منتجاتك مرة واحدة، ثم اكتب اسم وثمن كل منتج.",prodPick:"اختيار الصور",prodAdded:n=>"تمت إضافة "+n+" منتج",
+readyT:"متجرك جاهز!",readyP:"هذا رابط الكتالوج. أرسله لزبنائك على واتساب أو انشره في صفحتك.",sendMe:"أرسل الروابط إلى واتساب ديالي",meMsg:(a,b)=>"رابط متجري لزبنائي: "+a+(b?"\nرابط لوحة التحكم (خاص بي): "+b:""),plans:"الخطط والأسعار",plansSub:"أنت الآن في التجربة المجانية. اختر خطة للاستمرار بعد انتهائها. الخطتان تناسبان كل الأنشطة، من البائع الصغير إلى تاجر الجملة.",once:"دفعة واحدة فقط، والكتالوج لك مدى الحياة. بدون اشتراك شهري.",contactUs:"تواصل معنا عبر واتساب",planMsg:n=>"السلام عليكم، أريد تفعيل خطة "+n+" في Talabia",included:"المميزات",plusBasic:"كل ما في الأساسية، مع:",popular:"الأكثر طلبا",planBasic:"الأساسية",planPro:"المحترفة",curShort:"درهم",fb:["كتالوج وطلبيات عبر واتساب","حتى 150 منتج","الفئات والبحث","الحد الأدنى للطلب","العربية والفرنسية والإنجليزية"],fbNo:["منتجات بلا حدود","لون الكتالوج حسب علامتك","كتالوج PDF للتحميل","بدون عبارة Talabia أسفل الكتالوج","دعم سريع عبر واتساب"],fp:["منتجات بلا حدود","لون الكتالوج حسب علامتك","كتالوج PDF للتحميل","بدون عبارة Talabia أسفل الكتالوج","دعم سريع عبر واتساب"],trial:d=>"التجربة المجانية: باقي "+d+" أيام",activate:"اشترك الآن",
+copyLink:"نسخ",copyShare:"مشاركة",copied:"تم النسخ",copyFail:"المتصفح لم يسمح بالنسخ",shareMsg:(b,l)=>"السلام عليكم، هذا كتالوج "+b+". اختر المنتجات وأرسل طلبيتك عبر واتساب: "+l,
+products:"المنتجات",count:n=>n?n+" منتج":"لا توجد منتجات",add:"+ إضافة منتج",addMany:"إضافة عدة منتجات",noProd:"لم تضف أي منتج بعد. ملابس، عطور، إكسسوارات، قطع غيار أو مواد غذائية: أضف صور منتجاتك مرة واحدة، ثم اكتب اسم وثمن كل منتج.",
+avail:"متوفر",out:"نفد",stockLeft:n=>"المخزون "+n,edit:"تعديل",toggle:"متوفر للبيع",
+cats:"الفئات",catsSub:"رتب منتجاتك حسب الفئة لتسهيل البحث على زبنائك.",catPh:"اسم الفئة",catAdd:"إضافة",noCats:"لا توجد فئات بعد.",catCount:n=>n+" منتج",catDel:"حذف",
+settings:"الإعدادات",settingsSub:"معلومات متجرك كما يراها زبناؤك.",logo:"شعار المتجر",logoBtn:"رفع الشعار",bName:"اسم المتجر",bSlug:"رابط الكتالوج",slugHint:"حروف لاتينية وأرقام فقط.",bPhone:"رقم واتساب للطلبيات",bCity:"المدينة",bMin:"الحد الأدنى للطلب (درهم)",save:"حفظ",saved:"تم الحفظ",
+phoneOk:n=>"ستصلك الطلبيات على \u2066+"+n+"\u2069",phoneBad:"الرقم غير مكتمل. مثال: 06 12 34 56 78",phoneNone:"أضف رقمك لتصلك الطلبيات.",
+navP:"المنتجات",navC:"الفئات",navS:"الإعدادات",navShop:"عرض المتجر",
+onbStep:(i,n)=>i+" / "+n,onbStepTag:(i,n)=>"الخطوة "+i+" من "+n,onb1:"ما اسم متجرك؟",onb1p:"يظهر في أعلى الكتالوج. Talabia يناسب كل الأنشطة: ملابس، تجميل وعطور، إلكترونيات، قطع غيار، مواد غذائية وغيرها.",onb2:"رقم واتساب للطلبيات",onb2p:"على هذا الرقم ستصلك طلبيات زبنائك.",onb3:"متجرك جاهز!",onb3p:"هذا رابط الكتالوج. أضف منتجاتك ثم أرسله لزبنائك.",next:"التالي",skip:"تخطي هذه الخطوة",goDash:"الذهاب إلى لوحة التحكم",
+search:"ابحث عن منتج",all:"الكل",emptyShop:"لا توجد منتجات في هذا الكتالوج حاليا.",empty:"لم نجد أي منتج.",contact:"تواصل معنا",foot:"كتالوج يعمل بـ Talabia",ask:"اسأل عن هذا المنتج",askMsg:n=>"السلام عليكم، أريد معلومات عن: "+n,
+items:n=>n+" منتج",order:"إرسال الطلب",progLeft:m=>"أضف "+m+" درهم للوصول إلى الحد الأدنى",progOk:"وصلت إلى الحد الأدنى للطلب",
+cart:"طلبيتك",total:"المجموع",oShop:"اسم المحل",oName:"اسمك",oAddr:"العنوان أو الحي",oNote:"ملاحظة",preview:"عرض الرسالة",back:"رجوع",send:"إرسال عبر واتساب",waHelp:"سيفتح واتساب والطلبية مكتوبة. اضغط فقط على إرسال.",min:m=>"الحد الأدنى للطلب: "+m+" درهم",
+prod:"تعديل المنتج",newProd:"منتج جديد",photo:"صورة المنتج",pName:"اسم المنتج",price:"السعر (درهم)",unit:"الوحدة",stock:"المخزون",cat:"الفئة",noCat:"بدون فئة",stockHelp:"اتركه فارغا إذا لم تكن تتبع المخزون. 0 يعني نفد.",
+cancel:"إلغاء",del:"حذف المنتج",delAsk:"اضغط مرة أخرى للحذف",errName:"اسم المنتج مطلوب.",errPrice:"السعر يجب أن يكون رقما.",photoErr:"تعذرت قراءة الصورة.",full:"الذاكرة ممتلئة: استعمل صورا أصغر.",
+bulk:"أكمل معلومات المنتجات",bulkHelp:"اكتب اسم وثمن كل منتج.",bulkSave:"حفظ الكل",bulkErr:"اكتب الاسم والثمن لكل منتج.",
+units:{piece:"قطعة",pair:"زوج",set:"طقم",carton:"كرتونة",paquet:"علبة",kg:"كلغ",sac:"كيس",litre:"لتر"},cur:"درهم",
+msg:{hi:b=>"السلام عليكم"+(b?" "+b:"")+"،",new:"طلبية جديدة:",total:"المجموع",shop:"المحل",name:"الاسم",addr:"العنوان",note:"ملاحظة",cur:"درهم",end:"شكرا!"}},
+fr:{dir:"ltr",trialOver:"Votre essai gratuit est terminé. Choisissez une offre pour rouvrir le catalogue, il est gardé tel quel.",lockedShop:"Ce catalogue n'est pas disponible pour le moment.",missing:"Catalogue introuvable. Vérifiez le lien.",setup:"Service en cours de configuration.",
+privTitle:"Votre lien privé de gestion",privHint:"Gardez ce lien pour vous : il permet de modifier votre boutique. Il reste aussi enregistré sur ce téléphone.",copyPriv:"Copier le lien de gestion",shopTitle:"Le lien de la boutique pour vos clients",
+err:"Une erreur est survenue, réessayez.",errs:{bad_phone:"Numéro de téléphone invalide.",bad_name:"Écrivez le nom de la boutique.",too_many_for_phone:"Ce numéro a déjà plusieurs boutiques.",busy_try_later:"Beaucoup de demandes, réessayez dans quelques minutes.",slug_taken:"Ce lien est déjà pris, choisissez-en un autre.",bad_slug:"Lien invalide.",too_many_products:"Vous avez atteint la limite de produits de votre offre.",locked:"Votre essai gratuit est terminé.",bad_token:"Lien de gestion invalide.",bad_admin_key:"Clé d'administration incorrecte."},
+pdf:"Télécharger le catalogue PDF",bColor:"Couleur du catalogue",paidBasic:"Offre Essentielle active",paidPro:"Offre Pro active",
+aTitle:"Administration Talabia",aKey:"Clé d'administration",aEnter:"Entrer",aEmpty:"Aucune boutique pour l'instant.",aTrial:d=>"Essai : "+d+" j restants",aLocked:"Fermé",aPaid:p=>"Payé ("+p+")",aProducts:n=>n+" produits",aBasic:"Activer Essentielle",aPro:"Activer Pro",aExtend:"+3 jours",aLock:"Fermer",aNewLink:"Nouveau lien",aShop:"Boutique",aSure:"Appuyez encore pour confirmer",aLinkMade:"Nouveau lien de gestion :",suTitle:"Créez le catalogue de votre boutique en quelques minutes",suName:"Nom de la boutique",suNamePh:"Ex : Boutique Nour",suPhone:"Numéro WhatsApp",suPhoneHint:"Les commandes de vos clients arrivent sur ce numéro.",suBtn:"Commencer gratuitement",
+tr1:"Essai gratuit · 3 jours",tr1s:"Créez votre boutique et testez tout",tr2:"Puis à vie",tr2s:"Un seul paiement · sans abonnement mensuel",free0:"0 DH",from249:"249 DH",
+logoT:"Ajoutez le logo de votre boutique",logoP:"Il s'affiche en haut du catalogue. Modifiable plus tard.",logoTap:"Touchez pour choisir une image",
+cityT:"Ville et commande minimum",cityP:"Vos clients les voient en haut du catalogue. Laissez le minimum vide si vous n'en avez pas.",
+catT:"Ajoutez vos catégories",catP:"Les catégories aident vos clients à trouver vite. Choisissez un exemple ou écrivez la vôtre.",catSugg:["Vêtements","Chaussures","Beauté","Parfums","Électronique","Accessoires téléphone","Pièces auto","Alimentation","Animaux","Maison"],
+prodT:"Ajoutez vos premiers produits",prodP:"Choisissez les photos de vos produits en une fois, puis le nom et le prix de chacun.",prodPick:"Choisir les photos",prodAdded:n=>n+" produit(s) ajouté(s)",
+readyT:"Votre boutique est prête !",readyP:"Voici le lien du catalogue. Envoyez-le à vos clients sur WhatsApp ou publiez-le sur votre page.",sendMe:"M'envoyer les liens sur WhatsApp",meMsg:(a,b)=>"Lien de ma boutique pour mes clients : "+a+(b?"\nLien de gestion (privé) : "+b:""),plans:"Offres et tarifs",plansSub:"Vous êtes en essai gratuit. Choisissez une offre pour continuer après. Les deux offres conviennent à tous les commerces, du petit vendeur au grossiste.",once:"Un seul paiement, accès à vie. Aucun abonnement mensuel.",contactUs:"Nous contacter sur WhatsApp",planMsg:n=>"Salam, je veux activer l\u2019offre "+n+" de Talabia",included:"Inclus",plusBasic:"Tout l\u2019essentiel, plus :",popular:"Le plus choisi",planBasic:"Essentiel",planPro:"Pro",curShort:"DH",fb:["Catalogue et commandes WhatsApp","Jusqu\u2019à 150 produits","Catégories et recherche","Commande minimum","Arabe, français et anglais"],fbNo:["Produits illimités","Couleur du catalogue à votre image","Catalogue PDF à télécharger","Sans la mention Talabia en bas","Support rapide sur WhatsApp"],fp:["Produits illimités","Couleur du catalogue à votre image","Catalogue PDF à télécharger","Sans la mention Talabia en bas","Support rapide sur WhatsApp"],trial:d=>"Essai gratuit : il reste "+d+" jours",activate:"S'abonner",
+copyLink:"Copier",copyShare:"Partager",copied:"Copié",copyFail:"Copie refusée par le navigateur",shareMsg:(b,l)=>"Salam, voici le catalogue de "+b+". Choisissez vos produits et envoyez la commande sur WhatsApp : "+l,
+products:"Produits",count:n=>n?n+(n>1?" produits":" produit"):"Aucun produit",add:"+ Ajouter un produit",addMany:"Ajouter plusieurs produits",noProd:"Aucun produit pour l'instant. Vêtements, parfums, accessoires, pièces auto ou alimentation : ajoutez les photos de vos articles en une fois, puis le nom et le prix de chacun.",
+avail:"Disponible",out:"Rupture",stockLeft:n=>"Stock "+n,edit:"Modifier",toggle:"En vente",
+cats:"Catégories",catsSub:"Classez vos produits pour que vos clients trouvent vite.",catPh:"Nom de la catégorie",catAdd:"Ajouter",noCats:"Aucune catégorie.",catCount:n=>n+(n>1?" produits":" produit"),catDel:"Supprimer",
+settings:"Paramètres",settingsSub:"Les infos de votre commerce, telles que vos clients les voient.",logo:"Logo",logoBtn:"Téléverser le logo",bName:"Nom du commerce",bSlug:"Lien du catalogue",slugHint:"Lettres latines et chiffres uniquement.",bPhone:"Numéro WhatsApp des commandes",bCity:"Ville",bMin:"Commande min. (DH)",save:"Enregistrer",saved:"Enregistré",
+phoneOk:n=>"Les commandes arriveront sur +"+n,phoneBad:"Numéro incomplet. Exemple : 06 12 34 56 78",phoneNone:"Ajoutez votre numéro pour recevoir les commandes.",
+navP:"Produits",navC:"Catégories",navS:"Paramètres",navShop:"Boutique",
+onbStep:(i,n)=>i+" / "+n,onbStepTag:(i,n)=>"Étape "+i+" sur "+n,onb1:"Quel est le nom de votre commerce ?",onb1p:"Il s'affiche en haut du catalogue. Talabia convient à tous les commerces : mode, beauté et parfums, électronique, pièces auto, alimentation et plus.",onb2:"Numéro WhatsApp des commandes",onb2p:"Les commandes de vos clients arrivent sur ce numéro.",onb3:"Votre boutique est prête !",onb3p:"Voici le lien du catalogue. Ajoutez vos produits puis envoyez-le à vos clients.",next:"Suivant",skip:"Passer cette étape",goDash:"Aller au tableau de bord",
+search:"Chercher un produit",all:"Tout",emptyShop:"Aucun produit dans ce catalogue pour le moment.",empty:"Aucun produit trouvé.",contact:"Nous contacter",foot:"Catalogue propulsé par Talabia",ask:"Demander sur ce produit",askMsg:n=>"Salam, je voudrais des infos sur : "+n,
+items:n=>n+(n>1?" articles":" article"),order:"Commander",progLeft:m=>"Encore "+m+" DH pour le minimum",progOk:"Minimum de commande atteint",
+cart:"Votre commande",total:"Total",oShop:"Nom du magasin",oName:"Votre nom",oAddr:"Adresse ou quartier",oNote:"Remarque",preview:"Voir le message",back:"Retour",send:"Envoyer sur WhatsApp",waHelp:"WhatsApp s'ouvre avec la commande déjà écrite. Il reste à appuyer sur Envoyer.",min:m=>"Commande minimum : "+m+" DH",
+prod:"Modifier le produit",newProd:"Nouveau produit",photo:"Photo du produit",pName:"Nom du produit",price:"Prix (DH)",unit:"Unité",stock:"Stock",cat:"Catégorie",noCat:"Sans catégorie",stockHelp:"Laissez vide si vous ne suivez pas le stock. 0 = rupture.",
+cancel:"Annuler",del:"Supprimer le produit",delAsk:"Appuyez encore pour supprimer",errName:"Le nom est obligatoire.",errPrice:"Le prix doit être un nombre.",photoErr:"Photo illisible.",full:"Mémoire pleine : utilisez des photos plus petites.",
+bulk:"Complétez vos produits",bulkHelp:"Écrivez le nom et le prix de chaque produit.",bulkSave:"Tout enregistrer",bulkErr:"Indiquez le nom et le prix de chaque produit.",
+units:{piece:"pièce",pair:"paire",set:"lot",carton:"carton",paquet:"paquet",kg:"kg",sac:"sac",litre:"litre"},unitsPl:{piece:"pièces",pair:"paires",set:"lots",carton:"cartons",paquet:"paquets",kg:"kg",sac:"sacs",litre:"litres"},cur:"DH",
+msg:{hi:b=>"Bonjour"+(b?" "+b:"")+",",new:"Nouvelle commande :",total:"Total",shop:"Magasin",name:"Nom",addr:"Adresse",note:"Remarque",cur:"DH",end:"Merci !"}},
+en:{dir:"ltr",trialOver:"Your free trial has ended. Pick a plan to reopen your catalogue, it is kept as it was.",lockedShop:"This catalogue is not available right now.",missing:"Catalogue not found. Check the link.",setup:"The service is being set up.",
+privTitle:"Your private dashboard link",privHint:"Keep this link to yourself: it lets you edit your shop. It also stays saved on this phone.",copyPriv:"Copy dashboard link",shopTitle:"Your shop link for customers",
+err:"Something went wrong, try again.",errs:{bad_phone:"Phone number is not valid.",bad_name:"Write the shop name.",too_many_for_phone:"This number already has several shops.",busy_try_later:"Lots of sign-ups right now, try again in a few minutes.",slug_taken:"This link is taken, pick another one.",bad_slug:"Link is not valid.",too_many_products:"You reached the product limit of your plan.",locked:"Your free trial has ended.",bad_token:"Dashboard link is not valid.",bad_admin_key:"Wrong admin key."},
+pdf:"Download catalogue as PDF",bColor:"Catalogue colour",paidBasic:"Basic plan active",paidPro:"Pro plan active",
+aTitle:"Talabia admin",aKey:"Admin key",aEnter:"Enter",aEmpty:"No shops yet.",aTrial:d=>"Trial: "+d+" days left",aLocked:"Locked",aPaid:p=>"Paid ("+p+")",aProducts:n=>n+" products",aBasic:"Unlock Basic",aPro:"Unlock Pro",aExtend:"+3 days",aLock:"Lock",aNewLink:"New link",aShop:"Shop",aSure:"Tap again to confirm",aLinkMade:"New dashboard link:",suTitle:"Create your shop's catalogue in minutes",suName:"Shop name",suNamePh:"e.g. Nour Store",suPhone:"WhatsApp number",suPhoneHint:"Your customers' orders arrive on this number.",suBtn:"Start for free",
+tr1:"Free trial · 3 days",tr1s:"Create your shop and try everything",tr2:"Then for life",tr2s:"One payment · no monthly fee",free0:"0 DH",from249:"249 DH",
+logoT:"Add your shop logo",logoP:"It shows at the top of your catalogue. You can change it later.",logoTap:"Tap to choose a picture",
+cityT:"City and minimum order",cityP:"Customers see them at the top of your catalogue. Leave the minimum empty if you have none.",
+catT:"Add your categories",catP:"Categories help customers find things fast. Pick an example or write your own.",catSugg:["Clothes","Shoes","Beauty","Perfume","Electronics","Phone accessories","Spare parts","Food","Pet supplies","Home"],
+prodT:"Add your first products",prodP:"Pick photos of your products in one go, then write the name and price of each.",prodPick:"Choose photos",prodAdded:n=>n+" product(s) added",
+readyT:"Your shop is ready!",readyP:"This is your catalogue link. Send it to customers on WhatsApp or post it on your page.",sendMe:"Send the links to my WhatsApp",meMsg:(a,b)=>"My shop link for customers: "+a+(b?"\nDashboard link (private): "+b:""),plans:"Plans and prices",plansSub:"You are on the free trial. Pick a plan to keep going after it ends. Both plans suit every business, from small sellers to wholesalers.",once:"One payment, yours for life. No monthly fee.",contactUs:"Contact us on WhatsApp",planMsg:n=>"Hello, I want to activate the "+n+" plan of Talabia",included:"Included",plusBasic:"Everything in Basic, plus:",popular:"Most popular",planBasic:"Basic",planPro:"Pro",curShort:"DH",fb:["Catalogue and WhatsApp orders","Up to 150 products","Categories and search","Minimum order","Arabic, French and English"],fbNo:["Unlimited products","Catalogue colour to match your brand","Downloadable PDF catalogue","No Talabia line at the bottom","Fast support on WhatsApp"],fp:["Unlimited products","Catalogue colour to match your brand","Downloadable PDF catalogue","No Talabia line at the bottom","Fast support on WhatsApp"],trial:d=>"Free trial: "+d+" days left",activate:"Subscribe",
+copyLink:"Copy",copyShare:"Share",copied:"Copied",copyFail:"The browser blocked copying",shareMsg:(b,l)=>"Hello, here is the "+b+" catalogue. Pick your products and send the order on WhatsApp: "+l,
+products:"Products",count:n=>n?n+(n>1?" products":" product"):"No products",add:"+ Add a product",addMany:"Add several products",noProd:"No products yet. Clothes, perfume, accessories, spare parts or food: add photos of your items in one go, then the name and price of each.",
+avail:"Available",out:"Sold out",stockLeft:n=>"Stock "+n,edit:"Edit",toggle:"For sale",
+cats:"Categories",catsSub:"Group your products so customers find them fast.",catPh:"Category name",catAdd:"Add",noCats:"No categories yet.",catCount:n=>n+(n>1?" products":" product"),catDel:"Delete",
+settings:"Settings",settingsSub:"Your business details, as your customers see them.",logo:"Logo",logoBtn:"Upload logo",bName:"Business name",bSlug:"Catalogue link",slugHint:"Latin letters and numbers only.",bPhone:"WhatsApp number for orders",bCity:"City",bMin:"Minimum order (DH)",save:"Save",saved:"Saved",
+phoneOk:n=>"Orders will arrive on +"+n,phoneBad:"Number incomplete. Example: 06 12 34 56 78",phoneNone:"Add your number to receive orders.",
+navP:"Products",navC:"Categories",navS:"Settings",navShop:"Shop",
+onbStep:(i,n)=>i+" / "+n,onbStepTag:(i,n)=>"Step "+i+" of "+n,onb1:"What is your business called?",onb1p:"It shows at the top of your catalogue. Talabia works for every trade: clothes, beauty and perfume, electronics, spare parts, food and more.",onb2:"WhatsApp number for orders",onb2p:"Your customers' orders arrive on this number.",onb3:"Your shop is ready!",onb3p:"This is your catalogue link. Add your products, then send it to your customers.",next:"Next",skip:"Skip this step",goDash:"Go to dashboard",
+search:"Search a product",all:"All",emptyShop:"No products in this catalogue yet.",empty:"No product found.",contact:"Contact us",foot:"Catalogue powered by Talabia",ask:"Ask about this product",askMsg:n=>"Hello, I'd like information about: "+n,
+items:n=>n+(n>1?" items":" item"),order:"Send order",progLeft:m=>m+" DH more to reach the minimum",progOk:"Minimum order reached",
+cart:"Your order",total:"Total",oShop:"Shop name",oName:"Your name",oAddr:"Address or area",oNote:"Note",preview:"See the message",back:"Back",send:"Send on WhatsApp",waHelp:"WhatsApp opens with the order already written. Just tap Send.",min:m=>"Minimum order: "+m+" DH",
+prod:"Edit product",newProd:"New product",photo:"Product photo",pName:"Product name",price:"Price (DH)",unit:"Unit",stock:"Stock",cat:"Category",noCat:"No category",stockHelp:"Leave empty if you don't track stock. 0 = sold out.",
+cancel:"Cancel",del:"Delete product",delAsk:"Tap again to delete",errName:"The name is required.",errPrice:"The price must be a number.",photoErr:"Photo could not be read.",full:"Storage full: use smaller photos.",
+bulk:"Complete your products",bulkHelp:"Write the name and price of each product.",bulkSave:"Save all",bulkErr:"Enter a name and price for each product.",
+units:{piece:"piece",pair:"pair",set:"set",carton:"carton",paquet:"pack",kg:"kg",sac:"bag",litre:"litre"},unitsPl:{piece:"pieces",pair:"pairs",set:"sets",carton:"cartons",paquet:"packs",kg:"kg",sac:"bags",litre:"litres"},cur:"DH",
+msg:{hi:b=>"Hello"+(b?" "+b:"")+",",new:"New order:",total:"Total",shop:"Shop",name:"Name",addr:"Address",note:"Note",cur:"DH",end:"Thank you!"}}};
+
+/* ---------- pure helpers (tested) ---------- */
+const normPhone=s=>{let d=String(s||"").replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);if(d.length===10&&d[0]==="0")d="212"+d.slice(1);if(d.length===9&&/^[5-7]/.test(d))d="212"+d;return d};
+const phoneValid=d=>/^\d{11,15}$/.test(d);
+const num=v=>{const n=parseFloat(String(v??"").replace(/\s/g,"").replace(",","."));return isFinite(n)?n:NaN};
+const fmt=n=>{const r=Math.round(n*100)/100;const [i,f]=r.toFixed(2).split(".");const s=i.replace(/\B(?=(\d{3})+(?!\d))/g,"\u202f");return f==="00"?s:s+","+f};
+const cartLines=(products,cart)=>products.filter(p=>cart[p.id]>0).map(p=>({p,q:cart[p.id],sum:cart[p.id]*p.price}));
+const cartTotal=lines=>lines.reduce((a,l)=>a+l.sum,0);
+const buildMsg=(lang,biz,lines,info)=>{const m=T[lang].msg,u=T[lang].units,pl=T[lang].unitsPl||u,out=[m.hi(biz.name),m.new,""];
+  lines.forEach((l,i)=>out.push((i+1)+". "+l.p.name+" : "+l.q+" "+((l.q>1?pl:u)[l.p.unit]||l.p.unit)+" × "+fmt(l.p.price)+" "+m.cur+" = "+fmt(l.sum)+" "+m.cur));
+  out.push("",m.total+" : "+fmt(cartTotal(lines))+" "+m.cur,"");
+  [["shop",info.shop],["name",info.name],["addr",info.addr],["note",info.note]].forEach(([k,v])=>{v=String(v||"").trim();if(v)out.push(m[k]+" : "+v)});
+  out.push("",m.end);return out.join("\n")};
+const waUrl=(phone,text)=>"https://wa.me/"+(phoneValid(phone)?phone:"")+"?text="+encodeURIComponent(text);
+const slugify=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"mon-catalogue";
+window.__talabia={normPhone,phoneValid,num,fmt,cartLines,cartTotal,buildMsg,waUrl,slugify};
+
+const WA_ICON=`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>`;
+
+/* ---------- online state (Supabase) ---------- */
+const CFG={url:"https://yvuuqfkboucpaiwtvqwn.supabase.co",key:"sb_publishable_5ZDIVoc5kuB4KoYNuBREHw_Lox8hp0N"};   // set once: Supabase project URL and its public anon key
+const LKEY="talabia.lang",TKEY="talabia.token",AKEY="talabia.admin";
+const R=(()=>{const h=location.hash;let m;if((m=h.match(/^#\/s\/([a-z0-9-]+)/)))return{mode:"shop",slug:m[1]};if((m=h.match(/^#\/e\/([a-f0-9]{64})/)))return{mode:"edit",token:m[1]};if(/^#\/admin/.test(h))return{mode:"admin"};return{mode:"start"}})();
+const blank=()=>({biz:{name:"",slug:"",phone:"",city:"",min:"",logo:"",color:""},products:[],cats:[],lang:"ar",onboarded:true,trialEnds:0,skew:0,paid:false,pro:false,plan:null,limit:150,locked:false,contact:""});
+let S=blank();try{const l=localStorage.getItem(LKEY);if(l)S.lang=l}catch(e){}
+if(!T[S.lang])S.lang="ar";
+let cart={},info={shop:"",name:"",addr:"",note:""},cat="",query="",pane="products",onbStep=0,bulkDrafts=[],newTok="";
+const saveS=()=>{try{localStorage.setItem(LKEY,S.lang)}catch(e){}return true};
+const BASE=location.origin+location.pathname;
+const shopUrl=sl=>BASE+"#/s/"+sl;
+const shortUrl=sl=>shopUrl(sl).replace(/^https?:\/\//,"");
+const api=async(fn,args)=>{if(!CFG.url)throw new Error("setup");
+  const r=await fetch(CFG.url.replace(/\/$/,"")+"/rest/v1/rpc/"+fn,{method:"POST",headers:Object.assign({"Content-Type":"application/json",apikey:CFG.key},/^eyJ/.test(CFG.key)?{Authorization:"Bearer "+CFG.key}:{}),body:JSON.stringify(args)});
+  const tx=await r.text();let j=null;try{j=tx?JSON.parse(tx):null}catch(e){j=tx}
+  if(!r.ok)throw new Error((j&&j.message)||("http_"+r.status));return j};
+const fail=e=>{const m=String(e&&e.message||e);toast((t().errs||{})[m]||t().err)};
+const fromServer=j=>{S.biz={name:j.name||"",slug:j.slug||"",phone:j.phone||"",city:j.city||"",min:Number(j.min_order)>0?String(Number(j.min_order)):"",logo:j.logo||"",color:j.color||""};
+  S.products=(j.products||[]).map(p=>({id:p.id,name:p.name,price:Number(p.price),unit:p.unit,stock:p.stock,lastStock:p.last_stock,cat:p.cat||"",img:p.img||null}));
+  S.cats=j.cats||[];S.trialEnds=Date.parse(j.trial_ends_at||0)||0;S.skew=j.now?Date.parse(j.now)-Date.now():0;
+  S.paid=!!j.paid;S.pro=!!j.pro;S.plan=j.plan||null;S.limit=j.limit||150;S.locked=j.status==="locked";S.contact=j.contact_phone||""};
+const daysLeft=()=>Math.max(0,Math.ceil((S.trialEnds-(Date.now()+S.skew))/864e5));
+const prodPayload=p=>({id:p.id||"",name:p.name,price:p.price,unit:p.unit,stock:p.stock??"",last_stock:p.lastStock??"",cat:p.cat||""});
+const pushProd=p=>api("save_product",{p_token:R.token,p:prodPayload(p)}).catch(fail);
+const pushCats=()=>api("save_cats",{p_token:R.token,p_cats:S.cats}).catch(fail);
+let infoT;const pushInfo=(now)=>{clearTimeout(infoT);const go=()=>api("save_info",{p_token:R.token,p:{name:S.biz.name,slug:S.biz.slug,phone:normPhone(S.biz.phone),city:S.biz.city,min_order:num(S.biz.min)||0}})
+  .then(r=>{if(r&&r.slug){S.biz.slug=r.slug;renderTop()}return true}).catch(e=>{fail(e);return false});if(now)return go();infoT=setTimeout(go,900)};
+const t=()=>T[S.lang];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const isImg=v=>typeof v==="string"&&/^data:image\/(jpeg|png|webp);base64,/.test(v);
+const PH=`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>`;
+const STORE=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg>`;
+const PEN=`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`;
+const BOX=`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" style="width:26px;height:26px"><path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg>`;
+const DONE=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:30px;height:30px"><path d="m5 12 5 5 9-10"/></svg>`;
+const picOf=p=>isImg(p.img)?`<img src="${p.img}" alt="">`:PH;
+const stockOf=p=>p.stock===null||p.stock===undefined||p.stock===""?Infinity:Number(p.stock);
+const unitName=u=>t().units[u]||u;
+const money=n=>fmt(n)+" "+t().cur;
+const slugOf=()=>S.biz.slug||slugify(S.biz.name);
+let toastT;const toast=m=>{const e=$("toast");e.textContent=m;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,2000)};
+const readPhoto=(f,done)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=480,sc=Math.min(1,s/Math.max(im.width,im.height)),cv=document.createElement("canvas");
+  cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);done(cv.toDataURL("image/jpeg",.72))};im.onerror=()=>toast(t().photoErr);im.src=r.result};r.readAsDataURL(f)};
+
+/* ---------- texts on screen ---------- */
+const setTexts=()=>{const x=t();document.documentElement.lang=S.lang;document.documentElement.dir=x.dir;$("lang").value=S.lang;
+  const map={tActivate:"activate",copyLink:"copyLink",copyShare:"copyShare",tProducts:"products",addProd:"add",tCats:"cats",tCatsSub:"catsSub",catAddBtn:"catAdd",tSettings:"settings",tSettingsSub:"settingsSub",tLogo:"logo",tLogoBtn:"logoBtn",tBName:"bName",tBSlug:"bSlug",tSlugHint:"slugHint",tBPhone:"bPhone",tBCity:"bCity",tBMin:"bMin",saveSet:"save",
+  tNavP:"navP",tNavC:"navC",tNavS:"navS",tNavShop:"navShop",tContact:"contact",tFoot:"foot",tCart:"cart",tTotal:"total",tOShop:"oShop",tOName:"oName",tOAddr:"oAddr",tONote:"oNote",tPreview:"preview",closeCart:"back",tWaHelp:"waHelp",
+  tPPhoto:"photo",tPName:"pName",tPPrice:"price",tPUnit:"unit",tPStock:"stock",tPCat:"cat",tStockHelp:"stockHelp",pCancel:"cancel",pSave:"save",pDel:"del",tPlans:"plans",tPlansSub:"plansSub",openPlans:"plans",tBulkTitle:"bulk",tBulkHelp:"bulkHelp",bulkCancel:"cancel",bulkSave:"bulkSave"};
+  for(const k in map)$(k).textContent=x[map[k]];
+  $("tTrial").textContent=S.locked?x.trialOver:x.trial(daysLeft());$("tActivate").hidden=false;$("tBColor").textContent=x.bColor;$("pdfBtn").textContent=x.pdf;
+  $("catName").placeholder=x.catPh;$("q").placeholder=x.search;
+  $("sendWa").innerHTML=WA_ICON+"<span></span>";$("sendWa").lastChild.textContent=x.send;
+  $("pUnit").innerHTML=Object.keys(x.units).map(u=>`<option value="${u}">${esc(x.units[u])}</option>`).join("")};
+const renderTop=()=>{const b=S.biz;$("topLogo").innerHTML=isImg(b.logo)?`<img src="${b.logo}" alt="">`:STORE;$("setLogo").innerHTML=$("topLogo").innerHTML;$("topName").textContent=b.name||"Talabia";$("linkText").textContent=shortUrl(slugOf());$("tabShop").href=shopUrl(slugOf())};
+
+/* ---------- wholesaler: products ---------- */
+const pill=p=>{const x=t(),st=stockOf(p);return st===0?`<span class="pill out">${esc(x.out)}</span>`:st===Infinity?`<span class="pill">${esc(x.avail)}</span>`:`<span class="pill">${esc(x.stockLeft(st))}</span>`};
+const renderList=()=>{const x=t(),l=$("plist"),n=S.products.length;
+  $("pCount").textContent=x.count(n);$("addTop").hidden=!n;
+  if(!n){l.innerHTML=`<div class="box empty"><div class="ic">${BOX}</div><p>${esc(x.noProd)}</p><div class="acts2"><button type="button" class="ghost" data-add="one">${esc(x.add)}</button><button type="button" class="btn" data-add="many">${PH}<span>${esc(x.addMany)}</span></button></div></div>`;return}
+  l.innerHTML=S.products.map(p=>`<div class="pitem"><div class="thumb">${picOf(p)}</div><div><h3>${esc(p.name)}</h3><div class="meta"><b>${esc(money(p.price))}</b> / ${esc(unitName(p.unit))} · ${pill(p)}</div></div><div class="acts"><button type="button" class="sw" role="switch" aria-checked="${stockOf(p)!==0}" aria-label="${esc(x.toggle)}" data-sw="${esc(p.id)}"></button><button type="button" class="ed" aria-label="${esc(x.edit)}" data-edit="${esc(p.id)}">${PEN}</button></div></div>`).join("")
+   +`<button type="button" class="ghost" data-add="many" style="margin-top:6px">${PH}<span>${esc(x.addMany)}</span></button>`};
+$("plist").addEventListener("click",e=>{const a=e.target.closest("[data-add]");if(a){a.dataset.add==="one"?openProd(null):$("bulkFile").click();return}
+  const b=e.target.closest("[data-edit]");if(b)openProd(b.dataset.edit);
+  const s=e.target.closest("[data-sw]");if(s){const p=S.products.find(p=>p.id===s.dataset.sw);if(!p)return;
+    if(stockOf(p)===0){p.stock=p.lastStock??null;p.lastStock=null}else{p.lastStock=p.stock;p.stock=0;delete cart[p.id]}renderList();pushProd(p)}});
+$("addProd").addEventListener("click",()=>openProd(null));
+const copy=async txt=>{try{await navigator.clipboard.writeText(txt);toast(t().copied)}catch(e){toast(t().copyFail)}};
+$("copyLink").addEventListener("click",()=>copy(shopUrl(slugOf())));
+$("copyShare").addEventListener("click",()=>copy(t().shareMsg(S.biz.name||"Talabia",shopUrl(slugOf()))));
+$("tActivate").addEventListener("click",()=>showPlans());$("openPlans").addEventListener("click",()=>showPlans());
+
+
+/* ---------- plans ---------- */
+const OWNER_WA="212671271701";  // Talabia owner's WhatsApp for plan activation
+const PRICES={basic:249,pro:299};  // his prices, paid once
+const renderPlans=()=>{const x=t(),li=(arr,y)=>arr.map(f=>`<li class="${y?"y":"n"}"><i>${y?"✓":"✕"}</i>${esc(f)}</li>`).join("");
+  const card=(key,name,pro)=>`<div class="plan${pro?" pro":""}"><div class="ph"><span class="nm">${esc(name)}</span>${pro?`<span class="badge">${esc(x.popular)}</span>`:""}</div>
+    <div class="pr">${PRICES[key]} <small>${esc(x.curShort)}</small></div><div class="once">${esc(x.once)}</div>
+    <a class="wa" href="${esc(waUrl(OWNER_WA,x.planMsg(name)+" ("+(S.biz.name||"")+" · "+shopUrl(slugOf())+")"))}" target="_blank" rel="noopener">${WA_ICON}<span>${esc(x.contactUs)}</span></a>
+    <h4>${esc(pro?x.plusBasic:x.included)}</h4><ul class="feat">${pro?li(x.fb,true)+li(x.fp,true):li(x.fb,true)+li(x.fbNo,false)}</ul></div>`;
+  $("plansBox").innerHTML=card("basic",x.planBasic,false)+card("pro",x.planPro,true)};
+const showPlans=()=>{setPane("plans");renderPlans();scrollTo(0,0)};
+const planName=()=>S.plan==="pro"?t().paidPro:t().paidBasic;
+
+/* ---------- wholesaler: categories ---------- */
+const renderCats=()=>{const x=t();$("clist").innerHTML=S.cats.length?S.cats.map((c,i)=>`<div class="crow"><div><b>${esc(c)}</b> <span>· ${esc(x.catCount(S.products.filter(p=>p.cat===c).length))}</span></div><button type="button" class="danger" data-cdel="${i}">${esc(x.catDel)}</button></div>`).join(""):`<div class="empty" style="padding:20px 0"><p style="margin:0">${esc(x.noCats)}</p></div>`};
+$("catForm").addEventListener("submit",e=>{e.preventDefault();const v=$("catName").value.trim().slice(0,40);if(v&&!S.cats.includes(v)){S.cats.push(v);pushCats()}$("catName").value="";renderCats()});
+$("clist").addEventListener("click",e=>{const b=e.target.closest("[data-cdel]");if(!b)return;const c=S.cats[+b.dataset.cdel];S.cats.splice(+b.dataset.cdel,1);S.products.forEach(p=>{if(p.cat===c)p.cat=""});pushCats();renderCats()});
+
+/* ---------- wholesaler: settings ---------- */
+const renderBiz=()=>{const b=S.biz;$("colorField").hidden=!S.pro;$("bColor").value=b.color||"#0b7a40";$("bName").value=b.name||"";$("bSlug").value=b.slug||"";$("bSlug").placeholder=slugify(b.name);$("bPhone").value=b.phone||"";$("bCity").value=b.city||"";$("bMin").value=b.min||"";phoneMsg()};
+const phoneMsg=()=>{const raw=$("bPhone").value.trim(),d=normPhone(raw),x=t(),e=$("phoneMsg");e.style.color="";
+  if(!raw)e.textContent=x.phoneNone;else if(phoneValid(d)){e.textContent=x.phoneOk(d);e.style.color="var(--ok)"}else{e.textContent=x.phoneBad;e.style.color="var(--bad)"}};
+["bName","bSlug","bPhone","bCity","bMin"].forEach(id=>$(id).addEventListener("input",()=>{const k={bName:"name",bSlug:"slug",bPhone:"phone",bCity:"city",bMin:"min"}[id];
+  S.biz[k]=id==="bSlug"?$(id).value.toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,40):$(id).value;if(id==="bSlug")$(id).value=S.biz.slug;if(id==="bPhone")phoneMsg();renderTop();pushInfo(false)}));
+$("saveSet").addEventListener("click",async()=>{if(await pushInfo(true))toast(t().saved)});
+$("logoFile").addEventListener("change",()=>{const f=$("logoFile").files[0];if(f)readPhoto(f,u=>{api("save_info",{p_token:R.token,p:{logo:u}}).then(()=>{S.biz.logo=u;renderTop()}).catch(fail)})});
+$("bColor").addEventListener("change",()=>{const c=$("bColor").value;api("save_info",{p_token:R.token,p:{color:c}}).then(()=>{S.biz.color=c;toast(t().saved)}).catch(fail)});
+const setPane=v=>{pane=v;document.querySelectorAll("[data-pane]").forEach(e=>e.hidden=e.dataset.pane!==v);document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===v)));if(v==="cats")renderCats();if(v==="plans")renderPlans()};
+document.querySelector(".tabbar").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b){setPane(b.dataset.tab);scrollTo(0,0)}});
+
+/* ---------- onboarding hooks (online: saved in Supabase) ---------- */
+const ONB={
+  signup:async(name,phone)=>{const r=await api("signup",{p_name:name,p_phone:phone,p_slug:slugify(name)});newTok=r.token;S.biz.name=name;S.biz.phone=phone;S.biz.slug=r.slug;try{localStorage.setItem(TKEY,newTok)}catch(e){}return true},
+  logo:async u=>{await api("save_info",{p_token:newTok,p:{logo:u}});S.biz.logo=u},
+  info:async(city,min)=>{await api("save_info",{p_token:newTok,p:{city:city,min_order:num(min)||0}});S.biz.city=city;S.biz.min=min},
+  cats:async list=>{await api("save_cats",{p_token:newTok,p_cats:list});S.cats=list},
+  products:async rows=>{let n=0;for(const r of rows){await api("save_product",{p_token:newTok,p:{id:"",name:r.name,price:r.price,unit:"piece",stock:"",last_stock:"",cat:"",img:r.img}});n++}return n},
+  links:()=>({shop:shortUrl(S.biz.slug),shopFull:shopUrl(S.biz.slug),priv:BASE+"#/e/"+newTok}),
+  finish:()=>{location.replace(BASE+"#/e/"+newTok);location.reload()}
+};
+/* ---------- onboarding: guided setup in 6 steps ---------- */
+const ONB_N=6;let onbRows=[],onbAdded=0;
+const trialBox=x=>`<div class="trialbox"><div class="tr"><span class="ic" style="background:var(--okSoft);color:var(--ok)">✓</span><div><b>${esc(x.tr1)}</b><small>${esc(x.tr1s)}</small></div><span class="tag" style="background:var(--okSoft);color:var(--ok)">${esc(x.free0)}</span></div>
+  <div class="tr"><span class="ic" style="background:var(--tint);color:var(--navy)">∞</span><div><b>${esc(x.tr2)}</b><small>${esc(x.tr2s)}</small></div><span class="tag" style="background:var(--navy);color:var(--navyInk)">${esc(x.from249)}</span></div></div>`;
+const renderOnb=()=>{const x=t(),i=onbStep+1,body=$("onbBody");$("onbCount").textContent=x.onbStep(i,ONB_N);
+  document.querySelectorAll(".steps i").forEach((e,k)=>e.classList.toggle("on",k<=onbStep));
+  const head=(tt,pp)=>`<span class="step">${esc(x.onbStepTag(i,ONB_N))}</span><h2>${esc(tt)}</h2><p>${esc(pp)}</p>`;
+  if(onbStep===0)body.innerHTML=`<span class="step">${esc(x.onbStepTag(i,ONB_N))}</span><h2>${esc(x.suTitle)}</h2>
+    <div class="field" style="margin-top:14px"><label for="suName">${esc(x.suName)}</label><input id="suName" autocomplete="organization" placeholder="${esc(x.suNamePh)}" value="${esc(S.biz.name)}"></div>
+    <div class="field"><label for="suPhone">${esc(x.suPhone)}</label><input id="suPhone" inputmode="tel" dir="ltr" placeholder="06 12 34 56 78" value="${esc(S.biz.phone)}"><p class="hint" id="suHint">${esc(x.suPhoneHint)}</p></div>
+    <p class="hint" id="onbErr" style="color:var(--bad)"></p>${trialBox(x)}`;
+  else if(onbStep===1)body.innerHTML=head(x.logoT,x.logoP)+`<label class="logobox" for="onbLogo"><div class="slogo" id="onbLogoPrev">${isImg(S.biz.logo)?`<img src="${S.biz.logo}" alt="">`:PH}</div><b>${esc(S.biz.name)}</b><small class="sub">${esc(x.logoTap)}</small></label>`;
+  else if(onbStep===2)body.innerHTML=head(x.cityT,x.cityP)+`<div class="field"><label for="oCity">${esc(x.bCity)}</label><input id="oCity" value="${esc(S.biz.city)}"></div><div class="field"><label for="oMin">${esc(x.bMin)}</label><input id="oMin" inputmode="decimal" value="${esc(S.biz.min)}"></div>`;
+  else if(onbStep===3)body.innerHTML=head(x.catT,x.catP)+`<form class="catadd" id="oCatForm"><input id="oCat" placeholder="${esc(x.catPh)}" autocomplete="off"><button class="btn" type="submit">${esc(x.catAdd)}</button></form>
+    <div class="sugg" id="oSugg">${[...new Set([...x.catSugg,...S.cats])].map(c=>`<button type="button" data-sg="${esc(c)}" aria-pressed="${S.cats.includes(c)}">${esc(c)}</button>`).join("")}</div>`;
+  else if(onbStep===4)body.innerHTML=head(x.prodT,x.prodP)+(onbAdded?`<p class="okline">${esc(x.prodAdded(onbAdded))}</p>`:"")+
+    (onbRows.length?onbRows.map((d,k)=>`<div class="pitem" style="grid-template-columns:56px minmax(0,1fr);margin-bottom:8px"><div class="thumb"><img src="${d.img}" alt=""></div><div class="row2"><input data-on="${k}" placeholder="${esc(x.pName)}" value="${esc(d.name)}"><input data-op="${k}" inputmode="decimal" placeholder="${esc(x.price)}" value="${esc(d.price)}"></div></div>`).join("")+`<p class="warn" id="onbErr" hidden></p>`
+     :`<button type="button" class="btn" id="oPick" style="width:100%">${PH}<span>${esc(x.prodPick)}</span></button>`);
+  else{const L=ONB.links();body.innerHTML=`<div class="done">${DONE}</div><h2>${esc(x.readyT)}</h2><p>${esc(x.readyP)}</p><label>${esc(x.shopTitle||x.bSlug)}</label><div class="sharebar"><code>${esc(L.shop)}</code><button class="ghost" id="oCopyShop" type="button">${esc(x.copyLink)}</button></div>`+
+    (L.priv?`<label>${esc(x.privTitle)}</label><div class="keyline">${esc(x.privHint)}</div><div class="sharebar"><code>${esc(L.priv.replace(/^https?:\/\//,""))}</code><button class="ghost" id="oCopyPriv" type="button">${esc(x.copyLink)}</button></div>`:"")+
+    (phoneValid(normPhone(S.biz.phone))?`<a class="wa" id="oSendMe" style="width:100%" target="_blank" rel="noopener" href="${esc(waUrl(normPhone(S.biz.phone),x.meMsg(L.shopFull||L.shop,L.priv)))}">${WA_ICON}<span>${esc(x.sendMe)}</span></a>`:"")}
+  $("onbNext").textContent=onbStep===0?x.suBtn:onbStep===ONB_N-1?x.goDash:(onbStep===4&&onbRows.length?x.save:x.next);
+  $("onbSkip").textContent=x.skip;$("onbSkip").hidden=onbStep===0||onbStep===ONB_N-1};
+$("onbBody").addEventListener("click",e=>{const sg=e.target.closest("[data-sg]");if(sg){const c=sg.dataset.sg;S.cats=S.cats.includes(c)?S.cats.filter(v=>v!==c):[...S.cats,c];sg.setAttribute("aria-pressed",String(S.cats.includes(c)));return}
+  if(e.target.closest("#oPick")){$("onbFiles").click();return}
+  if(e.target.closest("#oCopyShop")){const L=ONB.links();copy(L.shopFull||L.shop);return}
+  if(e.target.closest("#oCopyPriv")){copy(ONB.links().priv);return}});
+$("onbBody").addEventListener("submit",e=>{if(e.target.id!=="oCatForm")return;e.preventDefault();const v=$("oCat").value.trim().slice(0,40);if(v&&!S.cats.includes(v))S.cats.push(v);renderOnb()});
+$("onbBody").addEventListener("input",e=>{const n=e.target.dataset.on,pr=e.target.dataset.op;if(n!==undefined)onbRows[+n].name=e.target.value;if(pr!==undefined)onbRows[+pr].price=e.target.value});
+$("onbLogo").addEventListener("change",()=>{const f=$("onbLogo").files[0];if(f)readPhoto(f,async u=>{try{await ONB.logo(u);renderOnb()}catch(er){fail(er)}});$("onbLogo").value=""});
+$("onbFiles").addEventListener("change",()=>{const files=[...$("onbFiles").files].slice(0,20);if(!files.length)return;let left=files.length;const got=[];
+  files.forEach((f,k)=>readPhoto(f,u=>{got[k]={img:u,name:"",price:""};if(--left===0){onbRows=got.filter(Boolean);renderOnb()}}));$("onbFiles").value=""});
+const onbGo=()=>{onbStep++;renderOnb();$("onbBody").scrollTop=0};
+$("onbNext").addEventListener("click",async()=>{const x=t(),btn=$("onbNext");if(btn.classList.contains("busy"))return;btn.classList.add("busy");
+  try{
+    if(onbStep===0){const name=$("suName").value.trim().slice(0,80),ph=normPhone($("suPhone").value.trim());
+      if(!name){$("onbErr").textContent=x.errs?x.errs.bad_name:x.errName;$("suName").focus();return}
+      if(!phoneValid(ph)){$("onbErr").textContent=x.phoneBad;$("suPhone").focus();return}
+      try{await ONB.signup(name,ph)}catch(er){$("onbErr").textContent=(x.errs||{})[String(er.message)]||x.err||String(er.message);return}
+      onbGo();return}
+    if(onbStep===2){await ONB.info($("oCity").value.trim().slice(0,60),$("oMin").value.trim());onbGo();return}
+    if(onbStep===3){await ONB.cats(S.cats.slice(0,50));onbGo();return}
+    if(onbStep===4&&onbRows.length){const rows=onbRows.map(r=>({img:r.img,name:String(r.name||"").trim().slice(0,120),price:num(r.price)}));
+      if(rows.some(r=>!r.name||!(r.price>=0))){const e=$("onbErr");e.textContent=x.bulkErr;e.hidden=false;return}
+      onbAdded+=await ONB.products(rows);onbRows=[];onbGo();return}
+    if(onbStep===ONB_N-1){ONB.finish();return}
+    onbGo()}
+  catch(er){if(typeof fail==="function")fail(er)}finally{btn.classList.remove("busy")}});
+$("onbSkip").addEventListener("click",()=>{if(onbStep===4)onbRows=[];if(onbStep>0&&onbStep<ONB_N-1)onbGo()});
+/* ---------- product form ---------- */
+let editId=null,draftImg=null,delArmed=false;
+const catOptions=sel=>`<option value="">${esc(t().noCat)}</option>`+S.cats.map(c=>`<option value="${esc(c)}"${c===sel?" selected":""}>${esc(c)}</option>`).join("");
+const openProd=id=>{const x=t(),p=S.products.find(p=>p.id===id);editId=id;draftImg=p?.img||null;delArmed=false;
+  $("tProdTitle").textContent=p?x.prod:x.newProd;$("pName").value=p?.name||"";$("pPrice").value=p?String(p.price).replace(".",","):"";$("pUnit").value=p?.unit||"piece";
+  $("pStock").value=p&&p.stock!==null&&p.stock!==undefined?p.stock:"";$("pCat").innerHTML=catOptions(p?.cat||"");$("pFile").value="";$("pErr").hidden=true;
+  $("pDel").hidden=!p;$("pDel").textContent=x.del;$("pThumb").innerHTML=p?picOf({img:draftImg}):PH;$("prodVeil").hidden=false;$("pName").focus()};
+const closeProd=()=>{$("prodVeil").hidden=true};
+$("pCancel").addEventListener("click",closeProd);
+$("prodVeil").addEventListener("click",e=>{if(e.target.id==="prodVeil")closeProd()});
+$("pFile").addEventListener("change",()=>{const f=$("pFile").files[0];if(f)readPhoto(f,u=>{draftImg=u;$("pThumb").innerHTML=`<img src="${u}" alt="">`})});
+$("prodForm").addEventListener("submit",async e=>{e.preventDefault();const x=t(),name=$("pName").value.trim().slice(0,120),price=num($("pPrice").value),sRaw=$("pStock").value.trim(),err=$("pErr");
+  if(!name){err.textContent=x.errName;err.hidden=false;return}
+  if(!(price>=0)){err.textContent=x.errPrice;err.hidden=false;return}
+  const stock=sRaw===""?null:Math.max(0,Math.floor(num(sRaw)||0));
+  const old=S.products.find(p=>p.id===editId);
+  const p={...(old||{id:""}),name,price,unit:$("pUnit").value,stock,cat:$("pCat").value,lastStock:null};
+  const body=prodPayload(p);if(draftImg&&draftImg!==(old&&old.img)){body.img=draftImg;p.img=draftImg}
+  const f=$("prodForm");f.classList.add("busy");
+  try{p.id=await api("save_product",{p_token:R.token,p:body})}catch(er){fail(er);return}finally{f.classList.remove("busy")}
+  if(old)S.products=S.products.map(q=>q.id===old.id?p:q);else S.products.push(p);
+  closeProd();renderList();renderShop()});
+$("pDel").addEventListener("click",()=>{const x=t();if(!delArmed){delArmed=true;$("pDel").textContent=x.delAsk;return}
+  const id=editId;api("delete_product",{p_token:R.token,p_id:id}).then(()=>{S.products=S.products.filter(p=>p.id!==id);delete cart[id];closeProd();renderList();renderShop()}).catch(fail)});
+
+/* ---------- several products at once ---------- */
+$("bulkFile").addEventListener("change",()=>{const files=[...$("bulkFile").files].slice(0,20);if(!files.length)return;bulkDrafts=[];let left=files.length;
+  files.forEach((f,i)=>readPhoto(f,u=>{bulkDrafts[i]={img:u,name:"",price:""};if(--left===0)openBulk()}));$("bulkFile").value=""});
+const openBulk=()=>{const x=t();bulkDrafts=bulkDrafts.filter(Boolean);$("bulkErr").hidden=true;
+  $("bulkRows").innerHTML=bulkDrafts.map((d,i)=>`<div class="pitem" style="grid-template-columns:56px minmax(0,1fr)"><div class="thumb"><img src="${d.img}" alt=""></div><div class="row2"><input data-bn="${i}" placeholder="${esc(x.pName)}"><input data-bp="${i}" inputmode="decimal" placeholder="${esc(x.price)}"></div></div>`).join("");
+  $("bulkVeil").hidden=false};
+$("bulkCancel").addEventListener("click",()=>{$("bulkVeil").hidden=true;bulkDrafts=[]});
+$("bulkForm").addEventListener("submit",async e=>{e.preventDefault();const rows=bulkDrafts.map((d,i)=>({img:d.img,name:document.querySelector(`[data-bn="${i}"]`).value.trim().slice(0,120),price:num(document.querySelector(`[data-bp="${i}"]`).value)}));
+  if(rows.some(r=>!r.name||!(r.price>=0))){$("bulkErr").textContent=t().bulkErr;$("bulkErr").hidden=false;return}
+  const f=$("bulkForm");f.classList.add("busy");
+  try{for(const r of rows){const p={id:"",name:r.name,price:r.price,unit:"piece",stock:null,cat:"",img:r.img};const body=prodPayload(p);body.img=r.img;p.id=await api("save_product",{p_token:R.token,p:body});S.products.push(p)}}
+  catch(er){fail(er)}finally{f.classList.remove("busy")}
+  $("bulkVeil").hidden=true;bulkDrafts=[];renderList();renderShop()});
+
+/* ---------- shop ---------- */
+const renderShop=()=>{const x=t(),b=S.biz,ph=normPhone(b.phone);
+  const used=S.cats.filter(c=>S.products.some(p=>p.cat===c));if(cat&&!used.includes(cat))cat="";
+  $("chips").hidden=!used.length;$("chips").innerHTML=[["",x.all],...used.map(c=>[c,c])].map(([v,l])=>`<button type="button" data-cat="${esc(v)}" aria-pressed="${v===cat}">${esc(l)}</button>`).join("");
+  const qq=query.trim().toLowerCase(),list=S.products.filter(p=>(!cat||p.cat===cat)&&(!qq||p.name.toLowerCase().includes(qq)));
+  $("grid").innerHTML=!S.products.length?`<div class="box empty" style="grid-column:1/-1"><div class="ic">${BOX}</div><p style="margin:0">${esc(x.emptyShop)}</p></div>`:list.length?list.map(cardHtml).join(""):`<p class="empty" style="grid-column:1/-1;color:var(--soft)">${esc(x.empty)}</p>`;
+  $("contact").hidden=!phoneValid(ph);if(phoneValid(ph)){$("contactLink").href=waUrl(ph,"");$("contactLink").innerHTML=`<span>${esc(b.phone)}</span>${WA_ICON}`}
+  $("tFoot").hidden=S.pro;$("pdfWrap").hidden=!S.pro;
+  renderBar()};
+const cardHtml=p=>{const x=t(),st=stockOf(p),q=cart[p.id]||0,ph=normPhone(S.biz.phone);
+  const tag=st===0?`<span class="pill out tag">${esc(x.out)}</span>`:"";
+  const ctl=st===0?`<div class="soldout">${esc(x.out)}</div>`:`<div class="row"><a class="wai" href="${esc(waUrl(ph,x.askMsg(p.name)))}" target="_blank" rel="noopener" aria-label="${esc(x.ask)}">${WA_ICON}</a><div class="qty"><button type="button" class="m" data-dec="${esc(p.id)}" aria-label="-" ${q?"":"disabled"}>−</button><input data-q="${esc(p.id)}" inputmode="numeric" value="${q}" aria-label="${esc(p.name)}"><button type="button" class="p" data-inc="${esc(p.id)}" aria-label="+" ${q>=st?"disabled":""}>+</button></div></div>`;
+  return `<article class="card" data-card="${esc(p.id)}"><div class="pic">${picOf(p)}${tag}</div><h3>${esc(p.name)}</h3><div class="pr">${esc(money(p.price))} <small>/ ${esc(unitName(p.unit))}</small></div>${ctl}</article>`};
+const setQty=(id,q)=>{const p=S.products.find(p=>p.id===id);if(!p)return;q=Math.max(0,Math.min(stockOf(p),Math.floor(q)||0));if(q)cart[id]=q;else delete cart[id];
+  const card=document.querySelector(`[data-card="${CSS.escape(id)}"]`);if(card){const tmp=document.createElement("div");tmp.innerHTML=cardHtml(p);card.replaceWith(tmp.firstElementChild)}
+  renderBar();snap()};
+const renderBar=()=>{const x=t(),lines=cartLines(S.products,cart),n=lines.reduce((a,l)=>a+l.q,0),tot=cartTotal(lines),min=num(S.biz.min);
+  $("barTotal").textContent=money(tot);$("barCount").textContent=x.items(n);$("cartbar").hidden=!S.products.length;
+  const ob=$("openCart");ob.innerHTML=WA_ICON+"<span></span>";ob.lastChild.textContent=x.order;ob.disabled=!n;
+  const pg=$("prog");pg.hidden=!(min>0&&n);if(min>0){const done=tot>=min;pg.classList.toggle("done",done);$("progText").textContent=done?x.progOk:x.progLeft(fmt(min-tot));$("progBar").style.width=Math.min(100,tot/min*100)+"%"}};
+$("grid").addEventListener("click",e=>{const i=e.target.closest("[data-inc]"),d=e.target.closest("[data-dec]");if(i)setQty(i.dataset.inc,(cart[i.dataset.inc]||0)+1);if(d)setQty(d.dataset.dec,(cart[d.dataset.dec]||0)-1)});
+$("grid").addEventListener("change",e=>{const f=e.target.closest("[data-q]");if(f)setQty(f.dataset.q,num(f.value))});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(b){cat=b.dataset.cat;renderShop()}});
+$("q").addEventListener("input",()=>{query=$("q").value;renderShop()});
+$("pdfBtn").addEventListener("click",()=>{cat="";query="";$("q").value="";renderShop();setTimeout(()=>print(),200)});
+
+/* ---------- cart sheet ---------- */
+const renderCart=()=>{const x=t(),lines=cartLines(S.products,cart),tot=cartTotal(lines),min=num(S.biz.min);
+  $("lines").innerHTML=lines.map(l=>`<li><span>${esc(l.q)} × ${esc(l.p.name)}</span><span>${esc(money(l.sum))}</span></li>`).join("");
+  $("cTotal").textContent=money(tot);const short=min>0&&tot<min;$("minWarn").hidden=!short;if(short)$("minWarn").textContent=x.min(fmt(min));
+  const msg=buildMsg(S.lang,S.biz,lines,info);$("preview").textContent=msg;const a=$("sendWa");a.href=waUrl(normPhone(S.biz.phone),msg);a.setAttribute("aria-disabled",String(!lines.length||short))};
+const openCart=()=>{if(!Object.keys(cart).length)return;["oShop","oName","oAddr","oNote"].forEach(id=>$(id).value=info[{oShop:"shop",oName:"name",oAddr:"addr",oNote:"note"}[id]]);renderCart();$("cartVeil").hidden=false};
+$("openCart").addEventListener("click",openCart);
+$("closeCart").addEventListener("click",()=>$("cartVeil").hidden=true);
+$("cartVeil").addEventListener("click",e=>{if(e.target.id==="cartVeil")$("cartVeil").hidden=true});
+["oShop","oName","oAddr","oNote"].forEach(id=>$(id).addEventListener("input",()=>{info[{oShop:"shop",oName:"name",oAddr:"addr",oNote:"note"}[id]]=$(id).value;renderCart();snap()}));
+$("sendWa").addEventListener("click",()=>{setTimeout(()=>{cart={};info.note="";$("cartVeil").hidden=true;renderShop();snap()},400)});
+addEventListener("keydown",e=>{if(e.key==="Escape"){["cartVeil","prodVeil","bulkVeil"].forEach(i=>$(i).hidden=true)}});
+
+/* ---------- views, language ---------- */
+const show=v=>{["viewMsg","viewOwner","viewAdmin","viewShop"].forEach(i=>$(i).hidden=i!==v);$("tabAdmin").hidden=true};
+const message=(title,txt)=>{$("viewMsg").innerHTML=`<h2>${esc(title)}</h2><p>${esc(txt||"")}</p>`;show("viewMsg")};
+const route=()=>{if(R.mode==="shop"){show("viewShop");renderShop()}else if(R.mode==="edit"){show("viewAdmin");renderList()}};
+const setLang=l=>{if(!T[l])return;S.lang=l;saveS();setTexts();renderTop();renderBiz();renderList();renderShop();if(pane==="cats")renderCats();if(pane==="plans")renderPlans();if(!$("onb").hidden)renderOnb();if(!$("cartVeil").hidden)renderCart();if(R.mode==="admin")renderOwner()};
+$("lang").addEventListener("change",()=>setLang($("lang").value));
+addEventListener("hashchange",()=>location.reload());
+
+/* ---------- Talabia owner admin ---------- */
+let owner={key:"",rows:[],armed:""};try{owner.key=sessionStorage.getItem(AKEY)||""}catch(e){}
+const renderOwner=()=>{const x=t(),v=$("viewOwner");
+  if(!owner.key){v.innerHTML=`<h1>${esc(x.aTitle)}</h1><div class="box" style="margin-top:12px"><label for="aKey">${esc(x.aKey)}</label><input id="aKey" type="password" autocomplete="off" dir="ltr"><button class="btn" id="aGo" type="button" style="width:100%;margin-top:10px">${esc(x.aEnter)}</button></div>`;
+    $("aGo").addEventListener("click",()=>{owner.key=$("aKey").value.trim();loadOwner()});return}
+  const st=r=>r.paid?x.aPaid(r.plan||""):r.active?x.aTrial(Math.max(0,Math.ceil((Date.parse(r.trial_ends_at)-Date.now())/864e5))):x.aLocked;
+  v.innerHTML=`<h1>${esc(x.aTitle)}</h1><p class="sub">${esc(owner.rows.length)} · ${esc(new Date().toLocaleString())}</p><div id="aNew"></div><div class="otable" style="margin-top:12px">`+
+    (owner.rows.length?owner.rows.map(r=>`<div class="orow"><h3>${esc(r.name||r.slug)}</h3><div class="meta" dir="auto">${esc(st(r))} · ${esc(x.aProducts(r.products))} · <span dir="ltr">+${esc(r.phone)}</span> · <a href="${esc(shopUrl(r.slug))}" target="_blank" rel="noopener">${esc(x.aShop)}</a></div>
+      <div class="acts2"><button class="btn" data-a="basic" data-id="${esc(r.id)}">${esc(owner.armed==="basic"+r.id?x.aSure:x.aBasic)}</button><button class="btn" data-a="pro" data-id="${esc(r.id)}">${esc(owner.armed==="pro"+r.id?x.aSure:x.aPro)}</button>
+      <button class="ghost" data-a="extend" data-id="${esc(r.id)}">${esc(x.aExtend)}</button><button class="ghost" data-a="link" data-id="${esc(r.id)}">${esc(owner.armed==="link"+r.id?x.aSure:x.aNewLink)}</button><button class="danger" data-a="lock" data-id="${esc(r.id)}">${esc(owner.armed==="lock"+r.id?x.aSure:x.aLock)}</button></div></div>`).join(""):`<div class="box empty"><p>${esc(x.aEmpty)}</p></div>`)+`</div>`;
+};
+const loadOwner=async()=>{try{owner.rows=await api("admin_list",{p_key:owner.key})||[];try{sessionStorage.setItem(AKEY,owner.key)}catch(e){}}catch(e){fail(e);owner.key="";try{sessionStorage.removeItem(AKEY)}catch(er){}}renderOwner()};
+$("viewOwner").addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,id=b.dataset.id,k=a+id;
+  if(a!=="extend"&&owner.armed!==k){owner.armed=k;renderOwner();return}owner.armed="";
+  try{if(a==="basic"||a==="pro")await api("admin_unlock",{p_key:owner.key,p_id:id,p_plan:a});
+    if(a==="extend")await api("admin_extend",{p_key:owner.key,p_id:id,p_days:3});
+    if(a==="lock")await api("admin_lock",{p_key:owner.key,p_id:id});
+    if(a==="link"){const tok=await api("admin_new_link",{p_key:owner.key,p_id:id});await loadOwner();$("aNew").innerHTML=`<div class="keyline">${esc(t().aLinkMade)}<br><code dir="ltr" style="word-break:break-all">${esc(BASE+"#/e/"+tok)}</code></div>`;return}
+    toast(t().saved)}catch(er){fail(er)}loadOwner()});
+
+/* ---------- start ---------- */
+const boot=async()=>{setTexts();
+  if(!CFG.url){message("Talabia",t().setup);return}
+  if(R.mode==="start"){let tok="";try{tok=localStorage.getItem(TKEY)||""}catch(e){}
+    if(/^[a-f0-9]{64}$/.test(tok)){location.replace(BASE+"#/e/"+tok);location.reload();return}
+    show("viewMsg");$("viewMsg").innerHTML="";$("onb").hidden=false;renderOnb();return}
+  if(R.mode==="admin"){show("viewOwner");$(".tabbar")&&0;renderOwner();if(owner.key)loadOwner();return}
+  if(R.mode==="shop"){let j;try{j=await api("get_shop",{p_slug:R.slug})}catch(e){message("Talabia",t().err);return}
+    if(j.status==="missing"){message("Talabia",t().missing);return}
+    fromServer(j);S.pro=!!j.pro;
+    if(j.status==="locked"){renderTop();message(S.biz.name||"Talabia",t().lockedShop);return}
+    if(S.pro&&/^#[0-9a-f]{6}$/.test(j.color||"")){const r=document.documentElement.style;r.setProperty("--brand",j.color);r.setProperty("--wa",j.color);r.setProperty("--brandDark",j.color)}
+    document.title=(S.biz.name||"Talabia")+" · Talabia";renderTop();route();return}
+  if(R.mode==="edit"){let j;try{j=await api("get_edit",{p_token:R.token})}catch(e){message("Talabia",t().err);return}
+    if(j.status==="missing"){message("Talabia",t().errs.bad_token);return}
+    try{localStorage.setItem(TKEY,R.token)}catch(e){}
+    fromServer(j);setTexts();renderTop();renderBiz();
+    if(S.paid){document.querySelector(".trial").hidden=true}
+    show("viewAdmin");
+    if(S.locked){document.querySelector(".tabbar").hidden=true;setPane("plans");renderPlans()}else{setPane("products");renderList()}
+    return}};
+/* ---------- keep the cart through a reload ---------- */
+const snap=()=>{try{window.claude?.hot?.snapshot(()=>({cart,info}))}catch(e){}};
+const start=d=>{if(d&&d.cart&&typeof d.cart==="object")cart=d.cart;if(d&&d.info)info={...info,...d.info};boot()};
+const h=window.claude?.hot;if(h&&h.ready)h.ready(start);else start(h?.data??{});
+addEventListener("claude:export",e=>e.detail.setRows("#plist",S.products.map(p=>({Produit:p.name,"Prix (DH)":fmt(p.price),Unité:unitName(p.unit),Stock:stockOf(p)===Infinity?"":String(p.stock),Catégorie:p.cat||""}))));
+}
+</script>
+</body>
+</html>
