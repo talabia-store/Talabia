@@ -533,7 +533,7 @@ document.querySelector(".tabbar").addEventListener("click",e=>{const b=e.target.
 const PIXEL="2136345811089217";
 const pixel=()=>{if(window.fbq)return;!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",PIXEL);fbq("track","PageView")};
 const sellerSide=()=>R.mode==="start"||R.mode==="edit";const evDone={};
-const ev=(name,once)=>{try{if(!sellerSide()||(once&&evDone[name]))return;evDone[name]=1;pixel();if(name==="Contact")fbq("track","Contact");else fbq("trackCustom",name)}catch(e){}};
+const ev=(name,once)=>{try{if(!sellerSide()||(once&&evDone[name]))return;evDone[name]=1;pixel();if(name==="Contact"||name==="StartTrial")fbq("track",name);else fbq("trackCustom",name)}catch(e){}};
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("#helpWa,#onbHelp,#setHelp");if(a)ev("Contact");if(e.target.closest&&e.target.closest("#copyLink,#copyShare,#oCopyShop,#oSendMe"))ev("LinkShared",1)},true);
 /* ---------- onboarding hooks (online: saved in Supabase) ---------- */
 const ONB={
@@ -543,7 +543,7 @@ const ONB={
   cats:async list=>{await api("save_cats",{p_token:newTok,p_cats:list});S.cats=list},
   products:async rows=>{let n=0;for(const r of rows){await api("save_product",{p_token:newTok,p:{id:"",name:r.name,price:r.price,unit:"piece",stock:"",last_stock:"",cat:"",img:r.img}});n++}if(n)ev("ProductAdded",1);return n},
   links:()=>({shop:shortUrl(S.biz.slug),shopFull:shopUrl(S.biz.slug),priv:BASE+"#/e/"+newTok}),
-  finish:()=>{ev("SetupDone",1);location.replace(BASE+"#/e/"+newTok);location.reload()}
+  finish:()=>{ev("StartTrial",1);location.replace(BASE+"#/e/"+newTok);location.reload()}
 };
 /* ---------- onboarding: guided setup in 6 steps ---------- */
 const ONB_N=6;let onbRows=[],onbAdded=0;
