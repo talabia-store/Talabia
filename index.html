@@ -531,7 +531,8 @@ const setPane=v=>{pane=v;document.querySelectorAll("[data-pane]").forEach(e=>e.h
 document.querySelector(".tabbar").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b){setPane(b.dataset.tab);scrollTo(0,0)}});
 
 const PIXEL="2136345811089217";
-const pixel=()=>{if(window.fbq)return;!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",PIXEL);fbq("track","PageView")};
+const TEST_MODE=(()=>{try{if(/[?&]test=1/.test(location.search)){localStorage.setItem("talabia.notrack","1");localStorage.removeItem("talabia.token")}return localStorage.getItem("talabia.notrack")==="1"}catch(e){return false}})();
+const pixel=()=>{if(TEST_MODE||window.fbq)return;!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",PIXEL);fbq("track","PageView")};
 const sellerSide=()=>R.mode==="start"||R.mode==="edit";const evDone={};
 const ev=(name,once)=>{try{if(!sellerSide()||(once&&evDone[name]))return;evDone[name]=1;pixel();if(name==="Contact"||name==="StartTrial")fbq("track",name);else fbq("trackCustom",name)}catch(e){}};
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("#helpWa,#onbHelp,#setHelp");if(a)ev("Contact");if(e.target.closest&&e.target.closest("#copyLink,#copyShare,#oCopyShop,#oSendMe"))ev("LinkShared",1)},true);
