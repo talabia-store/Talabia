@@ -532,15 +532,18 @@ document.querySelector(".tabbar").addEventListener("click",e=>{const b=e.target.
 
 const PIXEL="2136345811089217";
 const pixel=()=>{if(window.fbq)return;!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",PIXEL);fbq("track","PageView")};
+const sellerSide=()=>R.mode==="start"||R.mode==="edit";const evDone={};
+const ev=(name,once)=>{try{if(!sellerSide()||(once&&evDone[name]))return;evDone[name]=1;pixel();if(name==="Contact")fbq("track","Contact");else fbq("trackCustom",name)}catch(e){}};
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("#helpWa,#onbHelp,#setHelp");if(a)ev("Contact");if(e.target.closest&&e.target.closest("#copyLink,#copyShare,#oCopyShop,#oSendMe"))ev("LinkShared",1)},true);
 /* ---------- onboarding hooks (online: saved in Supabase) ---------- */
 const ONB={
   signup:async(name,phone)=>{const r=await api("signup",{p_name:name,p_phone:phone,p_slug:slugify(name)});newTok=r.token;try{pixel();fbq("track","CompleteRegistration")}catch(e){}S.biz.name=name;S.biz.phone=phone;S.biz.slug=r.slug;try{localStorage.setItem(TKEY,newTok)}catch(e){}return true},
   logo:async u=>{await api("save_info",{p_token:newTok,p:{logo:u}});S.biz.logo=u},
   info:async(city,min)=>{await api("save_info",{p_token:newTok,p:{city:city,min_order:num(min)||0}});S.biz.city=city;S.biz.min=min},
   cats:async list=>{await api("save_cats",{p_token:newTok,p_cats:list});S.cats=list},
-  products:async rows=>{let n=0;for(const r of rows){await api("save_product",{p_token:newTok,p:{id:"",name:r.name,price:r.price,unit:"piece",stock:"",last_stock:"",cat:"",img:r.img}});n++}return n},
+  products:async rows=>{let n=0;for(const r of rows){await api("save_product",{p_token:newTok,p:{id:"",name:r.name,price:r.price,unit:"piece",stock:"",last_stock:"",cat:"",img:r.img}});n++}if(n)ev("ProductAdded",1);return n},
   links:()=>({shop:shortUrl(S.biz.slug),shopFull:shopUrl(S.biz.slug),priv:BASE+"#/e/"+newTok}),
-  finish:()=>{location.replace(BASE+"#/e/"+newTok);location.reload()}
+  finish:()=>{ev("SetupDone",1);location.replace(BASE+"#/e/"+newTok);location.reload()}
 };
 /* ---------- onboarding: guided setup in 6 steps ---------- */
 const ONB_N=6;let onbRows=[],onbAdded=0;
@@ -611,6 +614,7 @@ $("prodForm").addEventListener("submit",async e=>{e.preventDefault();const x=t()
   const body=prodPayload(p);if(draftImg&&draftImg!==(old&&old.img)){body.img=draftImg;p.img=draftImg}
   const f=$("prodForm");f.classList.add("busy");
   try{p.id=await api("save_product",{p_token:R.token,p:body})}catch(er){fail(er);return}finally{f.classList.remove("busy")}
+  if(!old)ev("ProductAdded",1);
   if(old)S.products=S.products.map(q=>q.id===old.id?p:q);else S.products.push(p);
   closeProd();renderList();renderShop()});
 $("pDel").addEventListener("click",()=>{const x=t();if(!delArmed){delArmed=true;$("pDel").textContent=x.delAsk;return}
@@ -626,7 +630,7 @@ $("bulkCancel").addEventListener("click",()=>{$("bulkVeil").hidden=true;bulkDraf
 $("bulkForm").addEventListener("submit",async e=>{e.preventDefault();const rows=bulkDrafts.map((d,i)=>({img:d.img,name:document.querySelector(`[data-bn="${i}"]`).value.trim().slice(0,120),price:num(document.querySelector(`[data-bp="${i}"]`).value)}));
   if(rows.some(r=>!r.name||!(r.price>=0))){$("bulkErr").textContent=t().bulkErr;$("bulkErr").hidden=false;return}
   const f=$("bulkForm");f.classList.add("busy");
-  try{for(const r of rows){const p={id:"",name:r.name,price:r.price,unit:"piece",stock:null,cat:"",img:r.img};const body=prodPayload(p);body.img=r.img;p.id=await api("save_product",{p_token:R.token,p:body});S.products.push(p)}}
+  try{for(const r of rows){const p={id:"",name:r.name,price:r.price,unit:"piece",stock:null,cat:"",img:r.img};const body=prodPayload(p);body.img=r.img;p.id=await api("save_product",{p_token:R.token,p:body});S.products.push(p);ev("ProductAdded",1)}}
   catch(er){fail(er)}finally{f.classList.remove("busy")}
   $("bulkVeil").hidden=true;bulkDrafts=[];renderList();renderShop()});
 
@@ -712,7 +716,7 @@ const boot=async()=>{setTexts();
     document.title=(S.biz.name||"Talabia")+" · Talabia";renderTop();route();return}
   if(R.mode==="edit"){let j;try{j=await api("get_edit",{p_token:R.token})}catch(e){message("Talabia",t().err);return}
     if(j.status==="missing"){message("Talabia",t().errs.bad_token);return}
-    try{localStorage.setItem(TKEY,R.token)}catch(e){}
+    try{localStorage.setItem(TKEY,R.token)}catch(e){}try{pixel()}catch(e){}
     fromServer(j);setTexts();renderTop();renderBiz();
     if(S.paid){document.querySelector(".trial").hidden=true}
     show("viewAdmin");
