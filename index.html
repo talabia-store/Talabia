@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Talabia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -450,7 +451,7 @@ let infoT;const pushInfo=(now)=>{clearTimeout(infoT);const go=()=>api("save_info
 const t=()=>T[S.lang];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const isImg=v=>typeof v==="string"&&/^data:image\/(jpeg|png|webp);base64,/.test(v);
+const isImg=v=>typeof v==="string"&&v.length<200000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v);
 const PH=`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>`;
 const STORE=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg>`;
 const PEN=`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`;
@@ -533,9 +534,11 @@ document.querySelector(".tabbar").addEventListener("click",e=>{const b=e.target.
 
 const PIXEL="2136345811089217";
 const TEST_MODE=(()=>{try{if(/[?&]test=1/.test(location.search)){localStorage.setItem("talabia.notrack","1");localStorage.removeItem("talabia.token")}return localStorage.getItem("talabia.notrack")==="1"}catch(e){return false}})();
-const pixel=()=>{if(TEST_MODE||window.fbq)return;!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",PIXEL);fbq("track","PageView")};
+const privateUrl=()=>/\/e\//.test(location.hash);
+const beacon=n=>{try{if(TEST_MODE)return;new Image().src="https://www.facebook.com/tr?id="+PIXEL+"&ev="+encodeURIComponent(n)+"&dl="+encodeURIComponent(location.origin+location.pathname)+"&noscript=1"}catch(e){}};
+const pixel=()=>{if(TEST_MODE||window.fbq||privateUrl())return;!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq.disablePushState=true;fbq("set","autoConfig",false,PIXEL);fbq("init",PIXEL);fbq("track","PageView")};
 const sellerSide=()=>R.mode==="start"||R.mode==="edit";const evDone={};
-const ev=(name,once)=>{try{if(!sellerSide()||(once&&evDone[name]))return;evDone[name]=1;pixel();if(name==="Contact"||name==="StartTrial")fbq("track",name);else fbq("trackCustom",name)}catch(e){}};
+const ev=(name,once)=>{try{if(!sellerSide()||(once&&evDone[name]))return;evDone[name]=1;if(TEST_MODE)return;if(privateUrl()||R.mode==="edit"||!window.fbq&&R.mode!=="start"){beacon(name);return}pixel();if(name==="Contact"||name==="StartTrial")fbq("track",name);else fbq("trackCustom",name)}catch(e){}};
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("#helpWa,#onbHelp,#setHelp");if(a)ev("Contact");if(e.target.closest&&e.target.closest("#copyLink,#copyShare,#oCopyShop,#oSendMe"))ev("LinkShared",1)},true);
 /* ---------- onboarding hooks (online: saved in Supabase) ---------- */
 const ONB={
