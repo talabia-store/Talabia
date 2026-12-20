@@ -530,9 +530,11 @@ $("bColor").addEventListener("change",()=>{const c=$("bColor").value;api("save_i
 const setPane=v=>{pane=v;document.querySelectorAll("[data-pane]").forEach(e=>e.hidden=e.dataset.pane!==v);document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===v)));if(v==="cats")renderCats();if(v==="plans")renderPlans()};
 document.querySelector(".tabbar").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b){setPane(b.dataset.tab);scrollTo(0,0)}});
 
+const PIXEL="2136345811089217";
+const pixel=()=>{if(window.fbq)return;!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",PIXEL);fbq("track","PageView")};
 /* ---------- onboarding hooks (online: saved in Supabase) ---------- */
 const ONB={
-  signup:async(name,phone)=>{const r=await api("signup",{p_name:name,p_phone:phone,p_slug:slugify(name)});newTok=r.token;S.biz.name=name;S.biz.phone=phone;S.biz.slug=r.slug;try{localStorage.setItem(TKEY,newTok)}catch(e){}return true},
+  signup:async(name,phone)=>{const r=await api("signup",{p_name:name,p_phone:phone,p_slug:slugify(name)});newTok=r.token;try{pixel();fbq("track","CompleteRegistration")}catch(e){}S.biz.name=name;S.biz.phone=phone;S.biz.slug=r.slug;try{localStorage.setItem(TKEY,newTok)}catch(e){}return true},
   logo:async u=>{await api("save_info",{p_token:newTok,p:{logo:u}});S.biz.logo=u},
   info:async(city,min)=>{await api("save_info",{p_token:newTok,p:{city:city,min_order:num(min)||0}});S.biz.city=city;S.biz.min=min},
   cats:async list=>{await api("save_cats",{p_token:newTok,p_cats:list});S.cats=list},
@@ -700,7 +702,7 @@ const boot=async()=>{setTexts();
   if(!CFG.url){message("Talabia",t().setup);return}
   if(R.mode==="start"){let tok="";try{tok=localStorage.getItem(TKEY)||""}catch(e){}
     if(/^[a-f0-9]{64}$/.test(tok)){location.replace(BASE+"#/e/"+tok);location.reload();return}
-    show("viewMsg");$("viewMsg").innerHTML="";$("onb").hidden=false;renderOnb();return}
+    show("viewMsg");$("viewMsg").innerHTML="";$("onb").hidden=false;renderOnb();try{pixel()}catch(e){}return}
   if(R.mode==="admin"){show("viewOwner");$(".tabbar")&&0;renderOwner();if(owner.key)loadOwner();return}
   if(R.mode==="shop"){let j;try{j=await api("get_shop",{p_slug:R.slug})}catch(e){message("Talabia",t().err);return}
     if(j.status==="missing"){message("Talabia",t().missing);return}
