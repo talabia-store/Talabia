@@ -463,8 +463,8 @@ const unitName=u=>t().units[u]||u;
 const money=n=>fmt(n)+" "+t().cur;
 const slugOf=()=>S.biz.slug||slugify(S.biz.name);
 let toastT;const toast=m=>{const e=$("toast");e.textContent=m;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,2000)};
-const readPhoto=(f,done)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=480,sc=Math.min(1,s/Math.max(im.width,im.height)),cv=document.createElement("canvas");
-  cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);const g=cv.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height);let q=.72,u=cv.toDataURL("image/jpeg",q);while(u.length>110000&&q>.3){q-=.1;u=cv.toDataURL("image/jpeg",q)}done(u)};im.onerror=()=>toast(t().photoErr);im.src=r.result};r.readAsDataURL(f)};
+const readPhoto=(f,done,skip)=>{const r=new FileReader();r.onerror=()=>{toast(t().photoErr);skip&&skip()};r.onload=()=>{const im=new Image();im.onload=()=>{const s=480,sc=Math.min(1,s/Math.max(im.width,im.height)),cv=document.createElement("canvas");
+  cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);const g=cv.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height);let q=.72,u=cv.toDataURL("image/jpeg",q);while(u.length>110000&&q>.3){q-=.1;u=cv.toDataURL("image/jpeg",q)}done(u)};im.onerror=()=>{toast(t().photoErr);skip&&skip()};im.src=r.result};r.readAsDataURL(f)};
 
 /* ---------- texts on screen ---------- */
 const HELP_WA="212671271701";  // Talabia owner's WhatsApp for help and payment
@@ -581,7 +581,7 @@ $("onbBody").addEventListener("submit",e=>{if(e.target.id!=="oCatForm")return;e.
 $("onbBody").addEventListener("input",e=>{const n=e.target.dataset.on,pr=e.target.dataset.op;if(n!==undefined)onbRows[+n].name=e.target.value;if(pr!==undefined)onbRows[+pr].price=e.target.value});
 $("onbLogo").addEventListener("change",()=>{const f=$("onbLogo").files[0];if(f)readPhoto(f,async u=>{try{await ONB.logo(u);renderOnb()}catch(er){fail(er)}});$("onbLogo").value=""});
 $("onbFiles").addEventListener("change",()=>{const files=[...$("onbFiles").files].slice(0,20);if(!files.length)return;let left=files.length;const got=[];
-  files.forEach((f,k)=>readPhoto(f,u=>{got[k]={img:u,name:"",price:""};if(--left===0){onbRows=got.filter(Boolean);renderOnb()}}));$("onbFiles").value=""});
+  const fin=()=>{if(--left===0){onbRows=got.filter(Boolean);renderOnb()}};files.forEach((f,k)=>readPhoto(f,u=>{got[k]={img:u,name:"",price:""};fin()},fin));$("onbFiles").value=""});
 const onbGo=()=>{onbStep++;renderOnb();$("onbBody").scrollTop=0};
 $("onbNext").addEventListener("click",async()=>{const x=t(),btn=$("onbNext");if(btn.classList.contains("busy"))return;btn.classList.add("busy");
   try{
@@ -627,7 +627,7 @@ $("pDel").addEventListener("click",()=>{const x=t();if(!delArmed){delArmed=true;
 
 /* ---------- several products at once ---------- */
 $("bulkFile").addEventListener("change",()=>{const files=[...$("bulkFile").files].slice(0,20);if(!files.length)return;bulkDrafts=[];let left=files.length;
-  files.forEach((f,i)=>readPhoto(f,u=>{bulkDrafts[i]={img:u,name:"",price:""};if(--left===0)openBulk()}));$("bulkFile").value=""});
+  const fin=()=>{if(--left===0&&bulkDrafts.filter(Boolean).length)openBulk()};files.forEach((f,i)=>readPhoto(f,u=>{bulkDrafts[i]={img:u,name:"",price:""};fin()},fin));$("bulkFile").value=""});
 const openBulk=()=>{const x=t();bulkDrafts=bulkDrafts.filter(Boolean);$("bulkErr").hidden=true;
   $("bulkRows").innerHTML=bulkDrafts.map((d,i)=>`<div class="pitem" style="grid-template-columns:56px minmax(0,1fr)"><div class="thumb"><img src="${d.img}" alt=""></div><div class="row2"><input data-bn="${i}" placeholder="${esc(x.pName)}"><input data-bp="${i}" inputmode="decimal" placeholder="${esc(x.price)}"></div></div>`).join("");
   $("bulkVeil").hidden=false};
