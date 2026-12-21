@@ -445,6 +445,7 @@ if(!T[S.lang])S.lang="ar";
 let cart={},info={shop:"",name:"",addr:"",note:""},cat="",query="",pane="products",onbStep=0,bulkDrafts=[],newTok="";
 const saveS=()=>{try{localStorage.setItem(LKEY,S.lang)}catch(e){}return true};
 const BASE=location.origin+location.pathname;
+const goEdit=tok=>{const u=BASE+"#/e/"+tok;location.replace(u);if(!location.search)location.reload()};
 const shopUrl=sl=>BASE+"#/s/"+sl;
 const shortUrl=sl=>shopUrl(sl).replace(/^https?:\/\//,"");
 const api=async(fn,args)=>{if(!CFG.url)throw new Error("setup");
@@ -599,7 +600,7 @@ const ONB={
   cats:async list=>{await api("save_cats",{p_token:newTok,p_cats:list});S.cats=list},
   products:async rows=>{let n=0;for(const r of rows){await api("save_product",{p_token:newTok,p:{id:"",name:r.name,price:r.price,unit:"piece",stock:"",last_stock:"",cat:"",img:r.img}});n++}if(n)ev("ProductAdded",1);return n},
   links:()=>({shop:shortUrl(S.biz.slug),shopFull:shopUrl(S.biz.slug),priv:BASE+"#/e/"+newTok}),
-  finish:()=>{ev("StartTrial",1);try{localStorage.setItem("talabia.a2step","1")}catch(e){}location.replace(BASE+"#/e/"+newTok);location.reload()}
+  finish:()=>{ev("StartTrial",1);try{localStorage.setItem("talabia.a2step","1")}catch(e){}goEdit(newTok)}
 };
 /* ---------- onboarding: guided setup in 6 steps ---------- */
 const ONB_N=8;let onbRows=[],onbAdded=0;
@@ -783,7 +784,7 @@ $("viewOwner").addEventListener("click",async e=>{const b=e.target.closest("[dat
 const boot=async()=>{setTexts();
   if(!CFG.url){message("Talabia",t().setup);return}
   if(R.mode==="start"){let tok="";try{tok=localStorage.getItem(TKEY)||""}catch(e){}
-    if(/^[a-f0-9]{64}$/.test(tok)){location.replace(BASE+"#/e/"+tok);location.reload();return}
+    if(/^[a-f0-9]{64}$/.test(tok)){goEdit(tok);return}
     show("viewMsg");$("viewMsg").innerHTML="";$("onb").hidden=false;renderOnb();try{pixel()}catch(e){}return}
   if(R.mode==="admin"){show("viewOwner");$(".tabbar")&&0;renderOwner();if(owner.key)loadOwner();return}
   if(R.mode==="shop"){let j;try{j=await api("get_shop",{p_slug:R.slug})}catch(e){message("Talabia",t().err);return}
