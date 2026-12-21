@@ -636,7 +636,7 @@ const ev=(name,once)=>{try{if(!sellerSide()||(once&&evDone[name]))return;evDone[
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("#helpWa,#onbHelp,#setHelp");if(a)ev("Contact");if(e.target.closest&&e.target.closest("#copyLink,#copyShare,#oCopyShop,#oSendMe"))ev("LinkShared",1)},true);
 /* ---------- onboarding hooks (online: saved in Supabase) ---------- */
 const ONB={
-  signup:async(name,phone)=>{const r=await api("signup",{p_name:name,p_phone:phone,p_slug:slugify(name)});newTok=r.token;try{pixel();fbq("track","CompleteRegistration")}catch(e){}S.biz.name=name;S.biz.phone=phone;S.biz.slug=r.slug;try{localStorage.setItem(TKEY,newTok)}catch(e){}return true},
+  signup:async(name,phone)=>{const r=await api("signup",{p_name:name,p_phone:phone,p_slug:slugify(name)});newTok=r.token;try{api("save_info",{p_token:newTok,p:{device:devType()}}).catch(()=>{})}catch(e){}try{pixel();fbq("track","CompleteRegistration")}catch(e){}S.biz.name=name;S.biz.phone=phone;S.biz.slug=r.slug;try{localStorage.setItem(TKEY,newTok)}catch(e){}return true},
   logo:async u=>{await api("save_info",{p_token:newTok,p:{logo:u}});S.biz.logo=u},
   info:async(city,min)=>{await api("save_info",{p_token:newTok,p:{city:city,min_order:num(min)||0}});S.biz.city=city;S.biz.min=min},
   cats:async list=>{await api("save_cats",{p_token:newTok,p_cats:list});S.cats=list},
@@ -672,6 +672,9 @@ let onbTrade="",onbTradeOther="",onbCatOther=false;
 const tradeStep=head=>{const d=TX();return head(d.title,d.sub)+`<div class="sugg" id="oTrades">${[...TRADES,"other"].map(k=>`<button type="button" data-tr="${k}" aria-pressed="${onbTrade===k}">${esc(d[k])}</button>`).join("")}</div>`+
   (onbTrade==="other"?`<div class="field"><label for="oTradeOther">${esc(d.label)}</label><input id="oTradeOther" maxlength="40" placeholder="${esc(d.otherPh)}" value="${esc(onbTradeOther)}"></div>`:"")};
 const pickTrade=()=>onbTrade==="other"?onbTradeOther.trim().slice(0,40):onbTrade;
+const devType=()=>{const ua=navigator.userAgent||"";const d=(/iPhone|iPod|iPad/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))?"ios":/Android/i.test(ua)?"and":"pc";return inApp()?d+"-app":d};
+const DEVN={ar:{ios:"iPhone",and:"Android",pc:"كمبيوتر",app:"من فيسبوك/إنستغرام"},fr:{ios:"iPhone",and:"Android",pc:"Ordinateur",app:"via Facebook/Instagram"},en:{ios:"iPhone",and:"Android",pc:"Computer",app:"via Facebook/Instagram"}};
+const devName=v=>{const n=DEVN[S.lang]||DEVN.ar,m=/^(ios|and|pc)(-app)?$/.exec(v||"");return m?n[m[1]]+(m[2]?" ("+n.app+")":""):"—"};
 const inApp=()=>/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|Snapchat|TikTok|musical_ly/i.test(navigator.userAgent||"");
 const iconStep=head=>{const d=TX(),ua=navigator.userAgent||"",ios=/iPhone|iPad|iPod/i.test(ua),and=/Android/i.test(ua);
   const list=a=>`<ol class="icsteps">${a.map((v,k)=>`<li><b>${k+1}</b><span>${esc(v)}</span></li>`).join("")}</ol>`;
@@ -813,7 +816,7 @@ const renderOwner=()=>{const x=t(),v=$("viewOwner");
     $("aGo").addEventListener("click",()=>{owner.key=$("aKey").value.trim();loadOwner()});return}
   const st=r=>r.paid?x.aPaid(r.plan||""):r.active?x.aTrial(Math.max(0,Math.ceil((Date.parse(r.trial_ends_at)-Date.now())/864e5))):x.aLocked;
   v.innerHTML=`<h1>${esc(x.aTitle)}</h1><p class="sub">${esc(owner.rows.length)} · ${esc(new Date().toLocaleString())}</p><div id="aNew"></div><div class="otable" style="margin-top:12px">`+
-    (owner.rows.length?owner.rows.map(r=>`<div class="orow"><h3>${esc(r.name||r.slug)}</h3><div class="meta" dir="auto">${esc(st(r))} · ${esc(x.aProducts(r.products))} · <span dir="ltr">+${esc(r.phone)}</span> · <a href="${esc(shopUrl(r.slug))}" target="_blank" rel="noopener">${esc(x.aShop)}</a></div>
+    (owner.rows.length?owner.rows.map(r=>`<div class="orow"><h3>${esc(r.name||r.slug)}</h3><div class="meta" dir="auto">${esc(st(r))} · ${esc(x.aProducts(r.products))} · <span class="dev">${esc(devName(r.device))}</span> · <span dir="ltr">+${esc(r.phone)}</span> · <a href="${esc(shopUrl(r.slug))}" target="_blank" rel="noopener">${esc(x.aShop)}</a></div>
       <div class="acts2"><button class="btn" data-a="basic" data-id="${esc(r.id)}">${esc(owner.armed==="basic"+r.id?x.aSure:x.aBasic)}</button><button class="btn" data-a="pro" data-id="${esc(r.id)}">${esc(owner.armed==="pro"+r.id?x.aSure:x.aPro)}</button>
       <button class="ghost" data-a="extend" data-id="${esc(r.id)}">${esc(x.aExtend)}</button><button class="ghost" data-a="link" data-id="${esc(r.id)}">${esc(owner.armed==="link"+r.id?x.aSure:x.aNewLink)}</button><button class="danger" data-a="lock" data-id="${esc(r.id)}">${esc(owner.armed==="lock"+r.id?x.aSure:x.aLock)}</button></div></div>`).join(""):`<div class="box empty"><p>${esc(x.aEmpty)}</p></div>`)+`</div>`;
 };
