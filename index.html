@@ -209,6 +209,15 @@ details summary{cursor:pointer;color:var(--navy);font-weight:600;min-height:40px
 .icsteps{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}.icsteps li{display:flex;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px}.icsteps li b{width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--navyInk);display:grid;place-items:center;flex:none;font-size:14px}
 .icwarn{background:#fff6e0;color:#7a4b00;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.6;margin:10px 0}
 .icplat{font-weight:700;margin-top:14px;font-size:14px;color:var(--soft)}
+.a2hs{flex-direction:column;align-items:stretch}.a2head{display:flex;align-items:center;gap:10px}.a2head b{flex:1;margin:0}
+.iosv{display:grid;gap:10px;margin:10px 0}.iosv .st{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px;color:var(--ink)}
+.iosv .n{width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--navyInk);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.iosv .shr{width:44px;height:44px;border-radius:12px;background:#eef4ff;color:#007aff;display:grid;place-items:center;flex:none}.iosv .shr svg{width:26px;height:26px}
+.iosv .down{color:#007aff;display:inline-grid;place-items:center}.iosv .down svg{width:26px;height:26px}
+@media (prefers-reduced-motion:no-preference){.iosv .down{animation:bob 1.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(5px)}}}
+.iosv .row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:#111;font-size:15px;box-shadow:0 1px 3px rgba(0,0,0,.08)}.iosv .row svg{width:22px;height:22px;flex:none}
+.iosv .hint2{font-size:13px;color:var(--soft)}
+.a2hs .a2inst{margin:8px 0 0!important;width:100%;min-height:44px;background:var(--brand,#0b7a40)!important;color:#fff!important;border:0!important;font-weight:700}
 </style>
 </head>
 <body>
@@ -480,6 +489,21 @@ en:{perfume:"Perfumes",clothes:"Clothes",shoes:"Shoes",accessories:"Accessories"
  inapp:"You're inside the Facebook or Instagram app, where this option doesn't exist. Send the links to your WhatsApp with the button below, then open the dashboard link in Safari or Chrome and add the icon from there.",
  open:"Keep your dashboard link in your own WhatsApp, so you always have it:",copy:"Copy dashboard link",done:"Done",later:"Later"}};
 const TX=()=>TRX[S.lang]||TRX.ar;
+const TRX2={ar:{tap:"اضغط على",bottom:"في أسفل الشاشة",then:"ثم اختر",addHome:"إضافة إلى الشاشة الرئيسية",install:"ثبّت Talabia",safari:"افتح هذه الصفحة في Safari أولا.",andTxt:"قائمة المتصفح ⋮ ثم «إضافة إلى الشاشة الرئيسية»."},
+ fr:{tap:"Touchez",bottom:"en bas de l'écran",then:"puis choisissez",addHome:"Sur l'écran d'accueil",install:"Installer Talabia",safari:"Ouvrez d'abord cette page dans Safari.",andTxt:"Menu du navigateur ⋮ puis « Ajouter à l'écran d'accueil »."},
+ en:{tap:"Tap",bottom:"at the bottom of the screen",then:"then choose",addHome:"Add to Home Screen",install:"Install Talabia",safari:"Open this page in Safari first.",andTxt:"Browser menu ⋮, then \u201cAdd to Home screen\u201d."}};
+const TX2=()=>TRX2[S.lang]||TRX2.ar;
+let bip=null;
+const plat=()=>{const ua=navigator.userAgent||"";if(/iPhone|iPod|iPad/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))return"ios";if(/Android/i.test(ua))return"and";return"other"};
+const SHARE_SVG=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/></svg>`;
+const PLUS_SVG=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg>`;
+const DOWN_SVG=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15"/><path d="m6 13 6 6 6-6"/></svg>`;
+const iosVisual=()=>{const d=TX2(),ua=navigator.userAgent||"",notSafari=/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
+  return `<div class="iosv">${notSafari?`<div class="hint2">${esc(d.safari)}</div>`:""}<div class="st"><span class="n">1</span><span>${esc(d.tap)}</span><span class="shr">${SHARE_SVG}</span><span class="hint2">${esc(d.bottom)}</span><span class="down">${DOWN_SVG}</span></div>
+  <div class="st"><span class="n">2</span><span>${esc(d.then)}</span></div><div class="row">${PLUS_SVG}<span>${esc(d.addHome)}</span></div></div>`};
+const doInstall=async()=>{const p=bip;if(!p)return false;bip=null;try{p.prompt();const r=await p.userChoice;return !!r&&r.outcome==="accepted"}catch(e){return false}};
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();bip=e;try{a2hs()}catch(er){}try{if(!$("onb").hidden&&onbStep===ONB_N-1)renderOnb()}catch(er){}});
+addEventListener("appinstalled",()=>{bip=null;try{localStorage.setItem("talabia.a2hs","1");localStorage.removeItem("talabia.a2step")}catch(e){}try{$("a2hs").hidden=true}catch(e){}});
 const tradeName=v=>{const d=TX();return TRADES.includes(v)?d[v]:String(v||"").trim()};
 const tradeLocal=(slug,v)=>{try{const o=JSON.parse(localStorage.getItem("talabia.trade")||"{}");if(v!==undefined){o[slug]=v;localStorage.setItem("talabia.trade",JSON.stringify(o))}return typeof o[slug]==="string"?o[slug]:""}catch(e){return v||""}};
 const saveTrade=(tok,v)=>{S.biz.trade=v;tradeLocal(S.biz.slug,v);return api("save_info",{p_token:tok,p:{trade:v}}).catch(()=>{})};
@@ -625,7 +649,7 @@ const renderOnb=()=>{const x=t(),i=onbStep+1,body=$("onbBody");$("onbCount").tex
     (L.priv?`<label>${esc(x.privTitle)}</label><div class="keyline">${esc(x.privHint)}</div><div class="sharebar"><code>${esc(L.priv.replace(/^https?:\/\//,""))}</code><button class="ghost" id="oCopyPriv" type="button">${esc(x.copyLink)}</button></div>`:"")+
     (phoneValid(normPhone(S.biz.phone))?`<a class="wa" id="oSendMe" style="width:100%" target="_blank" rel="noopener" href="${esc(waUrl(normPhone(S.biz.phone),x.meMsg(L.shopFull||L.shop,L.priv)))}">${WA_ICON}<span>${esc(x.sendMe)}</span></a>`:"")}
   else body.innerHTML=iconStep(head);
-  $("onbNext").textContent=onbStep===0?x.suBtn:onbStep===ONB_N-1?TX().done:(onbStep===5&&onbRows.length?x.save:x.next);
+  $("onbNext").textContent=onbStep===0?x.suBtn:onbStep===ONB_N-1?(bip&&!inApp()?TX2().install:TX().done):(onbStep===5&&onbRows.length?x.save:x.next);
   $("onbSkip").textContent=onbStep===ONB_N-1?TX().later:x.skip;$("onbSkip").hidden=onbStep===0||onbStep===ONB_N-2};
 let onbTrade="",onbTradeOther="";
 const tradeStep=head=>{const d=TX();return head(d.title,d.sub)+`<div class="sugg" id="oTrades">${[...TRADES,"other"].map(k=>`<button type="button" data-tr="${k}" aria-pressed="${onbTrade===k}">${esc(d[k])}</button>`).join("")}</div>`+
@@ -635,7 +659,7 @@ const inApp=()=>/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|Snapchat|TikTok|musi
 const iconStep=head=>{const d=TX(),ua=navigator.userAgent||"",ios=/iPhone|iPad|iPod/i.test(ua),and=/Android/i.test(ua);
   const list=a=>`<ol class="icsteps">${a.map((v,k)=>`<li><b>${k+1}</b><span>${esc(v)}</span></li>`).join("")}</ol>`;
   return head(d.icT,d.icP)+(inApp()?`<div class="icwarn">${esc(d.inapp)}</div>`:"")+
-    (ios?list(d.ios):and?list(d.and):`<div class="icplat">${esc(d.iosT)}</div>${list(d.ios)}<div class="icplat">${esc(d.andT)}</div>${list(d.and)}`)+
+    (inApp()?"":ios?iosVisual():and?(bip?"":list(d.and)):`<div class="icplat">${esc(d.iosT)}</div>${iosVisual()}<div class="icplat">${esc(d.andT)}</div>${list(d.and)}`)+
     (inApp()?"":`<p class="hint">${esc(d.open)}</p>`)+(()=>{const x=t(),priv=BASE+"#/e/"+(R.token||newTok),ph=normPhone(S.biz.phone||"");
     return `<a class="wa" id="oSendMeIcon" style="width:100%;margin-top:6px" target="_blank" rel="noopener" href="${esc(waUrl(ph,x.meMsg(shopUrl(S.biz.slug),priv)))}">${WA_ICON}<span>${esc(x.sendMe)}</span></a>`})()};
 const iconDone=added=>{try{localStorage.removeItem("talabia.a2step");if(added)localStorage.setItem("talabia.a2hs","1")}catch(e){}$("onb").hidden=true;try{a2hs()}catch(e){}};
@@ -668,7 +692,7 @@ $("onbNext").addEventListener("click",async()=>{const x=t(),btn=$("onbNext");if(
       onbAdded+=await ONB.products(rows);onbRows=[];onbGo();return}
     if(onbStep===1){const v=pickTrade();if(v)await saveTrade(newTok,v);onbGo();return}
     if(onbStep===ONB_N-2){ONB.finish();return}
-    if(onbStep===ONB_N-1){iconDone(true);return}
+    if(onbStep===ONB_N-1){if(bip&&!inApp()){const ok=await doInstall();if(ok)iconDone(true);else renderOnb();return}iconDone(true);return}
     onbGo()}
   catch(er){if(typeof fail==="function")fail(er)}finally{btn.classList.remove("busy")}});
 $("onbSkip").addEventListener("click",()=>{if(onbStep===5)onbRows=[];if(onbStep===ONB_N-1){iconDone(false);return}if(onbStep>0&&onbStep<ONB_N-2)onbGo()});
@@ -755,7 +779,11 @@ addEventListener("keydown",e=>{if(e.key==="Escape"){["cartVeil","prodVeil","bulk
 const show=v=>{["viewMsg","viewOwner","viewAdmin","viewShop"].forEach(i=>$(i).hidden=i!==v);$("tabAdmin").hidden=true};
 const message=(title,txt)=>{$("viewMsg").innerHTML=`<h2>${esc(title)}</h2><p>${esc(txt||"")}</p>`;show("viewMsg")};
 const A2HS={ar:{t:"أضف Talabia إلى شاشة هاتفك",i:"آيفون: افتح الرابط في Safari، زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».",a:"أندرويد: قائمة المتصفح ⋮ ثم «إضافة إلى الشاشة الرئيسية».",x:"فهمت"},fr:{t:"Ajoutez Talabia à l'écran de votre téléphone",i:"iPhone : ouvrez le lien dans Safari, bouton Partager, puis « Sur l'écran d'accueil ».",a:"Android : menu du navigateur ⋮ puis « Ajouter à l'écran d'accueil ».",x:"OK"},en:{t:"Add Talabia to your phone's home screen",i:"iPhone: open the link in Safari, tap Share, then Add to Home Screen.",a:"Android: browser menu ⋮, then Add to Home screen.",x:"Got it"}};
-const a2hs=()=>{const b=$("a2hs");if(!b)return;let off=false;try{off=localStorage.getItem("talabia.a2hs")==="1"||navigator.standalone===true||matchMedia("(display-mode: standalone)").matches}catch(e){}if(off||R.mode!=="edit"){b.hidden=true;return}const x=A2HS[S.lang]||A2HS.ar;b.innerHTML=`<div><b>${esc(x.t)}</b><span>${esc(x.i)}</span><span>${esc(x.a)}</span></div><button type="button" id="a2hsOk">${esc(x.x)}</button>`;b.hidden=false;$("a2hsOk").onclick=()=>{try{localStorage.setItem("talabia.a2hs","1")}catch(e){}b.hidden=true}};
+const a2hs=()=>{const b=$("a2hs");if(!b)return;let off=false;try{off=localStorage.getItem("talabia.a2hs")==="1"||navigator.standalone===true||matchMedia("(display-mode: standalone)").matches}catch(e){}if(off||R.mode!=="edit"){b.hidden=true;return}const x=A2HS[S.lang]||A2HS.ar,d2=TX2(),pf=plat(),ia=inApp();
+  const body=ia?`<span>${esc(TX().inapp)}</span>`:pf==="ios"?iosVisual():pf==="and"?(bip?`<button type="button" class="a2inst" id="a2hsInst">${esc(d2.install)}</button>`:`<span>${esc(d2.andTxt)}</span>`):`<span>${esc(x.i)}</span><span>${esc(x.a)}</span>`;
+  b.innerHTML=`<div class="a2head"><b>${esc(x.t)}</b><button type="button" id="a2hsOk">${esc(x.x)}</button></div>`+body;b.hidden=false;
+  $("a2hsOk").onclick=()=>{try{localStorage.setItem("talabia.a2hs","1")}catch(e){}b.hidden=true};
+  const ib=$("a2hsInst");if(ib)ib.onclick=async()=>{const ok=await doInstall();if(ok){try{localStorage.setItem("talabia.a2hs","1")}catch(e){}b.hidden=true}else a2hs()}};
 const route=()=>{if(R.mode==="shop"){show("viewShop");renderShop()}else if(R.mode==="edit"){show("viewAdmin");renderList();try{a2hs()}catch(e){}}};
 const setLang=l=>{if(!T[l])return;S.lang=l;saveS();setTexts();renderTop();renderBiz();renderList();renderShop();if(pane==="cats")renderCats();if(pane==="plans")renderPlans();if(!$("onb").hidden)renderOnb();if(!$("cartVeil").hidden)renderCart();if(R.mode==="admin")renderOwner()};
 $("lang").addEventListener("change",()=>setLang($("lang").value));
