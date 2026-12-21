@@ -62,6 +62,7 @@ svg.i{width:20px;height:20px;flex:none}
 [dir=rtl] .sharebar{padding:8px 12px 8px 8px}
 .sharebar code{flex:1;font:600 14px/1.3 Inter,monospace;direction:ltr;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sharebar button{min-height:36px;padding:0 12px;font-size:13.5px}
+.backbar{display:inline-flex;align-items:center;gap:4px;background:none;border:0;padding:4px 0;margin:0 0 8px;color:var(--navy);font:inherit;font-weight:700;font-size:15px;cursor:pointer;min-height:36px}.backbar svg{width:20px;height:20px}[dir=rtl] .backbar svg{transform:scaleX(-1)}
 .headrow{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
 .box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
 .empty{text-align:center;padding:30px 16px}
@@ -251,7 +252,7 @@ details summary{cursor:pointer;color:var(--navy);font-weight:600;min-height:40px
   </section>
 
   <section class="page" data-pane="cats" hidden>
-    <div class="headrow"><div><h1 id="tCats"></h1><p class="sub" id="tCatsSub"></p></div></div>
+    <button type="button" class="backbar" data-back><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span class="tBack"></span></button><div class="headrow"><div><h1 id="tCats"></h1><p class="sub" id="tCatsSub"></p></div></div>
     <div class="box">
       <form class="catadd" id="catForm"><input id="catName" autocomplete="off"><button class="btn" type="submit" id="catAddBtn"></button></form>
       <div class="clist" id="clist"></div>
@@ -259,7 +260,7 @@ details summary{cursor:pointer;color:var(--navy);font-weight:600;min-height:40px
   </section>
 
   <section class="page" data-pane="settings" hidden>
-    <div class="headrow"><div><h1 id="tSettings"></h1><p class="sub" id="tSettingsSub"></p></div></div>
+    <button type="button" class="backbar" data-back><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span class="tBack"></span></button><div class="headrow"><div><h1 id="tSettings"></h1><p class="sub" id="tSettingsSub"></p></div></div>
     <div class="box">
       <div class="field"><label id="tLogo"></label><div class="logoup"><div class="slogo" id="setLogo"></div><label class="ghost" for="logoFile"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg><span id="tLogoBtn"></span></label><input id="logoFile" type="file" accept="image/*"></div></div>
       <div class="field"><label for="bName" id="tBName"></label><input id="bName" autocomplete="organization"></div>
@@ -278,7 +279,7 @@ details summary{cursor:pointer;color:var(--navy);font-weight:600;min-height:40px
   </section>
 
   <section class="page" data-pane="plans" hidden>
-    <div class="headrow"><div><h1 id="tPlans"></h1><p class="sub" id="tPlansSub"></p></div></div>
+    <button type="button" class="backbar" data-back><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span class="tBack"></span></button><div class="headrow"><div><h1 id="tPlans"></h1><p class="sub" id="tPlansSub"></p></div></div>
     <div id="plansBox"></div>
   </section>
 
@@ -327,7 +328,7 @@ details summary{cursor:pointer;color:var(--navy);font-weight:600;min-height:40px
 
 <div class="veil" id="prodVeil" hidden>
   <form class="sheet" id="prodForm" role="dialog" aria-modal="true" aria-labelledby="tProdTitle" novalidate>
-    <h2 id="tProdTitle"></h2>
+    <button type="button" class="backbar" data-backveil="prodVeil"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span class="tBack"></span></button><h2 id="tProdTitle"></h2>
     <div class="field picker"><div class="thumb" id="pThumb"></div><div style="flex:1"><label for="pFile" id="tPPhoto"></label><input id="pFile" type="file" accept="image/*"></div></div>
     <div class="field"><label for="pName" id="tPName"></label><input id="pName" required></div>
     <div class="row2"><div class="field"><label for="pPrice" id="tPPrice"></label><input id="pPrice" inputmode="decimal" required></div><div class="field"><label for="pUnit" id="tPUnit"></label><select id="pUnit"></select></div></div>
@@ -341,7 +342,7 @@ details summary{cursor:pointer;color:var(--navy);font-weight:600;min-height:40px
 
 <div class="veil" id="bulkVeil" hidden>
   <form class="sheet" id="bulkForm" role="dialog" aria-modal="true" aria-labelledby="tBulkTitle" novalidate>
-    <h2 id="tBulkTitle"></h2><p class="hint" id="tBulkHelp" style="margin:-6px 0 12px"></p>
+    <button type="button" class="backbar" data-backveil="bulkVeil"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span class="tBack"></span></button><h2 id="tBulkTitle"></h2><p class="hint" id="tBulkHelp" style="margin:-6px 0 12px"></p>
     <div id="bulkRows"></div>
     <p class="warn" id="bulkErr" hidden></p>
     <div class="acts2"><button type="button" class="ghost" id="bulkCancel"></button><button type="submit" class="btn" id="bulkSave"></button></div>
@@ -566,7 +567,7 @@ const setHelp=()=>{const x=t(),u=waUrl(HELP_WA,x.helpMsg(S.biz.name||""));
   const o=$("onbHelp");o.href=u;o.innerHTML=WA_ICON+"<span></span>";o.lastChild.textContent=x.helpShort;
   const w=$("setHelp");w.href=u;w.innerHTML=WA_ICON+"<span></span>";w.lastChild.textContent=x.help};
 addEventListener("hashchange",()=>{try{setHelp()}catch(e){}});
-const setTexts=()=>{const x=t();setTimeout(()=>{try{setHelp()}catch(e){}},0);document.documentElement.lang=S.lang;document.documentElement.dir=x.dir;$("lang").value=S.lang;
+const setTexts=()=>{const x=t();document.querySelectorAll(".tBack").forEach(e=>e.textContent=x.back||"رجوع");setTimeout(()=>{try{setHelp()}catch(e){}},0);document.documentElement.lang=S.lang;document.documentElement.dir=x.dir;$("lang").value=S.lang;
   const map={tActivate:"activate",copyLink:"copyLink",copyShare:"copyShare",tProducts:"products",addProd:"add",tCats:"cats",tCatsSub:"catsSub",catAddBtn:"catAdd",tSettings:"settings",tSettingsSub:"settingsSub",tLogo:"logo",tLogoBtn:"logoBtn",tBName:"bName",tBSlug:"bSlug",tSlugHint:"slugHint",tBPhone:"bPhone",tBCity:"bCity",tBMin:"bMin",saveSet:"save",
   tNavP:"navP",tNavC:"navC",tNavS:"navS",tNavShop:"navShop",tContact:"contact",tFoot:"foot",tCart:"cart",tTotal:"total",tOShop:"oShop",tOName:"oName",tOAddr:"oAddr",tONote:"oNote",tPreview:"preview",closeCart:"back",tWaHelp:"waHelp",
   tPPhoto:"photo",tPName:"pName",tPPrice:"price",tPUnit:"unit",tPStock:"stock",tPCat:"cat",tStockHelp:"stockHelp",pCancel:"cancel",pSave:"save",pDel:"del",tPlans:"plans",tPlansSub:"plansSub",openPlans:"plans",tBulkTitle:"bulk",tBulkHelp:"bulkHelp",bulkCancel:"cancel",bulkSave:"bulkSave"};
@@ -604,7 +605,7 @@ const renderPlans=()=>{const x=t(),li=(arr,y)=>arr.map(f=>`<li class="${y?"y":"n
     <a class="wa" href="${esc(waUrl(OWNER_WA,x.planMsg(name)+" ("+(S.biz.name||"")+" · "+shopUrl(slugOf())+")"))}" target="_blank" rel="noopener">${WA_ICON}<span>${esc(x.contactUs)}</span></a>
     <h4>${esc(pro?x.plusBasic:x.included)}</h4><ul class="feat">${pro?li(x.fb.filter((f,i)=>i!==1),true)+li(x.fp,true):li(x.fb,true)+li(x.fbNo,false)}</ul></div>`;
   $("plansBox").innerHTML=card("basic",x.planBasic,false)+card("pro",x.planPro,true)};
-const showPlans=()=>{setPane("plans");renderPlans();scrollTo(0,0)};
+const showPlans=()=>{if(S.locked){setPane("plans")}else{goPane("plans")}renderPlans();scrollTo(0,0)};
 const planName=()=>S.plan==="pro"?t().paidPro:t().paidBasic;
 
 /* ---------- wholesaler: categories ---------- */
@@ -629,7 +630,21 @@ $("saveSet").addEventListener("click",async()=>{if(await pushInfo(true))toast(t(
 $("logoFile").addEventListener("change",()=>{const f=$("logoFile").files[0];if(f)readPhoto(f,u=>{api("save_info",{p_token:R.token,p:{logo:u}}).then(()=>{S.biz.logo=u;renderTop()}).catch(fail)})});
 $("bColor").addEventListener("change",()=>{const c=$("bColor").value;api("save_info",{p_token:R.token,p:{color:c}}).then(()=>{S.biz.color=c;toast(t().saved)}).catch(fail)});
 const setPane=v=>{pane=v;document.querySelectorAll("[data-pane]").forEach(e=>e.hidden=e.dataset.pane!==v);document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===v)));if(v==="cats")renderCats();if(v==="plans")renderPlans()};
-document.querySelector(".tabbar").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b){setPane(b.dataset.tab);scrollTo(0,0)}});
+document.querySelector(".tabbar").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b){goPane(b.dataset.tab);scrollTo(0,0)}});
+const navSt=()=>{try{return history.state||{}}catch(e){return {}}};
+const goPane=v=>{if(v===pane)return;if(v==="products"){if(navSt().pane){history.back();return}setPane("products");return}
+  setPane(v);try{const st={tb:1,pane:v};if(navSt().pane&&!navSt().veil)history.replaceState(st,"");else history.pushState(st,"")}catch(e){}};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-back],[data-backveil]");if(!b)return;
+  if(b.dataset.backveil){$(b.dataset.backveil).hidden=true;return}
+  if(navSt().pane){history.back()}else{setPane("products")}scrollTo(0,0)});
+const VEILS=["prodVeil","bulkVeil","cartVeil"];
+VEILS.forEach(id=>{const el=$(id);if(!el)return;new MutationObserver(()=>{try{
+  if(!el.hidden){if(navSt().veil!==id)history.pushState({tb:1,veil:id,pane:navSt().pane||"",cat:navSt().cat||""},"")}
+  else if(navSt().veil===id){history.back()}}catch(e){}}).observe(el,{attributes:true,attributeFilter:["hidden"]})});
+addEventListener("popstate",e=>{const st=e.state||{};
+  VEILS.forEach(id=>{const el=$(id);if(el&&!el.hidden&&st.veil!==id)el.hidden=true});
+  if(R.mode==="edit"&&!S.locked){const p=st.pane||"products";if(pane!==p){setPane(p);scrollTo(0,0)}}
+  if(R.mode==="shop"){const c=st.cat||"";if(cat!==c){cat=c;renderShop()}}});
 
 const PIXEL="2136345811089217";
 const TEST_MODE=(()=>{try{if(/[?&]test=1/.test(location.search)){localStorage.setItem("talabia.notrack","1");localStorage.removeItem("talabia.token");localStorage.removeItem("talabia.a2hs")}return localStorage.getItem("talabia.notrack")==="1"}catch(e){return false}})();
@@ -782,7 +797,7 @@ const renderBar=()=>{const x=t(),lines=cartLines(S.products,cart),n=lines.reduce
   const pg=$("prog");pg.hidden=!(min>0&&n);if(min>0){const done=tot>=min;pg.classList.toggle("done",done);$("progText").textContent=done?x.progOk:x.progLeft(fmt(min-tot));$("progBar").style.width=Math.min(100,tot/min*100)+"%"}};
 $("grid").addEventListener("click",e=>{const i=e.target.closest("[data-inc]"),d=e.target.closest("[data-dec]");if(i)setQty(i.dataset.inc,(cart[i.dataset.inc]||0)+1);if(d)setQty(d.dataset.dec,(cart[d.dataset.dec]||0)-1)});
 $("grid").addEventListener("change",e=>{const f=e.target.closest("[data-q]");if(f)setQty(f.dataset.q,num(f.value))});
-$("chips").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(b){cat=b.dataset.cat;renderShop()}});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(b){const c=b.dataset.cat;if(c===cat)return;cat=c;try{if(!c){if(navSt().cat)history.back()}else if(navSt().cat)history.replaceState({tb:1,cat:c},"");else history.pushState({tb:1,cat:c},"")}catch(er){}renderShop()}});
 $("q").addEventListener("input",()=>{query=$("q").value;renderShop()});
 $("pdfBtn").addEventListener("click",()=>{cat="";query="";$("q").value="";renderShop();setTimeout(()=>print(),200)});
 
@@ -861,7 +876,7 @@ const boot=async()=>{setTexts();
     fromServer(j);setTexts();renderTop();renderBiz();
     if(S.paid){document.querySelector(".trial").hidden=true}
     show("viewAdmin");try{if(localStorage.getItem("talabia.stp")===R.token){localStorage.removeItem("talabia.stp");ev("StartTrial",1)}}catch(e){}
-    if(S.locked){document.querySelector(".tabbar").hidden=true;setPane("plans");renderPlans()}else{setPane("products");renderList();try{a2hs()}catch(e){}try{iconStepShow()}catch(e){}}
+    if(S.locked){document.querySelector(".tabbar").hidden=true;document.querySelectorAll("[data-back]").forEach(e=>e.hidden=true);setPane("plans");renderPlans()}else{setPane("products");renderList();try{a2hs()}catch(e){}try{iconStepShow()}catch(e){}}
     return}};
 /* ---------- keep the cart through a reload ---------- */
 const snap=()=>{try{window.claude?.hot?.snapshot(()=>({cart,info}))}catch(e){}};
