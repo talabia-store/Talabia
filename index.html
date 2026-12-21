@@ -662,7 +662,7 @@ const ONB={
   cats:async list=>{await api("save_cats",{p_token:newTok,p_cats:list});S.cats=list},
   products:async rows=>{let n=0;for(const r of rows){await api("save_product",{p_token:newTok,p:{id:"",name:r.name,price:r.price,unit:"piece",stock:"",last_stock:"",cat:"",img:r.img}});n++}if(n)ev("ProductAdded",1);return n},
   links:()=>({shop:shortUrl(S.biz.slug),shopFull:shopUrl(S.biz.slug),priv:BASE+"#/e/"+newTok}),
-  finish:()=>{ev("StartTrial",1);try{localStorage.removeItem("talabia.stp")}catch(e){}goEdit(newTok)}
+  finish:()=>{ev("StartTrial",1);try{localStorage.removeItem("talabia.stp")}catch(e){}setTimeout(()=>goEdit(newTok),900)}
 };
 /* ---------- onboarding: guided setup in 6 steps ---------- */
 const ONB_N=6;let onbRows=[],onbAdded=0;
