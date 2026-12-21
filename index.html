@@ -172,7 +172,7 @@ details summary{cursor:pointer;color:var(--navy);font-weight:600;min-height:40px
 .sugg button[aria-pressed=true]{background:var(--navy);color:var(--navyInk);border-color:var(--navy)}
 .okline{color:var(--ok);font-weight:600;font-size:14px;margin:8px 0}
 .onbtop small{color:var(--soft);font-weight:600;white-space:nowrap}
-.steps{flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.steps{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 .steps i{height:5px;border-radius:9px;background:var(--line)}
 .steps i.on{background:var(--navy)}
 .onbbody{flex:1;padding:8px 18px;overflow:auto}
@@ -293,7 +293,7 @@ details summary{cursor:pointer;color:var(--navy);font-weight:600;min-height:40px
 </div>
 
 <div class="onb" id="onb" hidden>
-  <div class="onbtop"><small id="onbCount"></small><a class="onbhelp" id="onbHelp" target="_blank" rel="noopener"></a><div class="steps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="onbtop"><small id="onbCount"></small><a class="onbhelp" id="onbHelp" target="_blank" rel="noopener"></a><div class="steps"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
   <div class="onbbody" id="onbBody"></div>
   <div class="onbfoot"><button class="btn" id="onbNext" type="button"></button><button class="ghost" id="onbSkip" type="button"></button></div>
 </div>
@@ -502,7 +502,7 @@ const iosVisual=()=>{const d=TX2(),ua=navigator.userAgent||"",notSafari=/CriOS|F
   return `<div class="iosv">${notSafari?`<div class="hint2">${esc(d.safari)}</div>`:""}<div class="st"><span class="n">1</span><span>${esc(d.tap)}</span><span class="shr">${SHARE_SVG}</span><span class="hint2">${esc(d.bottom)}</span><span class="down">${DOWN_SVG}</span></div>
   <div class="st"><span class="n">2</span><span>${esc(d.then)}</span></div><div class="row">${PLUS_SVG}<span>${esc(d.addHome)}</span></div></div>`};
 const doInstall=async()=>{const p=bip;if(!p)return false;bip=null;try{p.prompt();const r=await p.userChoice;return !!r&&r.outcome==="accepted"}catch(e){return false}};
-addEventListener("beforeinstallprompt",e=>{e.preventDefault();bip=e;try{a2hs()}catch(er){}try{if(!$("onb").hidden&&onbStep===ONB_N-1)renderOnb()}catch(er){}});
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();bip=e;try{a2hs()}catch(er){}});
 addEventListener("appinstalled",()=>{bip=null;try{localStorage.setItem("talabia.a2hs","1");localStorage.removeItem("talabia.a2step")}catch(e){}try{$("a2hs").hidden=true}catch(e){}});
 const tradeName=v=>{const d=TX();return TRADES.includes(v)?d[v]:String(v||"").trim()};
 const tradeLocal=(slug,v)=>{try{const o=JSON.parse(localStorage.getItem("talabia.trade")||"{}");if(v!==undefined){o[slug]=v;localStorage.setItem("talabia.trade",JSON.stringify(o))}return typeof o[slug]==="string"?o[slug]:""}catch(e){return v||""}};
@@ -624,10 +624,10 @@ const ONB={
   cats:async list=>{await api("save_cats",{p_token:newTok,p_cats:list});S.cats=list},
   products:async rows=>{let n=0;for(const r of rows){await api("save_product",{p_token:newTok,p:{id:"",name:r.name,price:r.price,unit:"piece",stock:"",last_stock:"",cat:"",img:r.img}});n++}if(n)ev("ProductAdded",1);return n},
   links:()=>({shop:shortUrl(S.biz.slug),shopFull:shopUrl(S.biz.slug),priv:BASE+"#/e/"+newTok}),
-  finish:()=>{ev("StartTrial",1);try{localStorage.setItem("talabia.a2step","1")}catch(e){}goEdit(newTok)}
+  finish:()=>{ev("StartTrial",1);goEdit(newTok)}
 };
 /* ---------- onboarding: guided setup in 6 steps ---------- */
-const ONB_N=7;let onbRows=[],onbAdded=0;
+const ONB_N=6;let onbRows=[],onbAdded=0;
 const trialBox=x=>`<div class="trialbox"><div class="tr"><span class="ic" style="background:var(--okSoft);color:var(--ok)">✓</span><div><b>${esc(x.tr1)}</b><small>${esc(x.tr1s)}</small></div><span class="tag" style="background:var(--okSoft);color:var(--ok)">${esc(x.free0)}</span></div>
   <div class="tr"><span class="ic" style="background:var(--tint);color:var(--navy)">∞</span><div><b>${esc(x.tr2)}</b><small>${esc(x.tr2s)}</small></div><span class="tag" style="background:var(--navy);color:var(--navyInk)">${esc(x.from249)}</span></div></div>`;
 const renderOnb=()=>{const x=t(),i=onbStep+1,body=$("onbBody");$("onbCount").textContent=x.onbStep(i,ONB_N);
@@ -648,8 +648,8 @@ const renderOnb=()=>{const x=t(),i=onbStep+1,body=$("onbBody");$("onbCount").tex
     (L.priv?`<label>${esc(x.privTitle)}</label><div class="keyline">${esc(x.privHint)}</div><div class="sharebar"><code>${esc(L.priv.replace(/^https?:\/\//,""))}</code><button class="ghost" id="oCopyPriv" type="button">${esc(x.copyLink)}</button></div>`:"")+
     (phoneValid(normPhone(S.biz.phone))?`<a class="wa" id="oSendMe" style="width:100%" target="_blank" rel="noopener" href="${esc(waUrl(normPhone(S.biz.phone),x.meMsg(L.shopFull||L.shop,L.priv)))}">${WA_ICON}<span>${esc(x.sendMe)}</span></a>`:"")}
   else body.innerHTML=iconStep(head);
-  $("onbNext").textContent=onbStep===0?x.suBtn:onbStep===ONB_N-1?(bip&&!inApp()?TX2().install:TX().done):(onbStep===4&&onbRows.length?x.save:x.next);
-  $("onbSkip").textContent=onbStep===ONB_N-1?TX().later:x.skip;$("onbSkip").hidden=onbStep===0||onbStep===ONB_N-2};
+  $("onbNext").textContent=onbStep===0?x.suBtn:onbStep===ONB_N-1?x.goDash:(onbStep===4&&onbRows.length?x.save:x.next);
+  $("onbSkip").textContent=x.skip;$("onbSkip").hidden=onbStep===0||onbStep===ONB_N-1};
 let onbTrade="",onbTradeOther="",onbCatOther=false;
 const tradeStep=head=>{const d=TX();return head(d.title,d.sub)+`<div class="sugg" id="oTrades">${[...TRADES,"other"].map(k=>`<button type="button" data-tr="${k}" aria-pressed="${onbTrade===k}">${esc(d[k])}</button>`).join("")}</div>`+
   (onbTrade==="other"?`<div class="field"><label for="oTradeOther">${esc(d.label)}</label><input id="oTradeOther" maxlength="40" placeholder="${esc(d.otherPh)}" value="${esc(onbTradeOther)}"></div>`:"")};
@@ -662,7 +662,7 @@ const iconStep=head=>{const d=TX(),ua=navigator.userAgent||"",ios=/iPhone|iPad|i
     (inApp()?"":`<p class="hint">${esc(d.open)}</p>`)+(()=>{const x=t(),priv=BASE+"#/e/"+(R.token||newTok),ph=normPhone(S.biz.phone||"");
     return `<a class="wa" id="oSendMeIcon" style="width:100%;margin-top:6px" target="_blank" rel="noopener" href="${esc(waUrl(ph,x.meMsg(shopUrl(S.biz.slug),priv)))}">${WA_ICON}<span>${esc(x.sendMe)}</span></a>`})()};
 const iconDone=added=>{try{localStorage.removeItem("talabia.a2step");if(added)localStorage.setItem("talabia.a2hs","1")}catch(e){}$("onb").hidden=true;try{a2hs()}catch(e){}};
-const iconStepShow=()=>{let on=false;try{on=localStorage.getItem("talabia.a2step")==="1"}catch(e){}if(!on)return;
+const iconStepShow=()=>{try{localStorage.removeItem("talabia.a2step")}catch(e){}return;
   let sa=false;try{sa=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches}catch(e){}
   if(sa||S.locked){iconDone(false);return}onbStep=ONB_N-1;$("onb").hidden=false;renderOnb()};
 $("onbBody").addEventListener("click",e=>{if(e.target.closest("[data-catother]")){onbCatOther=!onbCatOther;renderOnb();if(onbCatOther)setTimeout(()=>{try{$("oCat").focus()}catch(er){}},0);return}
@@ -690,11 +690,10 @@ $("onbNext").addEventListener("click",async()=>{const x=t(),btn=$("onbNext");if(
     if(onbStep===4&&onbRows.length){const rows=onbRows.map(r=>({img:r.img,name:String(r.name||"").trim().slice(0,120),price:num(r.price)}));
       if(rows.some(r=>!r.name||!(r.price>=0))){const e=$("onbErr");e.textContent=x.bulkErr;e.hidden=false;return}
       onbAdded+=await ONB.products(rows);onbRows=[];onbGo();return}
-    if(onbStep===ONB_N-2){ONB.finish();return}
-    if(onbStep===ONB_N-1){if(bip&&!inApp()){const ok=await doInstall();if(ok)iconDone(true);else renderOnb();return}iconDone(true);return}
+    if(onbStep===ONB_N-1){ONB.finish();return}
     onbGo()}
   catch(er){if(typeof fail==="function")fail(er)}finally{btn.classList.remove("busy")}});
-$("onbSkip").addEventListener("click",()=>{if(onbStep===4)onbRows=[];if(onbStep===ONB_N-1){iconDone(false);return}if(onbStep>0&&onbStep<ONB_N-2)onbGo()});
+$("onbSkip").addEventListener("click",()=>{if(onbStep===4)onbRows=[];if(onbStep>0&&onbStep<ONB_N-1)onbGo()});
 /* ---------- product form ---------- */
 let editId=null,draftImg=null,delArmed=false;
 const catOptions=sel=>`<option value="">${esc(t().noCat)}</option>`+S.cats.map(c=>`<option value="${esc(c)}"${c===sel?" selected":""}>${esc(c)}</option>`).join("");
@@ -780,7 +779,8 @@ const message=(title,txt)=>{$("viewMsg").innerHTML=`<h2>${esc(title)}</h2><p>${e
 const A2HS={ar:{t:"أضف Talabia إلى شاشة هاتفك",i:"آيفون: افتح الرابط في Safari، زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».",a:"أندرويد: قائمة المتصفح ⋮ ثم «إضافة إلى الشاشة الرئيسية».",x:"فهمت"},fr:{t:"Ajoutez Talabia à l'écran de votre téléphone",i:"iPhone : ouvrez le lien dans Safari, bouton Partager, puis « Sur l'écran d'accueil ».",a:"Android : menu du navigateur ⋮ puis « Ajouter à l'écran d'accueil ».",x:"OK"},en:{t:"Add Talabia to your phone's home screen",i:"iPhone: open the link in Safari, tap Share, then Add to Home Screen.",a:"Android: browser menu ⋮, then Add to Home screen.",x:"Got it"}};
 const a2hs=()=>{const b=$("a2hs");if(!b)return;let off=false;try{off=localStorage.getItem("talabia.a2hs")==="1"||navigator.standalone===true||matchMedia("(display-mode: standalone)").matches}catch(e){}if(off||R.mode!=="edit"){b.hidden=true;return}const x=A2HS[S.lang]||A2HS.ar,d2=TX2(),pf=plat(),ia=inApp();
   const body=ia?`<span>${esc(TX().inapp)}</span>`:pf==="ios"?iosVisual():pf==="and"?(bip?`<button type="button" class="a2inst" id="a2hsInst">${esc(d2.install)}</button>`:`<span>${esc(d2.andTxt)}</span>`):`<span>${esc(x.i)}</span><span>${esc(x.a)}</span>`;
-  b.innerHTML=`<div class="a2head"><b>${esc(x.t)}</b><button type="button" id="a2hsOk">${esc(x.x)}</button></div>`+body;b.hidden=false;
+  const ph=normPhone(S.biz.phone||""),wa=`<a class="wa" id="a2hsWa" style="width:100%;margin-top:10px" target="_blank" rel="noopener" href="${esc(waUrl(ph,t().meMsg(shopUrl(S.biz.slug),BASE+"#/e/"+R.token)))}">${WA_ICON}<span>${esc(t().sendMe)}</span></a>`;
+  b.innerHTML=`<div class="a2head"><b>${esc(x.t)}</b><button type="button" id="a2hsOk">${esc(x.x)}</button></div>`+body+wa;b.hidden=false;
   $("a2hsOk").onclick=()=>{try{localStorage.setItem("talabia.a2hs","1")}catch(e){}b.hidden=true};
   const ib=$("a2hsInst");if(ib)ib.onclick=async()=>{const ok=await doInstall();if(ok){try{localStorage.setItem("talabia.a2hs","1")}catch(e){}b.hidden=true}else a2hs()}};
 const route=()=>{if(R.mode==="shop"){show("viewShop");renderShop()}else if(R.mode==="edit"){show("viewAdmin");renderList();try{a2hs()}catch(e){}}};
