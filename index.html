@@ -172,7 +172,7 @@ details summary{cursor:pointer;color:var(--navy);font-weight:600;min-height:40px
 .sugg button[aria-pressed=true]{background:var(--navy);color:var(--navyInk);border-color:var(--navy)}
 .okline{color:var(--ok);font-weight:600;font-size:14px;margin:8px 0}
 .onbtop small{color:var(--soft);font-weight:600;white-space:nowrap}
-.steps{flex:1;display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.steps{flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .steps i{height:5px;border-radius:9px;background:var(--line)}
 .steps i.on{background:var(--navy)}
 .onbbody{flex:1;padding:8px 18px;overflow:auto}
@@ -293,7 +293,7 @@ details summary{cursor:pointer;color:var(--navy);font-weight:600;min-height:40px
 </div>
 
 <div class="onb" id="onb" hidden>
-  <div class="onbtop"><small id="onbCount"></small><a class="onbhelp" id="onbHelp" target="_blank" rel="noopener"></a><div class="steps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="onbtop"><small id="onbCount"></small><a class="onbhelp" id="onbHelp" target="_blank" rel="noopener"></a><div class="steps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
   <div class="onbbody" id="onbBody"></div>
   <div class="onbfoot"><button class="btn" id="onbNext" type="button"></button><button class="ghost" id="onbSkip" type="button"></button></div>
 </div>
@@ -489,9 +489,9 @@ en:{perfume:"Perfumes",clothes:"Clothes",shoes:"Shoes",accessories:"Accessories"
  inapp:"You're inside the Facebook or Instagram app, where this option doesn't exist. Send the links to your WhatsApp with the button below, then open the dashboard link in Safari or Chrome and add the icon from there.",
  open:"Keep your dashboard link in your own WhatsApp, so you always have it:",copy:"Copy dashboard link",done:"Done",later:"Later"}};
 const TX=()=>TRX[S.lang]||TRX.ar;
-const TRX2={ar:{tap:"اضغط على",bottom:"في أسفل الشاشة",then:"ثم اختر",addHome:"إضافة إلى الشاشة الرئيسية",install:"ثبّت Talabia",safari:"افتح هذه الصفحة في Safari أولا.",andTxt:"قائمة المتصفح ⋮ ثم «إضافة إلى الشاشة الرئيسية»."},
- fr:{tap:"Touchez",bottom:"en bas de l'écran",then:"puis choisissez",addHome:"Sur l'écran d'accueil",install:"Installer Talabia",safari:"Ouvrez d'abord cette page dans Safari.",andTxt:"Menu du navigateur ⋮ puis « Ajouter à l'écran d'accueil »."},
- en:{tap:"Tap",bottom:"at the bottom of the screen",then:"then choose",addHome:"Add to Home Screen",install:"Install Talabia",safari:"Open this page in Safari first.",andTxt:"Browser menu ⋮, then \u201cAdd to Home screen\u201d."}};
+const TRX2={ar:{other2:"أخرى",tap:"اضغط على",bottom:"في أسفل الشاشة",then:"ثم اختر",addHome:"إضافة إلى الشاشة الرئيسية",install:"ثبّت Talabia",safari:"افتح هذه الصفحة في Safari أولا.",andTxt:"قائمة المتصفح ⋮ ثم «إضافة إلى الشاشة الرئيسية»."},
+ fr:{other2:"Autre",tap:"Touchez",bottom:"en bas de l'écran",then:"puis choisissez",addHome:"Sur l'écran d'accueil",install:"Installer Talabia",safari:"Ouvrez d'abord cette page dans Safari.",andTxt:"Menu du navigateur ⋮ puis « Ajouter à l'écran d'accueil »."},
+ en:{other2:"Other",tap:"Tap",bottom:"at the bottom of the screen",then:"then choose",addHome:"Add to Home Screen",install:"Install Talabia",safari:"Open this page in Safari first.",andTxt:"Browser menu ⋮, then \u201cAdd to Home screen\u201d."}};
 const TX2=()=>TRX2[S.lang]||TRX2.ar;
 let bip=null;
 const plat=()=>{const ua=navigator.userAgent||"";if(/iPhone|iPod|iPad/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))return"ios";if(/Android/i.test(ua))return"and";return"other"};
@@ -627,7 +627,7 @@ const ONB={
   finish:()=>{ev("StartTrial",1);try{localStorage.setItem("talabia.a2step","1")}catch(e){}goEdit(newTok)}
 };
 /* ---------- onboarding: guided setup in 6 steps ---------- */
-const ONB_N=8;let onbRows=[],onbAdded=0;
+const ONB_N=7;let onbRows=[],onbAdded=0;
 const trialBox=x=>`<div class="trialbox"><div class="tr"><span class="ic" style="background:var(--okSoft);color:var(--ok)">✓</span><div><b>${esc(x.tr1)}</b><small>${esc(x.tr1s)}</small></div><span class="tag" style="background:var(--okSoft);color:var(--ok)">${esc(x.free0)}</span></div>
   <div class="tr"><span class="ic" style="background:var(--tint);color:var(--navy)">∞</span><div><b>${esc(x.tr2)}</b><small>${esc(x.tr2s)}</small></div><span class="tag" style="background:var(--navy);color:var(--navyInk)">${esc(x.from249)}</span></div></div>`;
 const renderOnb=()=>{const x=t(),i=onbStep+1,body=$("onbBody");$("onbCount").textContent=x.onbStep(i,ONB_N);
@@ -637,21 +637,20 @@ const renderOnb=()=>{const x=t(),i=onbStep+1,body=$("onbBody");$("onbCount").tex
     <div class="field" style="margin-top:14px"><label for="suName">${esc(x.suName)}</label><input id="suName" autocomplete="organization" placeholder="${esc(x.suNamePh)}" value="${esc(S.biz.name)}"></div>
     <div class="field"><label for="suPhone">${esc(x.suPhone)}</label><input id="suPhone" inputmode="tel" dir="ltr" placeholder="06 12 34 56 78" value="${esc(S.biz.phone)}"><p class="hint" id="suHint">${esc(x.suPhoneHint)}</p></div>
     <p class="hint" id="onbErr" style="color:var(--bad)"></p>${trialBox(x)}`;
-  else if(onbStep===1)body.innerHTML=tradeStep(head)
-  else if(onbStep===2)body.innerHTML=head(x.logoT,x.logoP)+`<label class="logobox" for="onbLogo"><div class="slogo" id="onbLogoPrev">${isImg(S.biz.logo)?`<img src="${S.biz.logo}" alt="">`:PH}</div><b>${esc(S.biz.name)}</b><small class="sub">${esc(x.logoTap)}</small></label>`;
-  else if(onbStep===3)body.innerHTML=head(x.cityT,x.cityP)+`<div class="field"><label for="oCity">${esc(x.bCity)}</label><input id="oCity" value="${esc(S.biz.city)}"></div><div class="field"><label for="oMin">${esc(x.bMin)}</label><input id="oMin" inputmode="decimal" value="${esc(S.biz.min)}"></div>`;
-  else if(onbStep===4)body.innerHTML=head(x.catT,x.catP)+`<form class="catadd" id="oCatForm"><input id="oCat" placeholder="${esc(x.catPh)}" autocomplete="off"><button class="btn" type="submit">${esc(x.catAdd)}</button></form>
-    <div class="sugg" id="oSugg">${[...new Set([...x.catSugg,...S.cats])].map(c=>`<button type="button" data-sg="${esc(c)}" aria-pressed="${S.cats.includes(c)}">${esc(c)}</button>`).join("")}</div>`;
-  else if(onbStep===5)body.innerHTML=head(x.prodT,x.prodP)+(onbAdded?`<p class="okline">${esc(x.prodAdded(onbAdded))}</p>`:"")+
+  else if(onbStep===1)body.innerHTML=head(x.logoT,x.logoP)+`<label class="logobox" for="onbLogo"><div class="slogo" id="onbLogoPrev">${isImg(S.biz.logo)?`<img src="${S.biz.logo}" alt="">`:PH}</div><b>${esc(S.biz.name)}</b><small class="sub">${esc(x.logoTap)}</small></label>`;
+  else if(onbStep===2)body.innerHTML=head(x.cityT,x.cityP)+`<div class="field"><label for="oCity">${esc(x.bCity)}</label><input id="oCity" value="${esc(S.biz.city)}"></div><div class="field"><label for="oMin">${esc(x.bMin)}</label><input id="oMin" inputmode="decimal" value="${esc(S.biz.min)}"></div>`;
+  else if(onbStep===3)body.innerHTML=head(x.catT,x.catP)+`<form class="catadd" id="oCatForm" style="${onbCatOther?"":"display:none"}"><input id="oCat" placeholder="${esc(x.catPh)}" autocomplete="off"><button class="btn" type="submit">${esc(x.catAdd)}</button></form>
+    <div class="sugg" id="oSugg">${[...new Set([...x.catSugg,...S.cats])].map(c=>`<button type="button" data-sg="${esc(c)}" aria-pressed="${S.cats.includes(c)}">${esc(c)}</button>`).join("")}<button type="button" data-catother="1" aria-pressed="${onbCatOther}">${esc(TX2().other2)}</button></div>`;
+  else if(onbStep===4)body.innerHTML=head(x.prodT,x.prodP)+(onbAdded?`<p class="okline">${esc(x.prodAdded(onbAdded))}</p>`:"")+
     (onbRows.length?onbRows.map((d,k)=>`<div class="pitem" style="grid-template-columns:56px minmax(0,1fr);margin-bottom:8px"><div class="thumb"><img src="${d.img}" alt=""></div><div class="row2"><input data-on="${k}" placeholder="${esc(x.pName)}" value="${esc(d.name)}"><input data-op="${k}" inputmode="decimal" placeholder="${esc(x.price)}" value="${esc(d.price)}"></div></div>`).join("")+`<p class="warn" id="onbErr" hidden></p>`
      :`<button type="button" class="btn" id="oPick" style="width:100%">${PH}<span>${esc(x.prodPick)}</span></button>`);
-  else if(onbStep===6){const L=ONB.links();body.innerHTML=`<div class="done">${DONE}</div><h2>${esc(x.readyT)}</h2><p>${esc(x.readyP)}</p><label>${esc(x.shopTitle||x.bSlug)}</label><div class="sharebar"><code>${esc(L.shop)}</code><button class="ghost" id="oCopyShop" type="button">${esc(x.copyLink)}</button></div>`+
+  else if(onbStep===5){const L=ONB.links();body.innerHTML=`<div class="done">${DONE}</div><h2>${esc(x.readyT)}</h2><p>${esc(x.readyP)}</p><label>${esc(x.shopTitle||x.bSlug)}</label><div class="sharebar"><code>${esc(L.shop)}</code><button class="ghost" id="oCopyShop" type="button">${esc(x.copyLink)}</button></div>`+
     (L.priv?`<label>${esc(x.privTitle)}</label><div class="keyline">${esc(x.privHint)}</div><div class="sharebar"><code>${esc(L.priv.replace(/^https?:\/\//,""))}</code><button class="ghost" id="oCopyPriv" type="button">${esc(x.copyLink)}</button></div>`:"")+
     (phoneValid(normPhone(S.biz.phone))?`<a class="wa" id="oSendMe" style="width:100%" target="_blank" rel="noopener" href="${esc(waUrl(normPhone(S.biz.phone),x.meMsg(L.shopFull||L.shop,L.priv)))}">${WA_ICON}<span>${esc(x.sendMe)}</span></a>`:"")}
   else body.innerHTML=iconStep(head);
-  $("onbNext").textContent=onbStep===0?x.suBtn:onbStep===ONB_N-1?(bip&&!inApp()?TX2().install:TX().done):(onbStep===5&&onbRows.length?x.save:x.next);
+  $("onbNext").textContent=onbStep===0?x.suBtn:onbStep===ONB_N-1?(bip&&!inApp()?TX2().install:TX().done):(onbStep===4&&onbRows.length?x.save:x.next);
   $("onbSkip").textContent=onbStep===ONB_N-1?TX().later:x.skip;$("onbSkip").hidden=onbStep===0||onbStep===ONB_N-2};
-let onbTrade="",onbTradeOther="";
+let onbTrade="",onbTradeOther="",onbCatOther=false;
 const tradeStep=head=>{const d=TX();return head(d.title,d.sub)+`<div class="sugg" id="oTrades">${[...TRADES,"other"].map(k=>`<button type="button" data-tr="${k}" aria-pressed="${onbTrade===k}">${esc(d[k])}</button>`).join("")}</div>`+
   (onbTrade==="other"?`<div class="field"><label for="oTradeOther">${esc(d.label)}</label><input id="oTradeOther" maxlength="40" placeholder="${esc(d.otherPh)}" value="${esc(onbTradeOther)}"></div>`:"")};
 const pickTrade=()=>onbTrade==="other"?onbTradeOther.trim().slice(0,40):onbTrade;
@@ -666,13 +665,14 @@ const iconDone=added=>{try{localStorage.removeItem("talabia.a2step");if(added)lo
 const iconStepShow=()=>{let on=false;try{on=localStorage.getItem("talabia.a2step")==="1"}catch(e){}if(!on)return;
   let sa=false;try{sa=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches}catch(e){}
   if(sa||S.locked){iconDone(false);return}onbStep=ONB_N-1;$("onb").hidden=false;renderOnb()};
-$("onbBody").addEventListener("click",e=>{const tr=e.target.closest("[data-tr]");if(tr){onbTrade=tr.dataset.tr;renderOnb();if(onbTrade==="other")setTimeout(()=>{try{$("oTradeOther").focus()}catch(e){}},0);return}
+$("onbBody").addEventListener("click",e=>{if(e.target.closest("[data-catother]")){onbCatOther=!onbCatOther;renderOnb();if(onbCatOther)setTimeout(()=>{try{$("oCat").focus()}catch(er){}},0);return}
+  const tr=e.target.closest("[data-tr]");if(tr){onbTrade=tr.dataset.tr;renderOnb();if(onbTrade==="other")setTimeout(()=>{try{$("oTradeOther").focus()}catch(e){}},0);return}
   if(e.target.closest("#oCopyDash")){copy(location.href);return}
   const sg=e.target.closest("[data-sg]");if(sg){const c=sg.dataset.sg;S.cats=S.cats.includes(c)?S.cats.filter(v=>v!==c):[...S.cats,c];sg.setAttribute("aria-pressed",String(S.cats.includes(c)));return}
   if(e.target.closest("#oPick")){$("onbFiles").click();return}
   if(e.target.closest("#oCopyShop")){const L=ONB.links();copy(L.shopFull||L.shop);return}
   if(e.target.closest("#oCopyPriv")){copy(ONB.links().priv);return}});
-$("onbBody").addEventListener("submit",e=>{if(e.target.id!=="oCatForm")return;e.preventDefault();const v=$("oCat").value.trim().slice(0,40);if(v&&!S.cats.includes(v))S.cats.push(v);renderOnb()});
+$("onbBody").addEventListener("submit",e=>{if(e.target.id!=="oCatForm")return;e.preventDefault();const v=$("oCat").value.trim().slice(0,40);if(v&&!S.cats.includes(v))S.cats.push(v);onbCatOther=false;renderOnb()});
 $("onbBody").addEventListener("input",e=>{if(e.target.id==="oTradeOther")onbTradeOther=e.target.value;const n=e.target.dataset.on,pr=e.target.dataset.op;if(n!==undefined)onbRows[+n].name=e.target.value;if(pr!==undefined)onbRows[+pr].price=e.target.value});
 $("onbLogo").addEventListener("change",()=>{const f=$("onbLogo").files[0];if(f)readPhoto(f,async u=>{try{await ONB.logo(u);renderOnb()}catch(er){fail(er)}});$("onbLogo").value=""});
 $("onbFiles").addEventListener("change",()=>{const files=[...$("onbFiles").files].slice(0,20);if(!files.length)return;let left=files.length;const got=[];
@@ -685,17 +685,16 @@ $("onbNext").addEventListener("click",async()=>{const x=t(),btn=$("onbNext");if(
       if(!phoneValid(ph)){$("onbErr").textContent=x.phoneBad;$("suPhone").focus();return}
       try{await ONB.signup(name,ph)}catch(er){$("onbErr").textContent=(x.errs||{})[String(er.message)]||x.err||String(er.message);return}
       onbGo();return}
-    if(onbStep===3){await ONB.info($("oCity").value.trim().slice(0,60),$("oMin").value.trim());onbGo();return}
-    if(onbStep===4){await ONB.cats(S.cats.slice(0,50));onbGo();return}
-    if(onbStep===5&&onbRows.length){const rows=onbRows.map(r=>({img:r.img,name:String(r.name||"").trim().slice(0,120),price:num(r.price)}));
+    if(onbStep===2){await ONB.info($("oCity").value.trim().slice(0,60),$("oMin").value.trim());onbGo();return}
+    if(onbStep===3){await ONB.cats(S.cats.slice(0,50));{const CK=["clothes","shoes","cosmetics","perfume","phones","phones","carparts","food","","home"],sg=t().catSugg||[],one=S.cats.length===1?CK[sg.indexOf(S.cats[0])]:"";const tv=one||S.cats.slice(0,3).join("، ").slice(0,40);if(tv&&!S.biz.trade)await saveTrade(newTok,tv)}onbGo();return}
+    if(onbStep===4&&onbRows.length){const rows=onbRows.map(r=>({img:r.img,name:String(r.name||"").trim().slice(0,120),price:num(r.price)}));
       if(rows.some(r=>!r.name||!(r.price>=0))){const e=$("onbErr");e.textContent=x.bulkErr;e.hidden=false;return}
       onbAdded+=await ONB.products(rows);onbRows=[];onbGo();return}
-    if(onbStep===1){const v=pickTrade();if(v)await saveTrade(newTok,v);onbGo();return}
     if(onbStep===ONB_N-2){ONB.finish();return}
     if(onbStep===ONB_N-1){if(bip&&!inApp()){const ok=await doInstall();if(ok)iconDone(true);else renderOnb();return}iconDone(true);return}
     onbGo()}
   catch(er){if(typeof fail==="function")fail(er)}finally{btn.classList.remove("busy")}});
-$("onbSkip").addEventListener("click",()=>{if(onbStep===5)onbRows=[];if(onbStep===ONB_N-1){iconDone(false);return}if(onbStep>0&&onbStep<ONB_N-2)onbGo()});
+$("onbSkip").addEventListener("click",()=>{if(onbStep===4)onbRows=[];if(onbStep===ONB_N-1){iconDone(false);return}if(onbStep>0&&onbStep<ONB_N-2)onbGo()});
 /* ---------- product form ---------- */
 let editId=null,draftImg=null,delArmed=false;
 const catOptions=sel=>`<option value="">${esc(t().noCat)}</option>`+S.cats.map(c=>`<option value="${esc(c)}"${c===sel?" selected":""}>${esc(c)}</option>`).join("");
