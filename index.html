@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Talabia">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Talabia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -197,6 +205,7 @@ details summary{cursor:pointer;color:var(--navy);font-weight:600;min-height:40px
 .busy{opacity:.6;pointer-events:none}
 @media print{.top,.trial,.searchrow,.chips,.cartbar,.qty,.wai,#pdfWrap,.tabbar,.toast{display:none!important}.app{max-width:none;border:0}.grid{grid-template-columns:repeat(3,1fr)}.card{break-inside:avoid}body{background:#fff}}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:10px;z-index:30;font-size:14px}
+.a2hs{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:13px;line-height:1.6}.a2hs b{display:block;font-size:14px;color:var(--ink)}.a2hs span{display:block;color:var(--soft)}.a2hs button{margin-inline-start:auto;flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;padding:6px 10px;font:inherit;cursor:pointer}
 </style>
 </head>
 <body>
@@ -211,7 +220,7 @@ details summary{cursor:pointer;color:var(--navy);font-weight:600;min-height:40px
 <div id="viewAdmin" hidden>
   <div class="trial"><span id="tTrial"></span><button id="tActivate" type="button"></button></div>
 
-  <section class="page" data-pane="products">
+  <section class="page" data-pane="products"><div class="a2hs" id="a2hs" hidden></div>
     <div class="sharebar"><code id="linkText"></code><button class="ghost" id="copyLink" type="button"></button><button class="btn" id="copyShare" type="button"></button></div>
     <div class="headrow"><div><h1 id="tProducts"></h1><span class="chip" id="pCount"></span></div><div class="acts" id="addTop"><button class="btn" id="addProd" type="button"></button></div></div>
     <div class="plist" id="plist"></div>
@@ -682,7 +691,9 @@ addEventListener("keydown",e=>{if(e.key==="Escape"){["cartVeil","prodVeil","bulk
 /* ---------- views, language ---------- */
 const show=v=>{["viewMsg","viewOwner","viewAdmin","viewShop"].forEach(i=>$(i).hidden=i!==v);$("tabAdmin").hidden=true};
 const message=(title,txt)=>{$("viewMsg").innerHTML=`<h2>${esc(title)}</h2><p>${esc(txt||"")}</p>`;show("viewMsg")};
-const route=()=>{if(R.mode==="shop"){show("viewShop");renderShop()}else if(R.mode==="edit"){show("viewAdmin");renderList()}};
+const A2HS={ar:{t:"أضف Talabia إلى شاشة هاتفك",i:"آيفون: افتح الرابط في Safari، زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».",a:"أندرويد: قائمة المتصفح ⋮ ثم «إضافة إلى الشاشة الرئيسية».",x:"فهمت"},fr:{t:"Ajoutez Talabia à l'écran de votre téléphone",i:"iPhone : ouvrez le lien dans Safari, bouton Partager, puis « Sur l'écran d'accueil ».",a:"Android : menu du navigateur ⋮ puis « Ajouter à l'écran d'accueil ».",x:"OK"},en:{t:"Add Talabia to your phone's home screen",i:"iPhone: open the link in Safari, tap Share, then Add to Home Screen.",a:"Android: browser menu ⋮, then Add to Home screen.",x:"Got it"}};
+const a2hs=()=>{const b=$("a2hs");if(!b)return;let off=false;try{off=localStorage.getItem("talabia.a2hs")==="1"||navigator.standalone===true||matchMedia("(display-mode: standalone)").matches}catch(e){}if(off||R.mode!=="edit"){b.hidden=true;return}const x=A2HS[S.lang]||A2HS.ar;b.innerHTML=`<div><b>${esc(x.t)}</b><span>${esc(x.i)}</span><span>${esc(x.a)}</span></div><button type="button" id="a2hsOk">${esc(x.x)}</button>`;b.hidden=false;$("a2hsOk").onclick=()=>{try{localStorage.setItem("talabia.a2hs","1")}catch(e){}b.hidden=true}};
+const route=()=>{if(R.mode==="shop"){show("viewShop");renderShop()}else if(R.mode==="edit"){show("viewAdmin");renderList();try{a2hs()}catch(e){}}};
 const setLang=l=>{if(!T[l])return;S.lang=l;saveS();setTexts();renderTop();renderBiz();renderList();renderShop();if(pane==="cats")renderCats();if(pane==="plans")renderPlans();if(!$("onb").hidden)renderOnb();if(!$("cartVeil").hidden)renderCart();if(R.mode==="admin")renderOwner()};
 $("lang").addEventListener("change",()=>setLang($("lang").value));
 addEventListener("hashchange",()=>location.reload());
@@ -726,7 +737,7 @@ const boot=async()=>{setTexts();
     fromServer(j);setTexts();renderTop();renderBiz();
     if(S.paid){document.querySelector(".trial").hidden=true}
     show("viewAdmin");
-    if(S.locked){document.querySelector(".tabbar").hidden=true;setPane("plans");renderPlans()}else{setPane("products");renderList()}
+    if(S.locked){document.querySelector(".tabbar").hidden=true;setPane("plans");renderPlans()}else{setPane("products");renderList();try{a2hs()}catch(e){}}
     return}};
 /* ---------- keep the cart through a reload ---------- */
 const snap=()=>{try{window.claude?.hot?.snapshot(()=>({cart,info}))}catch(e){}};
