@@ -172,7 +172,7 @@ details summary{cursor:pointer;color:var(--navy);font-weight:600;min-height:40px
 .sugg button[aria-pressed=true]{background:var(--navy);color:var(--navyInk);border-color:var(--navy)}
 .okline{color:var(--ok);font-weight:600;font-size:14px;margin:8px 0}
 .onbtop small{color:var(--soft);font-weight:600;white-space:nowrap}
-.steps{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.steps{flex:1;display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
 .steps i{height:5px;border-radius:9px;background:var(--line)}
 .steps i.on{background:var(--navy)}
 .onbbody{flex:1;padding:8px 18px;overflow:auto}
@@ -206,6 +206,9 @@ details summary{cursor:pointer;color:var(--navy);font-weight:600;min-height:40px
 @media print{.top,.trial,.searchrow,.chips,.cartbar,.qty,.wai,#pdfWrap,.tabbar,.toast{display:none!important}.app{max-width:none;border:0}.grid{grid-template-columns:repeat(3,1fr)}.card{break-inside:avoid}body{background:#fff}}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:10px;z-index:30;font-size:14px}
 .a2hs{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:13px;line-height:1.6}.a2hs b{display:block;font-size:14px;color:var(--ink)}.a2hs span{display:block;color:var(--soft)}.a2hs button{margin-inline-start:auto;flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;padding:6px 10px;font:inherit;cursor:pointer}
+.icsteps{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}.icsteps li{display:flex;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px}.icsteps li b{width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--navyInk);display:grid;place-items:center;flex:none;font-size:14px}
+.icwarn{background:#fff6e0;color:#7a4b00;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.6;margin:10px 0}
+.icplat{font-weight:700;margin-top:14px;font-size:14px;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -239,6 +242,7 @@ details summary{cursor:pointer;color:var(--navy);font-weight:600;min-height:40px
     <div class="box">
       <div class="field"><label id="tLogo"></label><div class="logoup"><div class="slogo" id="setLogo"></div><label class="ghost" for="logoFile"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg><span id="tLogoBtn"></span></label><input id="logoFile" type="file" accept="image/*"></div></div>
       <div class="field"><label for="bName" id="tBName"></label><input id="bName" autocomplete="organization"></div>
+      <div class="field"><label for="bTrade" id="tBTrade"></label><select id="bTrade" style="width:100%"></select><input id="bTradeOther" maxlength="40" hidden style="margin-top:8px"></div>
       <div class="field"><label for="bSlug" id="tBSlug"></label><div class="prefix"><span>#/s/</span><input id="bSlug" autocomplete="off"></div><p class="hint" id="tSlugHint"></p></div>
       <div class="field"><label for="bPhone" id="tBPhone"></label><input id="bPhone" inputmode="tel" placeholder="06 12 34 56 78" dir="ltr"><p class="hint" id="phoneMsg"></p></div>
       <div class="row2">
@@ -280,7 +284,7 @@ details summary{cursor:pointer;color:var(--navy);font-weight:600;min-height:40px
 </div>
 
 <div class="onb" id="onb" hidden>
-  <div class="onbtop"><small id="onbCount"></small><a class="onbhelp" id="onbHelp" target="_blank" rel="noopener"></a><div class="steps"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="onbtop"><small id="onbCount"></small><a class="onbhelp" id="onbHelp" target="_blank" rel="noopener"></a><div class="steps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
   <div class="onbbody" id="onbBody"></div>
   <div class="onbfoot"><button class="btn" id="onbNext" type="button"></button><button class="ghost" id="onbSkip" type="button"></button></div>
 </div>
@@ -448,7 +452,37 @@ const api=async(fn,args)=>{if(!CFG.url)throw new Error("setup");
   const tx=await r.text();let j=null;try{j=tx?JSON.parse(tx):null}catch(e){j=tx}
   if(!r.ok)throw new Error((j&&j.message)||("http_"+r.status));return j};
 const fail=e=>{const m=String(e&&e.message||e);toast((t().errs||{})[m]||t().err)};
-const fromServer=j=>{S.biz={name:j.name||"",slug:j.slug||"",phone:j.phone||"",city:j.city||"",min:Number(j.min_order)>0?String(Number(j.min_order)):"",logo:j.logo||"",color:j.color||""};
+const TRADES=["perfume","clothes","shoes","accessories","cosmetics","phones","carparts","food","home","kids","gifts"];
+const TRX={
+ar:{perfume:"عطور",clothes:"ملابس",shoes:"أحذية",accessories:"إكسسوارات",cosmetics:"مواد التجميل",phones:"هواتف وإلكترونيات",carparts:"قطع غيار السيارات",food:"مواد غذائية",home:"منزل وديكور",kids:"منتجات الأطفال",gifts:"هدايا",other:"نشاط آخر",
+ title:"ماذا تبيع؟",sub:"اختر نشاطك. يمكنك تغييره لاحقا من الإعدادات.",otherPh:"اكتب نشاطك",label:"نشاطك",none:"اختر نشاطك",
+ noProd:tr=>"لم تضف أي منتج بعد. "+tr+": أضف صور منتجاتك مرة واحدة، ثم اكتب اسم وثمن كل منتج.",
+ icT:"أضف Talabia إلى شاشة هاتفك",icP:"هكذا تفتح متجرك بلمسة واحدة، مثل أي تطبيق.",iosT:"آيفون",andT:"أندرويد",
+ ios:["افتح هذه الصفحة في Safari","اضغط على زر المشاركة","اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة»"],
+ and:["افتح هذه الصفحة في Chrome","اضغط على القائمة ⋮ في الأعلى","اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة»"],
+ inapp:"أنت داخل تطبيق فيسبوك أو إنستغرام، وهنا لا تظهر هذه الإضافة. انسخ رابط لوحة التحكم وافتحه في Safari أو Chrome، ثم أضف الأيقونة من هناك.",
+ open:"إذا لم تجد هذا الخيار، انسخ رابط لوحة التحكم وافتحه في Safari أو Chrome.",copy:"نسخ رابط لوحة التحكم",done:"تمت الإضافة",later:"لاحقا"},
+fr:{perfume:"Parfums",clothes:"Vêtements",shoes:"Chaussures",accessories:"Accessoires",cosmetics:"Cosmétiques",phones:"Téléphones et électronique",carparts:"Pièces auto",food:"Alimentation",home:"Maison et déco",kids:"Enfants",gifts:"Cadeaux",other:"Autre activité",
+ title:"Que vendez-vous ?",sub:"Choisissez votre activité. Vous pourrez la changer dans les Paramètres.",otherPh:"Écrivez votre activité",label:"Votre activité",none:"Choisissez votre activité",
+ noProd:tr=>"Aucun produit pour l'instant. "+tr+" : ajoutez les photos de vos produits en une fois, puis le nom et le prix de chacun.",
+ icT:"Ajoutez Talabia à l'écran de votre téléphone",icP:"Vous ouvrez ainsi votre boutique en un geste, comme une application.",iosT:"iPhone",andT:"Android",
+ ios:["Ouvrez cette page dans Safari","Touchez le bouton Partager","Choisissez « Sur l'écran d'accueil » puis « Ajouter »"],
+ and:["Ouvrez cette page dans Chrome","Touchez le menu ⋮ en haut","Choisissez « Ajouter à l'écran d'accueil » puis « Ajouter »"],
+ inapp:"Vous êtes dans l'application Facebook ou Instagram, où cet ajout n'existe pas. Copiez le lien de votre tableau de bord et ouvrez-le dans Safari ou Chrome, puis ajoutez l'icône depuis là.",
+ open:"Si vous ne trouvez pas cette option, copiez le lien de votre tableau de bord et ouvrez-le dans Safari ou Chrome.",copy:"Copier le lien du tableau de bord",done:"C'est fait",later:"Plus tard"},
+en:{perfume:"Perfumes",clothes:"Clothes",shoes:"Shoes",accessories:"Accessories",cosmetics:"Cosmetics",phones:"Phones and electronics",carparts:"Car parts",food:"Food",home:"Home and decor",kids:"Kids",gifts:"Gifts",other:"Something else",
+ title:"What do you sell?",sub:"Pick your trade. You can change it later in Settings.",otherPh:"Type your trade",label:"Your trade",none:"Pick your trade",
+ noProd:tr=>"No products yet. "+tr+": add your product photos in one go, then the name and price of each.",
+ icT:"Add Talabia to your phone's home screen",icP:"Then your shop opens with one tap, like an app.",iosT:"iPhone",andT:"Android",
+ ios:["Open this page in Safari","Tap the Share button","Choose \u201cAdd to Home Screen\u201d, then \u201cAdd\u201d"],
+ and:["Open this page in Chrome","Tap the ⋮ menu at the top","Choose \u201cAdd to Home screen\u201d, then \u201cAdd\u201d"],
+ inapp:"You're inside the Facebook or Instagram app, where this option doesn't exist. Copy your dashboard link and open it in Safari or Chrome, then add the icon from there.",
+ open:"If you can't find this option, copy your dashboard link and open it in Safari or Chrome.",copy:"Copy dashboard link",done:"Done",later:"Later"}};
+const TX=()=>TRX[S.lang]||TRX.ar;
+const tradeName=v=>{const d=TX();return TRADES.includes(v)?d[v]:String(v||"").trim()};
+const tradeLocal=(slug,v)=>{try{const o=JSON.parse(localStorage.getItem("talabia.trade")||"{}");if(v!==undefined){o[slug]=v;localStorage.setItem("talabia.trade",JSON.stringify(o))}return typeof o[slug]==="string"?o[slug]:""}catch(e){return v||""}};
+const saveTrade=(tok,v)=>{S.biz.trade=v;tradeLocal(S.biz.slug,v);return api("save_info",{p_token:tok,p:{trade:v}}).catch(()=>{})};
+const fromServer=j=>{S.biz={name:j.name||"",slug:j.slug||"",phone:j.phone||"",city:j.city||"",min:Number(j.min_order)>0?String(Number(j.min_order)):"",logo:j.logo||"",color:j.color||"",trade:(typeof j.trade==="string"&&j.trade)||tradeLocal(j.slug||"")};
   S.products=(j.products||[]).map(p=>({id:p.id,name:p.name,price:Number(p.price),unit:p.unit,stock:p.stock,lastStock:p.last_stock,cat:p.cat||"",img:p.img||null}));
   S.cats=j.cats||[];S.trialEnds=Date.parse(j.trial_ends_at||0)||0;S.skew=j.now?Date.parse(j.now)-Date.now():0;
   S.paid=!!j.paid;S.pro=!!j.pro;S.plan=j.plan||null;S.limit=j.limit||150;S.locked=j.status==="locked";S.contact=j.contact_phone||""};
@@ -499,7 +533,7 @@ const renderTop=()=>{const b=S.biz;$("topLogo").innerHTML=isImg(b.logo)?`<img sr
 const pill=p=>{const x=t(),st=stockOf(p);return st===0?`<span class="pill out">${esc(x.out)}</span>`:st===Infinity?`<span class="pill">${esc(x.avail)}</span>`:`<span class="pill">${esc(x.stockLeft(st))}</span>`};
 const renderList=()=>{const x=t(),l=$("plist"),n=S.products.length;
   $("pCount").textContent=x.count(n);$("addTop").hidden=!n;
-  if(!n){l.innerHTML=`<div class="box empty"><div class="ic">${BOX}</div><p>${esc(x.noProd)}</p><div class="acts2"><button type="button" class="ghost" data-add="one">${esc(x.add)}</button><button type="button" class="btn" data-add="many">${PH}<span>${esc(x.addMany)}</span></button></div></div>`;return}
+  if(!n){l.innerHTML=`<div class="box empty"><div class="ic">${BOX}</div><p>${esc(S.biz.trade?TX().noProd(tradeName(S.biz.trade)):x.noProd)}</p><div class="acts2"><button type="button" class="ghost" data-add="one">${esc(x.add)}</button><button type="button" class="btn" data-add="many">${PH}<span>${esc(x.addMany)}</span></button></div></div>`;return}
   l.innerHTML=S.products.map(p=>`<div class="pitem"><div class="thumb">${picOf(p)}</div><div><h3>${esc(p.name)}</h3><div class="meta"><b>${esc(money(p.price))}</b> / ${esc(unitName(p.unit))} · ${pill(p)}</div></div><div class="acts"><button type="button" class="sw" role="switch" aria-checked="${stockOf(p)!==0}" aria-label="${esc(x.toggle)}" data-sw="${esc(p.id)}"></button><button type="button" class="ed" aria-label="${esc(x.edit)}" data-edit="${esc(p.id)}">${PEN}</button></div></div>`).join("")
    +`<button type="button" class="ghost" data-add="many" style="margin-top:6px">${PH}<span>${esc(x.addMany)}</span></button>`};
 $("plist").addEventListener("click",e=>{const a=e.target.closest("[data-add]");if(a){a.dataset.add==="one"?openProd(null):$("bulkFile").click();return}
@@ -531,11 +565,18 @@ $("catForm").addEventListener("submit",e=>{e.preventDefault();const v=$("catName
 $("clist").addEventListener("click",e=>{const b=e.target.closest("[data-cdel]");if(!b)return;const c=S.cats[+b.dataset.cdel];S.cats.splice(+b.dataset.cdel,1);S.products.forEach(p=>{if(p.cat===c)p.cat=""});pushCats();renderCats()});
 
 /* ---------- wholesaler: settings ---------- */
-const renderBiz=()=>{const b=S.biz;$("colorField").hidden=!S.pro;$("bColor").value=b.color||"#0b7a40";$("bName").value=b.name||"";$("bSlug").value=b.slug||"";$("bSlug").placeholder=slugify(b.name);$("bPhone").value=b.phone||"";$("bCity").value=b.city||"";$("bMin").value=b.min||"";phoneMsg()};
+const renderTrade=()=>{const d=TX(),v=S.biz.trade||"",sel=$("bTrade"),oth=$("bTradeOther"),isOther=!!v&&!TRADES.includes(v);$("tBTrade").textContent=d.label;
+  sel.innerHTML=`<option value="">${esc(d.none)}</option>`+[...TRADES,"other"].map(k=>`<option value="${k}"${(isOther?"other":v)===k?" selected":""}>${esc(d[k])}</option>`).join("");
+  oth.hidden=!isOther&&sel.value!=="other";oth.placeholder=d.otherPh;if(isOther)oth.value=v};
+let tradeT=0;
+const renderBiz=()=>{const b=S.biz;try{renderTrade()}catch(e){}$("colorField").hidden=!S.pro;$("bColor").value=b.color||"#0b7a40";$("bName").value=b.name||"";$("bSlug").value=b.slug||"";$("bSlug").placeholder=slugify(b.name);$("bPhone").value=b.phone||"";$("bCity").value=b.city||"";$("bMin").value=b.min||"";phoneMsg()};
 const phoneMsg=()=>{const raw=$("bPhone").value.trim(),d=normPhone(raw),x=t(),e=$("phoneMsg");e.style.color="";
   if(!raw)e.textContent=x.phoneNone;else if(phoneValid(d)){e.textContent=x.phoneOk(d);e.style.color="var(--ok)"}else{e.textContent=x.phoneBad;e.style.color="var(--bad)"}};
 ["bName","bSlug","bPhone","bCity","bMin"].forEach(id=>$(id).addEventListener("input",()=>{const k={bName:"name",bSlug:"slug",bPhone:"phone",bCity:"city",bMin:"min"}[id];
   S.biz[k]=id==="bSlug"?$(id).value.toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,40):$(id).value;if(id==="bSlug")$(id).value=S.biz.slug;if(id==="bPhone")phoneMsg();renderTop();pushInfo(false)}));
+$("bTrade").addEventListener("change",()=>{const k=$("bTrade").value,o=$("bTradeOther");o.hidden=k!=="other";if(k==="other"){o.focus();if(!o.value.trim())return}
+  saveTrade(R.token,k==="other"?o.value.trim().slice(0,40):k);renderList()});
+$("bTradeOther").addEventListener("input",()=>{clearTimeout(tradeT);tradeT=setTimeout(()=>{const v=$("bTradeOther").value.trim().slice(0,40);if(v){saveTrade(R.token,v);renderList()}},800)});
 $("saveSet").addEventListener("click",async()=>{if(await pushInfo(true))toast(t().saved)});
 $("logoFile").addEventListener("change",()=>{const f=$("logoFile").files[0];if(f)readPhoto(f,u=>{api("save_info",{p_token:R.token,p:{logo:u}}).then(()=>{S.biz.logo=u;renderTop()}).catch(fail)})});
 $("bColor").addEventListener("change",()=>{const c=$("bColor").value;api("save_info",{p_token:R.token,p:{color:c}}).then(()=>{S.biz.color=c;toast(t().saved)}).catch(fail)});
@@ -558,10 +599,10 @@ const ONB={
   cats:async list=>{await api("save_cats",{p_token:newTok,p_cats:list});S.cats=list},
   products:async rows=>{let n=0;for(const r of rows){await api("save_product",{p_token:newTok,p:{id:"",name:r.name,price:r.price,unit:"piece",stock:"",last_stock:"",cat:"",img:r.img}});n++}if(n)ev("ProductAdded",1);return n},
   links:()=>({shop:shortUrl(S.biz.slug),shopFull:shopUrl(S.biz.slug),priv:BASE+"#/e/"+newTok}),
-  finish:()=>{ev("StartTrial",1);location.replace(BASE+"#/e/"+newTok);location.reload()}
+  finish:()=>{ev("StartTrial",1);try{localStorage.setItem("talabia.a2step","1")}catch(e){}location.replace(BASE+"#/e/"+newTok);location.reload()}
 };
 /* ---------- onboarding: guided setup in 6 steps ---------- */
-const ONB_N=6;let onbRows=[],onbAdded=0;
+const ONB_N=8;let onbRows=[],onbAdded=0;
 const trialBox=x=>`<div class="trialbox"><div class="tr"><span class="ic" style="background:var(--okSoft);color:var(--ok)">✓</span><div><b>${esc(x.tr1)}</b><small>${esc(x.tr1s)}</small></div><span class="tag" style="background:var(--okSoft);color:var(--ok)">${esc(x.free0)}</span></div>
   <div class="tr"><span class="ic" style="background:var(--tint);color:var(--navy)">∞</span><div><b>${esc(x.tr2)}</b><small>${esc(x.tr2s)}</small></div><span class="tag" style="background:var(--navy);color:var(--navyInk)">${esc(x.from249)}</span></div></div>`;
 const renderOnb=()=>{const x=t(),i=onbStep+1,body=$("onbBody");$("onbCount").textContent=x.onbStep(i,ONB_N);
@@ -571,24 +612,42 @@ const renderOnb=()=>{const x=t(),i=onbStep+1,body=$("onbBody");$("onbCount").tex
     <div class="field" style="margin-top:14px"><label for="suName">${esc(x.suName)}</label><input id="suName" autocomplete="organization" placeholder="${esc(x.suNamePh)}" value="${esc(S.biz.name)}"></div>
     <div class="field"><label for="suPhone">${esc(x.suPhone)}</label><input id="suPhone" inputmode="tel" dir="ltr" placeholder="06 12 34 56 78" value="${esc(S.biz.phone)}"><p class="hint" id="suHint">${esc(x.suPhoneHint)}</p></div>
     <p class="hint" id="onbErr" style="color:var(--bad)"></p>${trialBox(x)}`;
-  else if(onbStep===1)body.innerHTML=head(x.logoT,x.logoP)+`<label class="logobox" for="onbLogo"><div class="slogo" id="onbLogoPrev">${isImg(S.biz.logo)?`<img src="${S.biz.logo}" alt="">`:PH}</div><b>${esc(S.biz.name)}</b><small class="sub">${esc(x.logoTap)}</small></label>`;
-  else if(onbStep===2)body.innerHTML=head(x.cityT,x.cityP)+`<div class="field"><label for="oCity">${esc(x.bCity)}</label><input id="oCity" value="${esc(S.biz.city)}"></div><div class="field"><label for="oMin">${esc(x.bMin)}</label><input id="oMin" inputmode="decimal" value="${esc(S.biz.min)}"></div>`;
-  else if(onbStep===3)body.innerHTML=head(x.catT,x.catP)+`<form class="catadd" id="oCatForm"><input id="oCat" placeholder="${esc(x.catPh)}" autocomplete="off"><button class="btn" type="submit">${esc(x.catAdd)}</button></form>
+  else if(onbStep===1)body.innerHTML=tradeStep(head)
+  else if(onbStep===2)body.innerHTML=head(x.logoT,x.logoP)+`<label class="logobox" for="onbLogo"><div class="slogo" id="onbLogoPrev">${isImg(S.biz.logo)?`<img src="${S.biz.logo}" alt="">`:PH}</div><b>${esc(S.biz.name)}</b><small class="sub">${esc(x.logoTap)}</small></label>`;
+  else if(onbStep===3)body.innerHTML=head(x.cityT,x.cityP)+`<div class="field"><label for="oCity">${esc(x.bCity)}</label><input id="oCity" value="${esc(S.biz.city)}"></div><div class="field"><label for="oMin">${esc(x.bMin)}</label><input id="oMin" inputmode="decimal" value="${esc(S.biz.min)}"></div>`;
+  else if(onbStep===4)body.innerHTML=head(x.catT,x.catP)+`<form class="catadd" id="oCatForm"><input id="oCat" placeholder="${esc(x.catPh)}" autocomplete="off"><button class="btn" type="submit">${esc(x.catAdd)}</button></form>
     <div class="sugg" id="oSugg">${[...new Set([...x.catSugg,...S.cats])].map(c=>`<button type="button" data-sg="${esc(c)}" aria-pressed="${S.cats.includes(c)}">${esc(c)}</button>`).join("")}</div>`;
-  else if(onbStep===4)body.innerHTML=head(x.prodT,x.prodP)+(onbAdded?`<p class="okline">${esc(x.prodAdded(onbAdded))}</p>`:"")+
+  else if(onbStep===5)body.innerHTML=head(x.prodT,x.prodP)+(onbAdded?`<p class="okline">${esc(x.prodAdded(onbAdded))}</p>`:"")+
     (onbRows.length?onbRows.map((d,k)=>`<div class="pitem" style="grid-template-columns:56px minmax(0,1fr);margin-bottom:8px"><div class="thumb"><img src="${d.img}" alt=""></div><div class="row2"><input data-on="${k}" placeholder="${esc(x.pName)}" value="${esc(d.name)}"><input data-op="${k}" inputmode="decimal" placeholder="${esc(x.price)}" value="${esc(d.price)}"></div></div>`).join("")+`<p class="warn" id="onbErr" hidden></p>`
      :`<button type="button" class="btn" id="oPick" style="width:100%">${PH}<span>${esc(x.prodPick)}</span></button>`);
-  else{const L=ONB.links();body.innerHTML=`<div class="done">${DONE}</div><h2>${esc(x.readyT)}</h2><p>${esc(x.readyP)}</p><label>${esc(x.shopTitle||x.bSlug)}</label><div class="sharebar"><code>${esc(L.shop)}</code><button class="ghost" id="oCopyShop" type="button">${esc(x.copyLink)}</button></div>`+
+  else if(onbStep===6){const L=ONB.links();body.innerHTML=`<div class="done">${DONE}</div><h2>${esc(x.readyT)}</h2><p>${esc(x.readyP)}</p><label>${esc(x.shopTitle||x.bSlug)}</label><div class="sharebar"><code>${esc(L.shop)}</code><button class="ghost" id="oCopyShop" type="button">${esc(x.copyLink)}</button></div>`+
     (L.priv?`<label>${esc(x.privTitle)}</label><div class="keyline">${esc(x.privHint)}</div><div class="sharebar"><code>${esc(L.priv.replace(/^https?:\/\//,""))}</code><button class="ghost" id="oCopyPriv" type="button">${esc(x.copyLink)}</button></div>`:"")+
     (phoneValid(normPhone(S.biz.phone))?`<a class="wa" id="oSendMe" style="width:100%" target="_blank" rel="noopener" href="${esc(waUrl(normPhone(S.biz.phone),x.meMsg(L.shopFull||L.shop,L.priv)))}">${WA_ICON}<span>${esc(x.sendMe)}</span></a>`:"")}
-  $("onbNext").textContent=onbStep===0?x.suBtn:onbStep===ONB_N-1?x.goDash:(onbStep===4&&onbRows.length?x.save:x.next);
-  $("onbSkip").textContent=x.skip;$("onbSkip").hidden=onbStep===0||onbStep===ONB_N-1};
-$("onbBody").addEventListener("click",e=>{const sg=e.target.closest("[data-sg]");if(sg){const c=sg.dataset.sg;S.cats=S.cats.includes(c)?S.cats.filter(v=>v!==c):[...S.cats,c];sg.setAttribute("aria-pressed",String(S.cats.includes(c)));return}
+  else body.innerHTML=iconStep(head);
+  $("onbNext").textContent=onbStep===0?x.suBtn:onbStep===ONB_N-1?TX().done:(onbStep===5&&onbRows.length?x.save:x.next);
+  $("onbSkip").textContent=onbStep===ONB_N-1?TX().later:x.skip;$("onbSkip").hidden=onbStep===0||onbStep===ONB_N-2};
+let onbTrade="",onbTradeOther="";
+const tradeStep=head=>{const d=TX();return head(d.title,d.sub)+`<div class="sugg" id="oTrades">${[...TRADES,"other"].map(k=>`<button type="button" data-tr="${k}" aria-pressed="${onbTrade===k}">${esc(d[k])}</button>`).join("")}</div>`+
+  (onbTrade==="other"?`<div class="field"><label for="oTradeOther">${esc(d.label)}</label><input id="oTradeOther" maxlength="40" placeholder="${esc(d.otherPh)}" value="${esc(onbTradeOther)}"></div>`:"")};
+const pickTrade=()=>onbTrade==="other"?onbTradeOther.trim().slice(0,40):onbTrade;
+const inApp=()=>/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|Snapchat|TikTok|musical_ly/i.test(navigator.userAgent||"");
+const iconStep=head=>{const d=TX(),ua=navigator.userAgent||"",ios=/iPhone|iPad|iPod/i.test(ua),and=/Android/i.test(ua);
+  const list=a=>`<ol class="icsteps">${a.map((v,k)=>`<li><b>${k+1}</b><span>${esc(v)}</span></li>`).join("")}</ol>`;
+  return head(d.icT,d.icP)+(inApp()?`<div class="icwarn">${esc(d.inapp)}</div>`:"")+
+    (ios?list(d.ios):and?list(d.and):`<div class="icplat">${esc(d.iosT)}</div>${list(d.ios)}<div class="icplat">${esc(d.andT)}</div>${list(d.and)}`)+
+    (inApp()?"":`<p class="hint">${esc(d.open)}</p>`)+`<button type="button" class="ghost" id="oCopyDash" style="width:100%">${esc(d.copy)}</button>`};
+const iconDone=added=>{try{localStorage.removeItem("talabia.a2step");if(added)localStorage.setItem("talabia.a2hs","1")}catch(e){}$("onb").hidden=true;try{a2hs()}catch(e){}};
+const iconStepShow=()=>{let on=false;try{on=localStorage.getItem("talabia.a2step")==="1"}catch(e){}if(!on)return;
+  let sa=false;try{sa=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches}catch(e){}
+  if(sa||S.locked){iconDone(false);return}onbStep=ONB_N-1;$("onb").hidden=false;renderOnb()};
+$("onbBody").addEventListener("click",e=>{const tr=e.target.closest("[data-tr]");if(tr){onbTrade=tr.dataset.tr;renderOnb();if(onbTrade==="other")setTimeout(()=>{try{$("oTradeOther").focus()}catch(e){}},0);return}
+  if(e.target.closest("#oCopyDash")){copy(location.href);return}
+  const sg=e.target.closest("[data-sg]");if(sg){const c=sg.dataset.sg;S.cats=S.cats.includes(c)?S.cats.filter(v=>v!==c):[...S.cats,c];sg.setAttribute("aria-pressed",String(S.cats.includes(c)));return}
   if(e.target.closest("#oPick")){$("onbFiles").click();return}
   if(e.target.closest("#oCopyShop")){const L=ONB.links();copy(L.shopFull||L.shop);return}
   if(e.target.closest("#oCopyPriv")){copy(ONB.links().priv);return}});
 $("onbBody").addEventListener("submit",e=>{if(e.target.id!=="oCatForm")return;e.preventDefault();const v=$("oCat").value.trim().slice(0,40);if(v&&!S.cats.includes(v))S.cats.push(v);renderOnb()});
-$("onbBody").addEventListener("input",e=>{const n=e.target.dataset.on,pr=e.target.dataset.op;if(n!==undefined)onbRows[+n].name=e.target.value;if(pr!==undefined)onbRows[+pr].price=e.target.value});
+$("onbBody").addEventListener("input",e=>{if(e.target.id==="oTradeOther")onbTradeOther=e.target.value;const n=e.target.dataset.on,pr=e.target.dataset.op;if(n!==undefined)onbRows[+n].name=e.target.value;if(pr!==undefined)onbRows[+pr].price=e.target.value});
 $("onbLogo").addEventListener("change",()=>{const f=$("onbLogo").files[0];if(f)readPhoto(f,async u=>{try{await ONB.logo(u);renderOnb()}catch(er){fail(er)}});$("onbLogo").value=""});
 $("onbFiles").addEventListener("change",()=>{const files=[...$("onbFiles").files].slice(0,20);if(!files.length)return;let left=files.length;const got=[];
   const fin=()=>{if(--left===0){onbRows=got.filter(Boolean);renderOnb()}};files.forEach((f,k)=>readPhoto(f,u=>{got[k]={img:u,name:"",price:""};fin()},fin));$("onbFiles").value=""});
@@ -600,15 +659,17 @@ $("onbNext").addEventListener("click",async()=>{const x=t(),btn=$("onbNext");if(
       if(!phoneValid(ph)){$("onbErr").textContent=x.phoneBad;$("suPhone").focus();return}
       try{await ONB.signup(name,ph)}catch(er){$("onbErr").textContent=(x.errs||{})[String(er.message)]||x.err||String(er.message);return}
       onbGo();return}
-    if(onbStep===2){await ONB.info($("oCity").value.trim().slice(0,60),$("oMin").value.trim());onbGo();return}
-    if(onbStep===3){await ONB.cats(S.cats.slice(0,50));onbGo();return}
-    if(onbStep===4&&onbRows.length){const rows=onbRows.map(r=>({img:r.img,name:String(r.name||"").trim().slice(0,120),price:num(r.price)}));
+    if(onbStep===3){await ONB.info($("oCity").value.trim().slice(0,60),$("oMin").value.trim());onbGo();return}
+    if(onbStep===4){await ONB.cats(S.cats.slice(0,50));onbGo();return}
+    if(onbStep===5&&onbRows.length){const rows=onbRows.map(r=>({img:r.img,name:String(r.name||"").trim().slice(0,120),price:num(r.price)}));
       if(rows.some(r=>!r.name||!(r.price>=0))){const e=$("onbErr");e.textContent=x.bulkErr;e.hidden=false;return}
       onbAdded+=await ONB.products(rows);onbRows=[];onbGo();return}
-    if(onbStep===ONB_N-1){ONB.finish();return}
+    if(onbStep===1){const v=pickTrade();if(v)await saveTrade(newTok,v);onbGo();return}
+    if(onbStep===ONB_N-2){ONB.finish();return}
+    if(onbStep===ONB_N-1){iconDone(true);return}
     onbGo()}
   catch(er){if(typeof fail==="function")fail(er)}finally{btn.classList.remove("busy")}});
-$("onbSkip").addEventListener("click",()=>{if(onbStep===4)onbRows=[];if(onbStep>0&&onbStep<ONB_N-1)onbGo()});
+$("onbSkip").addEventListener("click",()=>{if(onbStep===5)onbRows=[];if(onbStep===ONB_N-1){iconDone(false);return}if(onbStep>0&&onbStep<ONB_N-2)onbGo()});
 /* ---------- product form ---------- */
 let editId=null,draftImg=null,delArmed=false;
 const catOptions=sel=>`<option value="">${esc(t().noCat)}</option>`+S.cats.map(c=>`<option value="${esc(c)}"${c===sel?" selected":""}>${esc(c)}</option>`).join("");
@@ -737,7 +798,7 @@ const boot=async()=>{setTexts();
     fromServer(j);setTexts();renderTop();renderBiz();
     if(S.paid){document.querySelector(".trial").hidden=true}
     show("viewAdmin");
-    if(S.locked){document.querySelector(".tabbar").hidden=true;setPane("plans");renderPlans()}else{setPane("products");renderList();try{a2hs()}catch(e){}}
+    if(S.locked){document.querySelector(".tabbar").hidden=true;setPane("plans");renderPlans()}else{setPane("products");renderList();try{a2hs()}catch(e){}try{iconStepShow()}catch(e){}}
     return}};
 /* ---------- keep the cart through a reload ---------- */
 const snap=()=>{try{window.claude?.hot?.snapshot(()=>({cart,info}))}catch(e){}};
