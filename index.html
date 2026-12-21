@@ -221,6 +221,9 @@ details summary{cursor:pointer;color:var(--navy);font-weight:600;min-height:40px
 .a2hs .ln{display:block;color:var(--soft);line-height:2}
 .a2hs .ic{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:24px;height:24px;margin:0 3px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:#007aff}
 .a2hs .ic svg{width:16px;height:16px}
+.iosv .mc{width:40px;height:40px;border-radius:50%;background:#e9e9ee;color:#111;display:grid;place-items:center;flex:none}
+.iosv .mc svg{width:22px;height:22px}
+.a2hs .ic.more{border-radius:50%;background:#e9e9ee;color:#111;border-color:#e9e9ee}
 .a2hs .ic.dots{color:var(--ink)}
 .a2hs .a2inst{margin:8px 0 0!important;width:100%;min-height:44px;background:var(--brand,#0b7a40)!important;color:#fff!important;border:0!important;font-weight:700}
 </style>
@@ -498,12 +501,15 @@ const TRX2={ar:{other2:"أخرى",tap:"اضغط على",bottom:"في أسفل ا
  fr:{other2:"Autre",tap:"Touchez",bottom:"en bas de l'écran",then:"puis choisissez",addHome:"Sur l'écran d'accueil",install:"Installer Talabia",safari:"Ouvrez d'abord cette page dans Safari.",andTxt:"Menu du navigateur ⋮ puis « Ajouter à l'écran d'accueil »."},
  en:{other2:"Other",tap:"Tap",bottom:"at the bottom of the screen",then:"then choose",addHome:"Add to Home Screen",install:"Install Talabia",safari:"Open this page in Safari first.",andTxt:"Browser menu ⋮, then \u201cAdd to Home screen\u201d."}};
 const TX2=()=>TRX2[S.lang]||TRX2.ar;
+const MORE_SVG=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
+const MORE_TX={ar:"لا تجدها؟ اضغط هذا الزر في القائمة لعرض المزيد",fr:"Vous ne la voyez pas ? Touchez ce bouton « En voir plus »",en:"Can't see it? Tap this button to see more"};
+const MORE_SH={ar:"(إن لم تظهر، اضغط",fr:"(si absent, touchez",en:"(if missing, tap"};
 const DOTS_SVG=`<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>`;
 const ICL={ar:{iP:"آيفون:",i1:"افتح الرابط في Safari، اضغط",i2:"ثم",i3:"«إضافة إلى الشاشة الرئيسية».",aP:"أندرويد:",a1:"اضغط",a2:"في قائمة المتصفح، ثم «إضافة إلى الشاشة الرئيسية»."},
  fr:{iP:"iPhone :",i1:"ouvrez le lien dans Safari, touchez",i2:"puis",i3:"« Sur l'écran d'accueil ».",aP:"Android :",a1:"touchez",a2:"dans le menu du navigateur, puis « Ajouter à l'écran d'accueil »."},
  en:{iP:"iPhone:",i1:"open the link in Safari, tap",i2:"then",i3:"Add to Home Screen.",aP:"Android:",a1:"tap",a2:"in the browser menu, then Add to Home screen."}};
 const icI=(c,svg)=>`<i class="ic${c?" "+c:""}" aria-hidden="true">${svg}</i>`;
-const iosLine=()=>{const l=ICL[S.lang]||ICL.ar;return `<div class="ln">${esc(l.iP)} ${esc(l.i1)} ${icI("",SHARE_SVG)} ${esc(l.i2)} ${icI("",PLUS_SVG)} ${esc(l.i3)}</div>`};
+const iosLine=()=>{const l=ICL[S.lang]||ICL.ar;return `<div class="ln">${esc(l.iP)} ${esc(l.i1)} ${icI("",SHARE_SVG)} ${esc(l.i2)} ${icI("",PLUS_SVG)} ${esc(l.i3)} ${esc(MORE_SH[S.lang]||MORE_SH.ar)} ${icI("more",MORE_SVG)})</div>`};
 const andLine=lab=>{const l=ICL[S.lang]||ICL.ar;return `<div class="ln">${lab?esc(l.aP)+" ":""}${esc(l.a1)} ${icI("dots",DOTS_SVG)} ${esc(l.a2)}</div>`};
 let bip=null;
 const plat=()=>{const ua=navigator.userAgent||"";if(/iPhone|iPod|iPad/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))return"ios";if(/Android/i.test(ua))return"and";return"other"};
@@ -512,7 +518,7 @@ const PLUS_SVG=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 const DOWN_SVG=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15"/><path d="m6 13 6 6 6-6"/></svg>`;
 const iosVisual=()=>{const d=TX2(),ua=navigator.userAgent||"",notSafari=/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
   return `<div class="iosv">${notSafari?`<div class="hint2">${esc(d.safari)}</div>`:""}<div class="st"><span class="n">1</span><span>${esc(d.tap)}</span><span class="shr">${SHARE_SVG}</span><span class="hint2">${esc(d.bottom)}</span><span class="down">${DOWN_SVG}</span></div>
-  <div class="st"><span class="n">2</span><span>${esc(d.then)}</span></div><div class="row">${PLUS_SVG}<span>${esc(d.addHome)}</span></div></div>`};
+  <div class="st"><span class="n">2</span><span>${esc(d.then)}</span></div><div class="row">${PLUS_SVG}<span>${esc(d.addHome)}</span></div><div class="st more"><span class="mc">${MORE_SVG}</span><span class="hint2">${esc(MORE_TX[S.lang]||MORE_TX.ar)}</span></div></div>`};
 const doInstall=async()=>{const p=bip;if(!p)return false;bip=null;try{p.prompt();const r=await p.userChoice;return !!r&&r.outcome==="accepted"}catch(e){return false}};
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();bip=e;try{a2hs()}catch(er){}});
 addEventListener("appinstalled",()=>{bip=null;try{localStorage.setItem("talabia.a2hs","1");localStorage.removeItem("talabia.a2step")}catch(e){}try{$("a2hs").hidden=true}catch(e){}});
