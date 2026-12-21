@@ -512,7 +512,7 @@ const icI=(c,svg)=>`<i class="ic${c?" "+c:""}" aria-hidden="true">${svg}</i>`;
 const iosLine=()=>{const l=ICL[S.lang]||ICL.ar;return `<div class="ln">${esc(l.iP)} ${esc(l.i1)} ${icI("",SHARE_SVG)} ${esc(l.i2)} ${icI("",PLUS_SVG)} ${esc(l.i3)} ${esc(MORE_SH[S.lang]||MORE_SH.ar)} ${icI("more",MORE_SVG)})</div>`};
 const andLine=lab=>{const l=ICL[S.lang]||ICL.ar;return `<div class="ln">${lab?esc(l.aP)+" ":""}${esc(l.a1)} ${icI("dots",DOTS_SVG)} ${esc(l.a2)}</div>`};
 let bip=null;
-const plat=()=>{const ua=navigator.userAgent||"";if(/iPhone|iPod|iPad/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))return"ios";if(/Android/i.test(ua))return"and";return"other"};
+const plat=()=>{const ua=navigator.userAgent||"",pv=(location.search.match(/[?&]preview=(ios|and)\b/)||[])[1];if(pv)return pv;if(/iPhone|iPod|iPad/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))return"ios";if(/Android/i.test(ua))return"and";return"other"};
 const SHARE_SVG=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/></svg>`;
 const PLUS_SVG=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg>`;
 const DOWN_SVG=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15"/><path d="m6 13 6 6 6-6"/></svg>`;
