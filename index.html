@@ -217,6 +217,11 @@ details summary{cursor:pointer;color:var(--navy);font-weight:600;min-height:40px
 @media (prefers-reduced-motion:no-preference){.iosv .down{animation:bob 1.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(5px)}}}
 .iosv .row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:#111;font-size:15px;box-shadow:0 1px 3px rgba(0,0,0,.08)}.iosv .row svg{width:22px;height:22px;flex:none}
 .iosv .hint2{font-size:13px;color:var(--soft)}
+.a2hs .wa span{display:inline;color:#fff}
+.a2hs .ln{display:block;color:var(--soft);line-height:2}
+.a2hs .ic{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:24px;height:24px;margin:0 3px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:#007aff}
+.a2hs .ic svg{width:16px;height:16px}
+.a2hs .ic.dots{color:var(--ink)}
 .a2hs .a2inst{margin:8px 0 0!important;width:100%;min-height:44px;background:var(--brand,#0b7a40)!important;color:#fff!important;border:0!important;font-weight:700}
 </style>
 </head>
@@ -354,7 +359,7 @@ logoT:"أضف شعار متجرك",logoP:"يظهر أعلى الكتالوج. ي
 cityT:"المدينة والحد الأدنى للطلب",cityP:"يظهران لزبنائك في أعلى الكتالوج. اترك الحد الأدنى فارغا إذا لم يكن عندك.",
 catT:"أضف فئات منتجاتك",catP:"الفئات تسهل البحث على زبنائك. اختر من الأمثلة أو اكتب فئتك.",catSugg:["ملابس","أحذية","تجميل","عطور","إلكترونيات","إكسسوارات الهاتف","قطع الغيار","مواد غذائية","منتجات الحيوانات","أدوات منزلية"],
 prodT:"أضف أول منتجاتك",prodP:"اختر صور منتجاتك مرة واحدة، ثم اكتب اسم وثمن كل منتج.",prodPick:"اختيار الصور",prodAdded:n=>"تمت إضافة "+n+" منتج",
-readyT:"متجرك جاهز!",readyP:"هذا رابط الكتالوج. أرسله لزبنائك على واتساب أو انشره في صفحتك.",sendMe:"أرسل الروابط إلى واتساب ديالي",meMsg:(a,b)=>"رابط متجري لزبنائي: "+a+(b?"\nرابط لوحة التحكم (خاص بي): "+b:""),plans:"الخطط والأسعار",plansSub:"أنت الآن في التجربة المجانية. اختر خطة للاستمرار بعد انتهائها. الخطتان تناسبان كل الأنشطة، من البائع الصغير إلى تاجر الجملة.",once:"دفعة واحدة فقط، والكتالوج لك مدى الحياة. بدون اشتراك شهري.",contactUs:"تواصل معنا عبر واتساب",planMsg:n=>"السلام عليكم، أريد تفعيل الخطة "+n+" في Talabia",included:"المميزات",plusBasic:"كل ما في الأساسية، مع:",popular:"موصى بها",planBasic:"الأساسية",planPro:"المحترفة",curShort:"درهم",fb:["كتالوج وطلبيات عبر واتساب","حتى 150 منتج","الفئات والبحث","الحد الأدنى للطلب","العربية والفرنسية والإنجليزية"],fbNo:["حتى 2000 منتج","لون الكتالوج حسب علامتك","كتالوج PDF للتحميل","بدون عبارة Talabia أسفل الكتالوج","دعم سريع عبر واتساب"],fp:["حتى 2000 منتج","لون الكتالوج حسب علامتك","كتالوج PDF للتحميل","بدون عبارة Talabia أسفل الكتالوج","دعم سريع عبر واتساب"],trial:d=>"التجربة المجانية: باقي "+d+" أيام",activate:"فعّل متجرك",
+readyT:"متجرك جاهز!",readyP:"هذا رابط الكتالوج. أرسله لزبنائك على واتساب أو انشره في صفحتك.",sendMe:"أرسل الروابط إلى الواتساب الخاص بي",meMsg:(a,b)=>"رابط متجري لزبنائي: "+a+(b?"\nرابط لوحة التحكم (خاص بي): "+b:""),plans:"الخطط والأسعار",plansSub:"أنت الآن في التجربة المجانية. اختر خطة للاستمرار بعد انتهائها. الخطتان تناسبان كل الأنشطة، من البائع الصغير إلى تاجر الجملة.",once:"دفعة واحدة فقط، والكتالوج لك مدى الحياة. بدون اشتراك شهري.",contactUs:"تواصل معنا عبر واتساب",planMsg:n=>"السلام عليكم، أريد تفعيل الخطة "+n+" في Talabia",included:"المميزات",plusBasic:"كل ما في الأساسية، مع:",popular:"موصى بها",planBasic:"الأساسية",planPro:"المحترفة",curShort:"درهم",fb:["كتالوج وطلبيات عبر واتساب","حتى 150 منتج","الفئات والبحث","الحد الأدنى للطلب","العربية والفرنسية والإنجليزية"],fbNo:["حتى 2000 منتج","لون الكتالوج حسب علامتك","كتالوج PDF للتحميل","بدون عبارة Talabia أسفل الكتالوج","دعم سريع عبر واتساب"],fp:["حتى 2000 منتج","لون الكتالوج حسب علامتك","كتالوج PDF للتحميل","بدون عبارة Talabia أسفل الكتالوج","دعم سريع عبر واتساب"],trial:d=>"التجربة المجانية: باقي "+d+" أيام",activate:"فعّل متجرك",
 copyLink:"نسخ",copyShare:"مشاركة",copied:"تم النسخ",copyFail:"المتصفح لم يسمح بالنسخ",shareMsg:(b,l)=>"السلام عليكم، هذا كتالوج "+b+". اختر المنتجات وأرسل طلبيتك عبر واتساب: "+l,
 products:"المنتجات",count:n=>n?n+" منتج":"لا توجد منتجات",add:"+ إضافة منتج",addMany:"إضافة عدة منتجات",noProd:"لم تضف أي منتج بعد. ملابس، عطور، إكسسوارات، قطع غيار أو مواد غذائية: أضف صور منتجاتك مرة واحدة، ثم اكتب اسم وثمن كل منتج.",
 avail:"متوفر",out:"نفد",stockLeft:n=>"المخزون "+n,edit:"تعديل",toggle:"متوفر للبيع",
@@ -493,6 +498,13 @@ const TRX2={ar:{other2:"أخرى",tap:"اضغط على",bottom:"في أسفل ا
  fr:{other2:"Autre",tap:"Touchez",bottom:"en bas de l'écran",then:"puis choisissez",addHome:"Sur l'écran d'accueil",install:"Installer Talabia",safari:"Ouvrez d'abord cette page dans Safari.",andTxt:"Menu du navigateur ⋮ puis « Ajouter à l'écran d'accueil »."},
  en:{other2:"Other",tap:"Tap",bottom:"at the bottom of the screen",then:"then choose",addHome:"Add to Home Screen",install:"Install Talabia",safari:"Open this page in Safari first.",andTxt:"Browser menu ⋮, then \u201cAdd to Home screen\u201d."}};
 const TX2=()=>TRX2[S.lang]||TRX2.ar;
+const DOTS_SVG=`<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>`;
+const ICL={ar:{iP:"آيفون:",i1:"افتح الرابط في Safari، اضغط",i2:"ثم",i3:"«إضافة إلى الشاشة الرئيسية».",aP:"أندرويد:",a1:"اضغط",a2:"في قائمة المتصفح، ثم «إضافة إلى الشاشة الرئيسية»."},
+ fr:{iP:"iPhone :",i1:"ouvrez le lien dans Safari, touchez",i2:"puis",i3:"« Sur l'écran d'accueil ».",aP:"Android :",a1:"touchez",a2:"dans le menu du navigateur, puis « Ajouter à l'écran d'accueil »."},
+ en:{iP:"iPhone:",i1:"open the link in Safari, tap",i2:"then",i3:"Add to Home Screen.",aP:"Android:",a1:"tap",a2:"in the browser menu, then Add to Home screen."}};
+const icI=(c,svg)=>`<i class="ic${c?" "+c:""}" aria-hidden="true">${svg}</i>`;
+const iosLine=()=>{const l=ICL[S.lang]||ICL.ar;return `<div class="ln">${esc(l.iP)} ${esc(l.i1)} ${icI("",SHARE_SVG)} ${esc(l.i2)} ${icI("",PLUS_SVG)} ${esc(l.i3)}</div>`};
+const andLine=lab=>{const l=ICL[S.lang]||ICL.ar;return `<div class="ln">${lab?esc(l.aP)+" ":""}${esc(l.a1)} ${icI("dots",DOTS_SVG)} ${esc(l.a2)}</div>`};
 let bip=null;
 const plat=()=>{const ua=navigator.userAgent||"";if(/iPhone|iPod|iPad/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))return"ios";if(/Android/i.test(ua))return"and";return"other"};
 const SHARE_SVG=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/></svg>`;
@@ -778,7 +790,7 @@ const show=v=>{["viewMsg","viewOwner","viewAdmin","viewShop"].forEach(i=>$(i).hi
 const message=(title,txt)=>{$("viewMsg").innerHTML=`<h2>${esc(title)}</h2><p>${esc(txt||"")}</p>`;show("viewMsg")};
 const A2HS={ar:{t:"أضف Talabia إلى شاشة هاتفك",i:"آيفون: افتح الرابط في Safari، زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».",a:"أندرويد: قائمة المتصفح ⋮ ثم «إضافة إلى الشاشة الرئيسية».",x:"فهمت"},fr:{t:"Ajoutez Talabia à l'écran de votre téléphone",i:"iPhone : ouvrez le lien dans Safari, bouton Partager, puis « Sur l'écran d'accueil ».",a:"Android : menu du navigateur ⋮ puis « Ajouter à l'écran d'accueil ».",x:"OK"},en:{t:"Add Talabia to your phone's home screen",i:"iPhone: open the link in Safari, tap Share, then Add to Home Screen.",a:"Android: browser menu ⋮, then Add to Home screen.",x:"Got it"}};
 const a2hs=()=>{const b=$("a2hs");if(!b)return;let off=false;try{off=localStorage.getItem("talabia.a2hs")==="1"||navigator.standalone===true||matchMedia("(display-mode: standalone)").matches}catch(e){}if(off||R.mode!=="edit"){b.hidden=true;return}const x=A2HS[S.lang]||A2HS.ar,d2=TX2(),pf=plat(),ia=inApp();
-  const body=ia?`<span>${esc(TX().inapp)}</span>`:pf==="ios"?iosVisual():pf==="and"?(bip?`<button type="button" class="a2inst" id="a2hsInst">${esc(d2.install)}</button>`:`<span>${esc(d2.andTxt)}</span>`):`<span>${esc(x.i)}</span><span>${esc(x.a)}</span>`;
+  const body=ia?`<span>${esc(TX().inapp)}</span>`:pf==="ios"?iosVisual():pf==="and"?(bip?`<button type="button" class="a2inst" id="a2hsInst">${esc(d2.install)}</button>`:andLine(false)):iosLine()+andLine(true);
   const ph=normPhone(S.biz.phone||""),wa=`<a class="wa" id="a2hsWa" style="width:100%;margin-top:10px" target="_blank" rel="noopener" href="${esc(waUrl(ph,t().meMsg(shopUrl(S.biz.slug),BASE+"#/e/"+R.token)))}">${WA_ICON}<span>${esc(t().sendMe)}</span></a>`;
   b.innerHTML=`<div class="a2head"><b>${esc(x.t)}</b><button type="button" id="a2hsOk">${esc(x.x)}</button></div>`+body+wa;b.hidden=false;
   $("a2hsOk").onclick=()=>{try{localStorage.setItem("talabia.a2hs","1")}catch(e){}b.hidden=true};
