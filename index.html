@@ -461,24 +461,24 @@ ar:{perfume:"عطور",clothes:"ملابس",shoes:"أحذية",accessories:"إك
  icT:"أضف Talabia إلى شاشة هاتفك",icP:"هكذا تفتح متجرك بلمسة واحدة، مثل أي تطبيق.",iosT:"آيفون",andT:"أندرويد",
  ios:["افتح هذه الصفحة في Safari","اضغط على زر المشاركة","اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة»"],
  and:["افتح هذه الصفحة في Chrome","اضغط على القائمة ⋮ في الأعلى","اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة»"],
- inapp:"أنت داخل تطبيق فيسبوك أو إنستغرام، وهنا لا تظهر هذه الإضافة. انسخ رابط لوحة التحكم وافتحه في Safari أو Chrome، ثم أضف الأيقونة من هناك.",
- open:"إذا لم تجد هذا الخيار، انسخ رابط لوحة التحكم وافتحه في Safari أو Chrome.",copy:"نسخ رابط لوحة التحكم",done:"تمت الإضافة",later:"لاحقا"},
+ inapp:"أنت داخل تطبيق فيسبوك أو إنستغرام، وهنا لا تظهر هذه الإضافة. أرسل الروابط إلى واتساب ديالك بالزر أسفله، ثم افتح رابط لوحة التحكم في Safari أو Chrome وأضف الأيقونة من هناك.",
+ open:"احتفظ برابط لوحة التحكم في واتساب ديالك، لتجده دائما:",copy:"نسخ رابط لوحة التحكم",done:"تمت الإضافة",later:"لاحقا"},
 fr:{perfume:"Parfums",clothes:"Vêtements",shoes:"Chaussures",accessories:"Accessoires",cosmetics:"Cosmétiques",phones:"Téléphones et électronique",carparts:"Pièces auto",food:"Alimentation",home:"Maison et déco",kids:"Enfants",gifts:"Cadeaux",other:"Autre activité",
  title:"Que vendez-vous ?",sub:"Choisissez votre activité. Vous pourrez la changer dans les Paramètres.",otherPh:"Écrivez votre activité",label:"Votre activité",none:"Choisissez votre activité",
  noProd:tr=>"Aucun produit pour l'instant. "+tr+" : ajoutez les photos de vos produits en une fois, puis le nom et le prix de chacun.",
  icT:"Ajoutez Talabia à l'écran de votre téléphone",icP:"Vous ouvrez ainsi votre boutique en un geste, comme une application.",iosT:"iPhone",andT:"Android",
  ios:["Ouvrez cette page dans Safari","Touchez le bouton Partager","Choisissez « Sur l'écran d'accueil » puis « Ajouter »"],
  and:["Ouvrez cette page dans Chrome","Touchez le menu ⋮ en haut","Choisissez « Ajouter à l'écran d'accueil » puis « Ajouter »"],
- inapp:"Vous êtes dans l'application Facebook ou Instagram, où cet ajout n'existe pas. Copiez le lien de votre tableau de bord et ouvrez-le dans Safari ou Chrome, puis ajoutez l'icône depuis là.",
- open:"Si vous ne trouvez pas cette option, copiez le lien de votre tableau de bord et ouvrez-le dans Safari ou Chrome.",copy:"Copier le lien du tableau de bord",done:"C'est fait",later:"Plus tard"},
+ inapp:"Vous êtes dans l'application Facebook ou Instagram, où cet ajout n'existe pas. Envoyez-vous les liens sur WhatsApp avec le bouton ci-dessous, puis ouvrez le lien du tableau de bord dans Safari ou Chrome et ajoutez l'icône depuis là.",
+ open:"Gardez le lien de votre tableau de bord dans votre WhatsApp, pour le retrouver toujours :",copy:"Copier le lien du tableau de bord",done:"C'est fait",later:"Plus tard"},
 en:{perfume:"Perfumes",clothes:"Clothes",shoes:"Shoes",accessories:"Accessories",cosmetics:"Cosmetics",phones:"Phones and electronics",carparts:"Car parts",food:"Food",home:"Home and decor",kids:"Kids",gifts:"Gifts",other:"Something else",
  title:"What do you sell?",sub:"Pick your trade. You can change it later in Settings.",otherPh:"Type your trade",label:"Your trade",none:"Pick your trade",
  noProd:tr=>"No products yet. "+tr+": add your product photos in one go, then the name and price of each.",
  icT:"Add Talabia to your phone's home screen",icP:"Then your shop opens with one tap, like an app.",iosT:"iPhone",andT:"Android",
  ios:["Open this page in Safari","Tap the Share button","Choose \u201cAdd to Home Screen\u201d, then \u201cAdd\u201d"],
  and:["Open this page in Chrome","Tap the ⋮ menu at the top","Choose \u201cAdd to Home screen\u201d, then \u201cAdd\u201d"],
- inapp:"You're inside the Facebook or Instagram app, where this option doesn't exist. Copy your dashboard link and open it in Safari or Chrome, then add the icon from there.",
- open:"If you can't find this option, copy your dashboard link and open it in Safari or Chrome.",copy:"Copy dashboard link",done:"Done",later:"Later"}};
+ inapp:"You're inside the Facebook or Instagram app, where this option doesn't exist. Send the links to your WhatsApp with the button below, then open the dashboard link in Safari or Chrome and add the icon from there.",
+ open:"Keep your dashboard link in your own WhatsApp, so you always have it:",copy:"Copy dashboard link",done:"Done",later:"Later"}};
 const TX=()=>TRX[S.lang]||TRX.ar;
 const tradeName=v=>{const d=TX();return TRADES.includes(v)?d[v]:String(v||"").trim()};
 const tradeLocal=(slug,v)=>{try{const o=JSON.parse(localStorage.getItem("talabia.trade")||"{}");if(v!==undefined){o[slug]=v;localStorage.setItem("talabia.trade",JSON.stringify(o))}return typeof o[slug]==="string"?o[slug]:""}catch(e){return v||""}};
@@ -636,7 +636,8 @@ const iconStep=head=>{const d=TX(),ua=navigator.userAgent||"",ios=/iPhone|iPad|i
   const list=a=>`<ol class="icsteps">${a.map((v,k)=>`<li><b>${k+1}</b><span>${esc(v)}</span></li>`).join("")}</ol>`;
   return head(d.icT,d.icP)+(inApp()?`<div class="icwarn">${esc(d.inapp)}</div>`:"")+
     (ios?list(d.ios):and?list(d.and):`<div class="icplat">${esc(d.iosT)}</div>${list(d.ios)}<div class="icplat">${esc(d.andT)}</div>${list(d.and)}`)+
-    (inApp()?"":`<p class="hint">${esc(d.open)}</p>`)+`<button type="button" class="ghost" id="oCopyDash" style="width:100%">${esc(d.copy)}</button>`};
+    (inApp()?"":`<p class="hint">${esc(d.open)}</p>`)+(()=>{const x=t(),priv=BASE+"#/e/"+(R.token||newTok),ph=normPhone(S.biz.phone||"");
+    return `<a class="wa" id="oSendMeIcon" style="width:100%;margin-top:6px" target="_blank" rel="noopener" href="${esc(waUrl(ph,x.meMsg(shopUrl(S.biz.slug),priv)))}">${WA_ICON}<span>${esc(x.sendMe)}</span></a>`})()};
 const iconDone=added=>{try{localStorage.removeItem("talabia.a2step");if(added)localStorage.setItem("talabia.a2hs","1")}catch(e){}$("onb").hidden=true;try{a2hs()}catch(e){}};
 const iconStepShow=()=>{let on=false;try{on=localStorage.getItem("talabia.a2step")==="1"}catch(e){}if(!on)return;
   let sa=false;try{sa=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches}catch(e){}
