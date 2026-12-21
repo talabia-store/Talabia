@@ -605,7 +605,7 @@ const renderPlans=()=>{const x=t(),li=(arr,y)=>arr.map(f=>`<li class="${y?"y":"n
     <a class="wa" href="${esc(waUrl(OWNER_WA,x.planMsg(name)+" ("+(S.biz.name||"")+" · "+shopUrl(slugOf())+")"))}" target="_blank" rel="noopener">${WA_ICON}<span>${esc(x.contactUs)}</span></a>
     <h4>${esc(pro?x.plusBasic:x.included)}</h4><ul class="feat">${pro?li(x.fb.filter((f,i)=>i!==1),true)+li(x.fp,true):li(x.fb,true)+li(x.fbNo,false)}</ul></div>`;
   $("plansBox").innerHTML=card("basic",x.planBasic,false)+card("pro",x.planPro,true)};
-const showPlans=()=>{if(S.locked){setPane("plans")}else{goPane("plans")}renderPlans();scrollTo(0,0)};
+const showPlans=()=>{if(S.locked){setPane("plans")}else{goPane("plans",true)}renderPlans();scrollTo(0,0)};
 const planName=()=>S.plan==="pro"?t().paidPro:t().paidBasic;
 
 /* ---------- wholesaler: categories ---------- */
@@ -632,8 +632,8 @@ $("bColor").addEventListener("change",()=>{const c=$("bColor").value;api("save_i
 const setPane=v=>{pane=v;document.querySelectorAll("[data-pane]").forEach(e=>e.hidden=e.dataset.pane!==v);document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===v)));if(v==="cats")renderCats();if(v==="plans")renderPlans()};
 document.querySelector(".tabbar").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b){goPane(b.dataset.tab);scrollTo(0,0)}});
 const navSt=()=>{try{return history.state||{}}catch(e){return {}}};
-const goPane=v=>{if(v===pane)return;if(v==="products"){if(navSt().pane){history.back();return}setPane("products");return}
-  setPane(v);try{const st={tb:1,pane:v};if(navSt().pane&&!navSt().veil)history.replaceState(st,"");else history.pushState(st,"")}catch(e){}};
+const goPane=(v,push)=>{if(v===pane)return;if(v==="products"){if(navSt().pane){history.back();return}setPane("products");return}
+  setPane(v);try{const st={tb:1,pane:v};if(navSt().pane&&!navSt().veil&&!push)history.replaceState(st,"");else history.pushState(st,"")}catch(e){}};
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-back],[data-backveil]");if(!b)return;
   if(b.dataset.backveil){$(b.dataset.backveil).hidden=true;return}
   if(navSt().pane){history.back()}else{setPane("products")}scrollTo(0,0)});
