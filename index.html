@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light">
-<link rel="manifest" href="manifest.webmanifest?v=2">
-<link rel="icon" type="image/png" href="favicon.png?v=2">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="manifest" href="manifest.webmanifest?v=3">
+<link rel="icon" type="image/png" href="favicon.png?v=3">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Talabia">
@@ -19,10 +19,10 @@
 <style>
 :root{color-scheme:light;
 --bg:light-dark(#f5f7fa,#0d1220);--surface:light-dark(#ffffff,#161c2c);--ink:light-dark(#14213d,#e9edf5);--soft:light-dark(#5b6577,#a3acbd);--line:light-dark(#e3e7ee,#283149);--tint:light-dark(#f0f3f7,#1e2638);
---navy:light-dark(#14213d,#e9edf5);--navyInk:light-dark(#ffffff,#0d1220);
---brand:light-dark(#0b7a40,#3fcf7e);--brandDark:light-dark(#0a6b39,#6ee7a5);--brandInk:light-dark(#ffffff,#07210f);--brandSoft:light-dark(#e8f5ee,#12301f);
+--navy:light-dark(#21366C,#21366C);--navyInk:light-dark(#ffffff,#0d1220);
+--brand:light-dark(#2A4A9A,#2A4A9A);--brandDark:light-dark(#21366C,#21366C);--brandInk:light-dark(#ffffff,#ffffff);--brandSoft:light-dark(#E9EEF8,#E9EEF8);
 --warn:light-dark(#fff6e0,#3a2c05);--warnInk:light-dark(#7a4b00,#ffd88a);
---ok:light-dark(#0b7a40,#4ade80);--okSoft:light-dark(#e8f5ee,#123222);--bad:light-dark(#c62828,#f87171);--badSoft:light-dark(#fdecec,#3a1414);--wa:light-dark(#0b7a40,#3fcf7e)}
+--ok:light-dark(#2A4A9A,#2A4A9A);--okSoft:light-dark(#E9EEF8,#E9EEF8);--bad:light-dark(#c62828,#f87171);--badSoft:light-dark(#fdecec,#3a1414);--wa:light-dark(#0b7a40,#3fcf7e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Arabic",Inter,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
@@ -140,7 +140,7 @@ svg.i{width:20px;height:20px;flex:none}
 .prog .b{height:5px;border-radius:9px;background:var(--tint);margin-top:4px;overflow:hidden}
 .prog .b i{display:block;height:100%;background:var(--navy)}
 .prog.done{width:auto;height:auto;border-radius:0;background:none;display:block;margin:0 0 8px;color:var(--ok)}
-.prog.done .b i{background:var(--wa)}
+.prog.done .b i{background:var(--brand)}
 .wa{background:var(--wa);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border-radius:12px;min-height:48px;padding:0 18px;font-weight:700;font-size:15px;border:0}
 .wa svg{width:22px;height:22px}
 .wa[aria-disabled=true],.wa:disabled{opacity:.45;pointer-events:none}
@@ -220,8 +220,8 @@ details summary{cursor:pointer;color:var(--navy);font-weight:600;min-height:40px
 .iosv .row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:#111;font-size:15px;box-shadow:0 1px 3px rgba(0,0,0,.08)}.iosv .row svg{width:22px;height:22px;flex:none}
 .iosv .hint2{font-size:13px;color:var(--soft)}
 .a2hs .wa span{display:inline;color:#fff}
-.a2hs .a2rec{margin-top:10px;border:2px solid var(--brand,#0b7a40);border-radius:12px;padding:8px 10px 10px}
-.a2hs .recb{display:inline-block;background:var(--brand,#0b7a40);color:#fff;font-weight:700;font-size:12px;border-radius:999px;padding:2px 10px}
+.a2hs .a2rec{margin-top:10px;border:2px solid var(--brand,#2A4A9A);border-radius:12px;padding:8px 10px 10px}
+.a2hs .recb{display:inline-block;background:var(--brand,#2A4A9A);color:#fff;font-weight:700;font-size:12px;border-radius:999px;padding:2px 10px}
 .a2hs .a2or{margin-top:12px;color:var(--ink);font-weight:600;font-size:13px}
 .a2hs .ln{display:block;color:var(--soft);line-height:2}
 .a2hs .ic{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:24px;height:24px;margin:0 3px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:#007aff}
@@ -230,7 +230,7 @@ details summary{cursor:pointer;color:var(--navy);font-weight:600;min-height:40px
 .iosv .mc svg{width:22px;height:22px}
 .a2hs .ic.more{border-radius:50%;background:#e9e9ee;color:#111;border-color:#e9e9ee}
 .a2hs .ic.dots{color:var(--ink)}
-.a2hs .a2inst{margin:8px 0 0!important;width:100%;min-height:44px;background:var(--brand,#0b7a40)!important;color:#fff!important;border:0!important;font-weight:700}
+.a2hs .a2inst{margin:8px 0 0!important;width:100%;min-height:44px;background:var(--brand,#2A4A9A)!important;color:#fff!important;border:0!important;font-weight:700}
 </style>
 </head>
 <body>
@@ -599,7 +599,7 @@ $("tActivate").addEventListener("click",()=>showPlans());$("openPlans").addEvent
 /* ---------- plans ---------- */
 const OWNER_WA="212671271701";  // Talabia owner's WhatsApp for plan activation
 const PRICES={basic:249,pro:299};  // his prices, paid once
-const renderPlans=()=>{const x=t(),li=(arr,y)=>arr.map(f=>`<li class="${y?"y":"n"}"><i>${y?"✓":"✕"}</i>${esc(f)}</li>`).join("");
+const renderPlans=()=>{const x=t(),li=(arr,y)=>arr.map(f=>`<li class="${y?"y":"n"}"><i>${y?'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>':'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>'}</i>${esc(f)}</li>`).join("");
   const card=(key,name,pro)=>`<div class="plan${pro?" pro":""}"><div class="ph"><span class="nm">${esc(name)}</span>${pro?`<span class="badge">${esc(x.popular)}</span>`:""}</div>
     <div class="pr">${PRICES[key]} <small>${esc(x.curShort)}</small></div><div class="once">${esc(x.once)}</div>
     <a class="wa" href="${esc(waUrl(OWNER_WA,x.planMsg(name)+" ("+(S.biz.name||"")+" · "+shopUrl(slugOf())+")"))}" target="_blank" rel="noopener">${WA_ICON}<span>${esc(x.contactUs)}</span></a>
@@ -618,7 +618,7 @@ const renderTrade=()=>{const d=TX(),v=S.biz.trade||"",sel=$("bTrade"),oth=$("bTr
   sel.innerHTML=`<option value="">${esc(d.none)}</option>`+[...TRADES,"other"].map(k=>`<option value="${k}"${(isOther?"other":v)===k?" selected":""}>${esc(d[k])}</option>`).join("");
   oth.hidden=!isOther&&sel.value!=="other";oth.placeholder=d.otherPh;if(isOther)oth.value=v};
 let tradeT=0;
-const renderBiz=()=>{const b=S.biz;try{renderTrade()}catch(e){}$("colorField").hidden=!S.pro;$("bColor").value=b.color||"#0b7a40";$("bName").value=b.name||"";$("bSlug").value=b.slug||"";$("bSlug").placeholder=slugify(b.name);$("bPhone").value=b.phone||"";$("bCity").value=b.city||"";$("bMin").value=b.min||"";phoneMsg()};
+const renderBiz=()=>{const b=S.biz;try{renderTrade()}catch(e){}$("colorField").hidden=!S.pro;$("bColor").value=b.color||"#2A4A9A";$("bName").value=b.name||"";$("bSlug").value=b.slug||"";$("bSlug").placeholder=slugify(b.name);$("bPhone").value=b.phone||"";$("bCity").value=b.city||"";$("bMin").value=b.min||"";phoneMsg()};
 const phoneMsg=()=>{const raw=$("bPhone").value.trim(),d=normPhone(raw),x=t(),e=$("phoneMsg");e.style.color="";
   if(!raw)e.textContent=x.phoneNone;else if(phoneValid(d)){e.textContent=x.phoneOk(d);e.style.color="var(--ok)"}else{e.textContent=x.phoneBad;e.style.color="var(--bad)"}};
 ["bName","bSlug","bPhone","bCity","bMin"].forEach(id=>$(id).addEventListener("input",()=>{const k={bName:"name",bSlug:"slug",bPhone:"phone",bCity:"city",bMin:"min"}[id];
@@ -666,8 +666,8 @@ const ONB={
 };
 /* ---------- onboarding: guided setup in 6 steps ---------- */
 const ONB_N=6;let onbRows=[],onbAdded=0;
-const trialBox=x=>`<div class="trialbox"><div class="tr"><span class="ic" style="background:var(--okSoft);color:var(--ok)">✓</span><div><b>${esc(x.tr1)}</b><small>${esc(x.tr1s)}</small></div><span class="tag" style="background:var(--okSoft);color:var(--ok)">${esc(x.free0)}</span></div>
-  <div class="tr"><span class="ic" style="background:var(--tint);color:var(--navy)">∞</span><div><b>${esc(x.tr2)}</b><small>${esc(x.tr2s)}</small></div><span class="tag" style="background:var(--navy);color:var(--navyInk)">${esc(x.from249)}</span></div></div>`;
+const trialBox=x=>`<div class="trialbox"><div class="tr"><span class="ic" style="background:var(--okSoft);color:var(--ok)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>${esc(x.tr1)}</b><small>${esc(x.tr1s)}</small></div><span class="tag" style="background:var(--okSoft);color:var(--ok)">${esc(x.free0)}</span></div>
+  <div class="tr"><span class="ic" style="background:var(--tint);color:var(--navy)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/></svg></span><div><b>${esc(x.tr2)}</b><small>${esc(x.tr2s)}</small></div><span class="tag" style="background:var(--navy);color:var(--navyInk)">${esc(x.from249)}</span></div></div>`;
 const renderOnb=()=>{const x=t(),i=onbStep+1,body=$("onbBody");$("onbCount").textContent=x.onbStep(i,ONB_N);
   document.querySelectorAll(".steps i").forEach((e,k)=>e.classList.toggle("on",k<=onbStep));
   const head=(tt,pp)=>`<span class="step">${esc(x.onbStepTag(i,ONB_N))}</span><h2>${esc(tt)}</h2><p>${esc(pp)}</p>`;
@@ -821,7 +821,7 @@ const A2HS={ar:{t:"أضف Talabia إلى شاشة هاتفك",i:"آيفون: ا�
 const a2hs=()=>{const b=$("a2hs");if(!b)return;let off=false;try{off=localStorage.getItem("talabia.a2hs")==="1"||navigator.standalone===true||matchMedia("(display-mode: standalone)").matches}catch(e){}if(off||R.mode!=="edit"){b.hidden=true;return}const x=A2HS[S.lang]||A2HS.ar,d2=TX2(),pf=plat(),ia=inApp();
   const body=ia?`<span>${esc(TX().inapp)}</span>`:pf==="ios"?iosVisual():pf==="and"?((bip||/[?&]preview=andi\b/.test(location.search))?`<button type="button" class="a2inst" id="a2hsInst">${esc(d2.install)}</button>`:andLine(false)):iosLine()+andLine(true);
   const ph=normPhone(S.biz.phone||""),wa=`<a class="wa" id="a2hsWa" style="width:100%;margin-top:6px" target="_blank" rel="noopener" href="${esc(waUrl(ph,t().meMsg(shopUrl(S.biz.slug),BASE+"#/e/"+R.token)))}">${WA_ICON}<span>${esc(t().sendMe)}</span></a>`;
-  const rc=REC[S.lang]||REC.ar;b.innerHTML=`<div class="a2head"><b>${esc(rc.t)}</b><button type="button" id="a2hsOk">${esc(x.x)}</button></div><div class="a2rec"><span class="recb">★ ${esc(rc.rec)}</span>${wa}</div><div class="a2or">${esc(rc.or)}</div>`+body;b.hidden=false;
+  const rc=REC[S.lang]||REC.ar;b.innerHTML=`<div class="a2head"><b>${esc(rc.t)}</b><button type="button" id="a2hsOk">${esc(x.x)}</button></div><div class="a2rec"><span class="recb"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" style="vertical-align:-2px"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg> ${esc(rc.rec)}</span>${wa}</div><div class="a2or">${esc(rc.or)}</div>`+body;b.hidden=false;
   $("a2hsOk").onclick=()=>{try{localStorage.setItem("talabia.a2hs","1")}catch(e){}b.hidden=true};
   const ib=$("a2hsInst");if(ib)ib.onclick=async()=>{const ok=await doInstall();if(ok){try{localStorage.setItem("talabia.a2hs","1")}catch(e){}b.hidden=true}else a2hs()}};
 const route=()=>{if(R.mode==="shop"){show("viewShop");renderShop()}else if(R.mode==="edit"){show("viewAdmin");renderList();try{a2hs()}catch(e){}}};
