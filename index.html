@@ -787,7 +787,7 @@ const renderShop=()=>{const x=t(),b=S.biz,ph=normPhone(b.phone);
   renderBar()};
 const cardHtml=p=>{const x=t(),st=stockOf(p),q=cart[p.id]||0,ph=normPhone(S.biz.phone);
   const tag=st===0?`<span class="pill out tag">${esc(x.out)}</span>`:"";
-  const ctl=st===0?`<div class="soldout">${esc(x.out)}</div>`:`<div class="row"><a class="wai" href="${esc(waUrl(ph,x.askMsg(p.name)))}" target="_blank" rel="noopener" aria-label="${esc(x.ask)}">${WA_ICON}</a><div class="qty"><button type="button" class="m" data-dec="${esc(p.id)}" aria-label="-" ${q?"":"disabled"}>−</button><input data-q="${esc(p.id)}" inputmode="numeric" value="${q}" aria-label="${esc(p.name)}"><button type="button" class="p" data-inc="${esc(p.id)}" aria-label="+" ${q>=st?"disabled":""}>+</button></div></div>`;
+  const ctl=st===0?`<div class="soldout">${esc(x.out)}</div>`:`<div class="row"><a class="wai" data-ask="1" href="${esc(waUrl(ph,x.askMsg(p.name+" ("+fmt(p.price)+" "+x.msg.cur+")")))}" target="_blank" rel="noopener" aria-label="${esc(x.ask)}">${WA_ICON}</a><div class="qty"><button type="button" class="m" data-dec="${esc(p.id)}" aria-label="-" ${q?"":"disabled"}>−</button><input data-q="${esc(p.id)}" inputmode="numeric" value="${q}" aria-label="${esc(p.name)}"><button type="button" class="p" data-inc="${esc(p.id)}" aria-label="+" ${q>=st?"disabled":""}>+</button></div></div>`;
   return `<article class="card" data-card="${esc(p.id)}"><div class="pic">${picOf(p)}${tag}</div><h3>${esc(p.name)}</h3><div class="pr">${esc(money(p.price))} <small>/ ${esc(unitName(p.unit))}</small></div>${ctl}</article>`};
 const setQty=(id,q)=>{const p=S.products.find(p=>p.id===id);if(!p)return;q=Math.max(0,Math.min(stockOf(p),Math.floor(q)||0));if(q)cart[id]=q;else delete cart[id];
   const card=document.querySelector(`[data-card="${CSS.escape(id)}"]`);if(card){const tmp=document.createElement("div");tmp.innerHTML=cardHtml(p);card.replaceWith(tmp.firstElementChild)}
@@ -809,6 +809,7 @@ const renderCart=()=>{const x=t(),lines=cartLines(S.products,cart),tot=cartTotal
   const msg=buildMsg(S.lang,S.biz,lines,info);$("preview").textContent=msg;const a=$("sendWa");a.href=waUrl(normPhone(S.biz.phone),msg);a.setAttribute("aria-disabled",String(!lines.length||short))};
 const openCart=()=>{if(!Object.keys(cart).length)return;["oShop","oName","oAddr","oNote"].forEach(id=>$(id).value=info[{oShop:"shop",oName:"name",oAddr:"addr",oNote:"note"}[id]]);renderCart();$("cartVeil").hidden=false};
 $("openCart").addEventListener("click",openCart);
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a.wai[data-ask]");if(!a)return;if(Object.keys(cart).some(k=>cart[k]>0)){e.preventDefault();openCart()}},true);
 $("closeCart").addEventListener("click",()=>$("cartVeil").hidden=true);
 $("cartVeil").addEventListener("click",e=>{if(e.target.id==="cartVeil")$("cartVeil").hidden=true});
 ["oShop","oName","oAddr","oNote"].forEach(id=>$(id).addEventListener("input",()=>{info[{oShop:"shop",oName:"name",oAddr:"addr",oNote:"note"}[id]]=$(id).value;renderCart();snap()}));
