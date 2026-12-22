@@ -562,7 +562,7 @@ const readPhoto=(f,done,skip)=>{const r=new FileReader();r.onerror=()=>{toast(t(
   cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);const g=cv.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height);let q=.72,u=cv.toDataURL("image/jpeg",q);while(u.length>110000&&q>.3){q-=.1;u=cv.toDataURL("image/jpeg",q)}done(u)};im.onerror=()=>{toast(t().photoErr);skip&&skip()};im.src=r.result};r.readAsDataURL(f)};
 
 /* ---------- texts on screen ---------- */
-const HELP_WA="212671271701";  // Talabia owner's WhatsApp for help and payment
+const HELP_WA="212646556251";  // Talabia owner's WhatsApp for help and payment
 const isShopView=()=>location.hash==="#boutique"||/^#\/s\//.test(location.hash);
 const setHelp=()=>{const x=t(),u=waUrl(HELP_WA,x.helpMsg(S.biz.name||""));
   const h=$("helpWa");h.href=u;h.innerHTML=WA_ICON;h.setAttribute("aria-label",x.help);h.title=x.help;h.hidden=isShopView();
@@ -599,7 +599,7 @@ $("tActivate").addEventListener("click",()=>showPlans());$("openPlans").addEvent
 
 
 /* ---------- plans ---------- */
-const OWNER_WA="212671271701";  // Talabia owner's WhatsApp for plan activation
+const OWNER_WA="212646556251";  // Talabia owner's WhatsApp for plan activation
 const PRICES={basic:249,pro:299};  // his prices, paid once
 const renderPlans=()=>{const x=t(),li=(arr,y)=>arr.map(f=>`<li class="${y?"y":"n"}"><i>${y?'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>':'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>'}</i>${esc(f)}</li>`).join("");
   const card=(key,name,pro)=>`<div class="plan${pro?" pro":""}"><div class="ph"><span class="nm">${esc(name)}</span>${pro?`<span class="badge">${esc(x.popular)}</span>`:""}</div>
