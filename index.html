@@ -112,7 +112,11 @@ svg.i{width:20px;height:20px;flex:none}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px 14px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px}
 .card .pic{aspect-ratio:1/1;border-radius:10px;background:var(--tint);overflow:hidden;display:grid;place-items:center;color:var(--soft);position:relative}
-.card .pic img{width:100%;height:100%;object-fit:contain;background:#fff}
+.card .pic img{width:100%;height:100%;object-fit:contain;background:#fff;cursor:zoom-in}
+.zoomveil{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;touch-action:none;overflow:hidden}
+.zoomveil[hidden]{display:none}
+.zoomveil img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:0 0;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;background:#fff}
+.zoomveil .zx{position:absolute;top:calc(12px + env(safe-area-inset-top));inset-inline-end:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:28px;line-height:44px;padding:0;cursor:pointer}
 .card .tag{position:absolute;top:6px;inset-inline-start:6px}
 .card h3{margin:0;font-size:14.5px;font-weight:600;line-height:1.35;min-height:2.7em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card .pr{color:var(--navy);font:700 17px/1.2 Inter,"IBM Plex Sans Arabic",sans-serif}
@@ -293,10 +297,12 @@ details summary{cursor:pointer;color:var(--navy);font-weight:600;min-height:40px
 </div>
 
 <div id="viewShop" hidden>
+  <a class="backbar" id="backAdmin" hidden style="margin:10px 14px 0"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span id="tBackAdmin"></span></a>
   <div class="searchrow"><input id="q" type="search" autocomplete="off"></div>
   <div class="chips" id="chips"></div>
   <div class="grid" id="grid"></div>
   <div id="pdfWrap" style="padding:6px 14px 0" hidden><button class="ghost" id="pdfBtn" type="button" style="width:100%"></button></div>
+  <div class="zoomveil" id="zoomVeil" hidden><img id="zoomImg" alt=""><button class="zx" id="zoomX" type="button" aria-label="×">×</button></div>
   <div class="contact" id="contact"><h3 id="tContact"></h3><a id="contactLink" target="_blank" rel="noopener"></a></div>
   <p class="foot" id="tFoot"></p>
   <div class="cartbar" id="cartbar">
@@ -364,7 +370,7 @@ ar:{dir:"rtl",trialOver:"انتهت التجربة المجانية. اختر خ
 privTitle:"رابط لوحة التحكم الخاص بك",privHint:"احفظ هذا الرابط ولا ترسله لأحد: هو مفتاح تعديل متجرك. ستجده أيضا في هذا الهاتف.",copyPriv:"نسخ رابط لوحة التحكم",shopTitle:"رابط المتجر لزبنائك",
 err:"وقع خطأ، حاول مرة أخرى.",errs:{bad_phone:"رقم الهاتف غير صحيح.",bad_name:"اكتب اسم المتجر.",too_many_for_phone:"لهذا الرقم متاجر كثيرة.",busy_try_later:"ضغط كبير الآن، حاول بعد دقائق.",slug_taken:"هذا الرابط مستعمل، اختر غيره.",bad_slug:"الرابط غير صالح.",too_many_products:"وصلت إلى الحد الأقصى للمنتجات في خطتك.",locked:"انتهت التجربة المجانية.",bad_token:"رابط لوحة التحكم غير صالح.",bad_admin_key:"مفتاح الإدارة غير صحيح."},
 pdf:"تحميل الكتالوج PDF",bColor:"لون الكتالوج",paidBasic:"الخطة الأساسية مفعلة",paidPro:"الخطة المحترفة مفعلة",
-aTitle:"إدارة Talabia",aKey:"مفتاح الإدارة",aEnter:"دخول",aEmpty:"لا توجد متاجر بعد.",aTrial:d=>"تجربة: باقي "+arD(d),aLocked:"مغلق",aPaid:p=>"مدفوع ("+(p==="pro"?"المحترفة":p==="basic"?"الأساسية":p)+")",aProducts:n=>n?arN(n):"0 منتج",aBasic:"تفعيل الأساسية",aPro:"تفعيل المحترفة",aExtend:"+3 أيام",aLock:"إغلاق",aDel:"حذف",aDelAsk:n=>"اكتب اسم المتجر «"+n+"» لحذفه نهائيا مع كل منتجاته وصوره.",aDelGo:"حذف نهائيا",aDelNo:"إلغاء",aDelBad:"الاسم غير مطابق.",aDelSql:"الحذف يعمل بعد تشغيل ملف SQL الجديد في Supabase.",aDeleted:"تم حذف المتجر.",aNewLink:"رابط جديد",aRemind:"تذكير",aShop:"المتجر",aSure:"اضغط مرة أخرى للتأكيد",aLinkMade:"رابط لوحة التحكم الجديد:",help:"مساعدة عبر واتساب",helpShort:"مساعدة",helpMsg:b=>"السلام عليكم، أحتاج مساعدة في Talabia"+(b?" (متجر "+b+")":""),suTitle:"أنشئ كتالوج متجرك في دقائق",suName:"اسم المتجر",suNamePh:"مثال: متجر النور",suPhone:"رقم واتساب",suPhoneHint:"عليه تصلك طلبيات زبنائك.",suBtn:"ابدأ مجانا",
+aTitle:"إدارة Talabia",aKey:"مفتاح الإدارة",aEnter:"دخول",aEmpty:"لا توجد متاجر بعد.",aTrial:d=>"تجربة: باقي "+arD(d),aLocked:"مغلق",aPaid:p=>"مدفوع ("+(p==="pro"?"المحترفة":p==="basic"?"الأساسية":p)+")",aProducts:n=>n?arN(n):"0 منتج",aBasic:"تفعيل الأساسية",aPro:"تفعيل المحترفة",aExtend:"+3 أيام",aLock:"إغلاق",aDel:"حذف",aDelAsk:n=>"اكتب اسم المتجر «"+n+"» لحذفه نهائيا مع كل منتجاته وصوره.",aDelGo:"حذف نهائيا",aDelNo:"إلغاء",aDelBad:"الاسم غير مطابق.",aDelSql:"الحذف يعمل بعد تشغيل ملف SQL الجديد في Supabase.",aDeleted:"تم حذف المتجر.",aNewLink:"رابط جديد",aRemind:"تذكير",aShop:"المتجر",backAdmin:"رجوع إلى الإدارة",aSure:"اضغط مرة أخرى للتأكيد",aLinkMade:"رابط لوحة التحكم الجديد:",help:"مساعدة عبر واتساب",helpShort:"مساعدة",helpMsg:b=>"السلام عليكم، أحتاج مساعدة في Talabia"+(b?" (متجر "+b+")":""),suTitle:"أنشئ كتالوج متجرك في دقائق",suName:"اسم المتجر",suNamePh:"مثال: متجر النور",suPhone:"رقم واتساب",suPhoneHint:"عليه تصلك طلبيات زبنائك.",suBtn:"ابدأ مجانا",
 tr1:"تجربة مجانية · 3 أيام",tr1s:"أنشئ متجرك وجرب كل المميزات",tr2:"ثم دفعة واحدة",tr2s:"يبقى لك دائما · بدون اشتراك شهري",free0:"0 درهم",from249:"249 درهم",
 logoT:"أضف شعار متجرك",logoP:"يظهر أعلى الكتالوج. يمكنك تغييره لاحقا.",logoTap:"اضغط لاختيار صورة",
 cityT:"المدينة والحد الأدنى للطلب",cityP:"يظهران لزبنائك في أعلى الكتالوج. اترك الحد الأدنى فارغا إذا لم يكن عندك.",
@@ -391,7 +397,7 @@ fr:{dir:"ltr",trialOver:"Votre essai gratuit est terminé. Choisissez une offre 
 privTitle:"Votre lien privé de gestion",privHint:"Gardez ce lien pour vous : il permet de modifier votre boutique. Il reste aussi enregistré sur ce téléphone.",copyPriv:"Copier le lien de gestion",shopTitle:"Le lien de la boutique pour vos clients",
 err:"Une erreur est survenue, réessayez.",errs:{bad_phone:"Numéro de téléphone invalide.",bad_name:"Écrivez le nom de la boutique.",too_many_for_phone:"Ce numéro a déjà plusieurs boutiques.",busy_try_later:"Beaucoup de demandes, réessayez dans quelques minutes.",slug_taken:"Ce lien est déjà pris, choisissez-en un autre.",bad_slug:"Lien invalide.",too_many_products:"Vous avez atteint la limite de produits de votre offre.",locked:"Votre essai gratuit est terminé.",bad_token:"Lien de gestion invalide.",bad_admin_key:"Clé d'administration incorrecte."},
 pdf:"Télécharger le catalogue PDF",bColor:"Couleur du catalogue",paidBasic:"Offre Essentiel active",paidPro:"Offre Pro active",
-aTitle:"Administration Talabia",aKey:"Clé d'administration",aEnter:"Entrer",aEmpty:"Aucune boutique pour l'instant.",aTrial:d=>"Essai : "+d+" j restants",aLocked:"Fermé",aPaid:p=>"Payé ("+p+")",aProducts:n=>n+" produits",aBasic:"Activer Essentiel",aPro:"Activer Pro",aExtend:"+3 jours",aLock:"Fermer",aDel:"Supprimer",aDelAsk:n=>"Tapez le nom de la boutique « "+n+" » pour la supprimer définitivement avec ses produits et photos.",aDelGo:"Supprimer définitivement",aDelNo:"Annuler",aDelBad:"Le nom ne correspond pas.",aDelSql:"La suppression fonctionne après le nouveau fichier SQL dans Supabase.",aDeleted:"Boutique supprimée.",aNewLink:"Nouveau lien",aRemind:"Relancer",aShop:"Boutique",aSure:"Appuyez encore pour confirmer",aLinkMade:"Nouveau lien de gestion :",help:"Aide sur WhatsApp",helpShort:"Aide",helpMsg:b=>"Bonjour, j'ai besoin d'aide sur Talabia"+(b?" (boutique "+b+")":""),suTitle:"Créez le catalogue de votre boutique en quelques minutes",suName:"Nom de la boutique",suNamePh:"Ex : Boutique Nour",suPhone:"Numéro WhatsApp",suPhoneHint:"Les commandes de vos clients arrivent sur ce numéro.",suBtn:"Commencer gratuitement",
+aTitle:"Administration Talabia",aKey:"Clé d'administration",aEnter:"Entrer",aEmpty:"Aucune boutique pour l'instant.",aTrial:d=>"Essai : "+d+" j restants",aLocked:"Fermé",aPaid:p=>"Payé ("+p+")",aProducts:n=>n+" produits",aBasic:"Activer Essentiel",aPro:"Activer Pro",aExtend:"+3 jours",aLock:"Fermer",aDel:"Supprimer",aDelAsk:n=>"Tapez le nom de la boutique « "+n+" » pour la supprimer définitivement avec ses produits et photos.",aDelGo:"Supprimer définitivement",aDelNo:"Annuler",aDelBad:"Le nom ne correspond pas.",aDelSql:"La suppression fonctionne après le nouveau fichier SQL dans Supabase.",aDeleted:"Boutique supprimée.",aNewLink:"Nouveau lien",aRemind:"Relancer",aShop:"Boutique",backAdmin:"Retour à l'administration",aSure:"Appuyez encore pour confirmer",aLinkMade:"Nouveau lien de gestion :",help:"Aide sur WhatsApp",helpShort:"Aide",helpMsg:b=>"Bonjour, j'ai besoin d'aide sur Talabia"+(b?" (boutique "+b+")":""),suTitle:"Créez le catalogue de votre boutique en quelques minutes",suName:"Nom de la boutique",suNamePh:"Ex : Boutique Nour",suPhone:"Numéro WhatsApp",suPhoneHint:"Les commandes de vos clients arrivent sur ce numéro.",suBtn:"Commencer gratuitement",
 tr1:"Essai gratuit · 3 jours",tr1s:"Créez votre boutique et testez tout",tr2:"Puis un seul paiement",tr2s:"Il reste à vous · sans abonnement mensuel",free0:"0 DH",from249:"249 DH",
 logoT:"Ajoutez le logo de votre boutique",logoP:"Il s'affiche en haut du catalogue. Modifiable plus tard.",logoTap:"Touchez pour choisir une image",
 cityT:"Ville et commande minimum",cityP:"Vos clients les voient en haut du catalogue. Laissez le minimum vide si vous n'en avez pas.",
@@ -418,7 +424,7 @@ en:{dir:"ltr",trialOver:"Your free trial has ended. Pick a plan to reopen your c
 privTitle:"Your private dashboard link",privHint:"Keep this link to yourself: it lets you edit your shop. It also stays saved on this phone.",copyPriv:"Copy dashboard link",shopTitle:"Your shop link for customers",
 err:"Something went wrong, try again.",errs:{bad_phone:"Phone number is not valid.",bad_name:"Write the shop name.",too_many_for_phone:"This number already has several shops.",busy_try_later:"Lots of sign-ups right now, try again in a few minutes.",slug_taken:"This link is taken, pick another one.",bad_slug:"Link is not valid.",too_many_products:"You reached the product limit of your plan.",locked:"Your free trial has ended.",bad_token:"Dashboard link is not valid.",bad_admin_key:"Wrong admin key."},
 pdf:"Download catalogue as PDF",bColor:"Catalogue colour",paidBasic:"Basic plan active",paidPro:"Pro plan active",
-aTitle:"Talabia admin",aKey:"Admin key",aEnter:"Enter",aEmpty:"No shops yet.",aTrial:d=>"Trial: "+d+" days left",aLocked:"Locked",aPaid:p=>"Paid ("+p+")",aProducts:n=>n+" products",aBasic:"Unlock Basic",aPro:"Unlock Pro",aExtend:"+3 days",aLock:"Lock",aDel:"Delete",aDelAsk:n=>"Type the shop name \u201c"+n+"\u201d to delete it for good, with all its products and photos.",aDelGo:"Delete for good",aDelNo:"Cancel",aDelBad:"The name does not match.",aDelSql:"Delete works after you run the new SQL file in Supabase.",aDeleted:"Shop deleted.",aNewLink:"New link",aRemind:"Remind",aShop:"Shop",aSure:"Tap again to confirm",aLinkMade:"New dashboard link:",help:"Help on WhatsApp",helpShort:"Help",helpMsg:b=>"Hello, I need help with Talabia"+(b?" (shop "+b+")":""),suTitle:"Create your shop's catalogue in minutes",suName:"Shop name",suNamePh:"e.g. Nour Store",suPhone:"WhatsApp number",suPhoneHint:"Your customers' orders arrive on this number.",suBtn:"Start for free",
+aTitle:"Talabia admin",aKey:"Admin key",aEnter:"Enter",aEmpty:"No shops yet.",aTrial:d=>"Trial: "+d+" days left",aLocked:"Locked",aPaid:p=>"Paid ("+p+")",aProducts:n=>n+" products",aBasic:"Unlock Basic",aPro:"Unlock Pro",aExtend:"+3 days",aLock:"Lock",aDel:"Delete",aDelAsk:n=>"Type the shop name \u201c"+n+"\u201d to delete it for good, with all its products and photos.",aDelGo:"Delete for good",aDelNo:"Cancel",aDelBad:"The name does not match.",aDelSql:"Delete works after you run the new SQL file in Supabase.",aDeleted:"Shop deleted.",aNewLink:"New link",aRemind:"Remind",aShop:"Shop",backAdmin:"Back to admin",aSure:"Tap again to confirm",aLinkMade:"New dashboard link:",help:"Help on WhatsApp",helpShort:"Help",helpMsg:b=>"Hello, I need help with Talabia"+(b?" (shop "+b+")":""),suTitle:"Create your shop's catalogue in minutes",suName:"Shop name",suNamePh:"e.g. Nour Store",suPhone:"WhatsApp number",suPhoneHint:"Your customers' orders arrive on this number.",suBtn:"Start for free",
 tr1:"Free trial · 3 days",tr1s:"Create your shop and try everything",tr2:"Then one payment",tr2s:"It stays yours · no monthly fee",free0:"0 DH",from249:"249 DH",
 logoT:"Add your shop logo",logoP:"It shows at the top of your catalogue. You can change it later.",logoTap:"Tap to choose a picture",
 cityT:"City and minimum order",cityP:"Customers see them at the top of your catalogue. Leave the minimum empty if you have none.",
@@ -781,11 +787,12 @@ $("bulkForm").addEventListener("submit",async e=>{e.preventDefault();const rows=
 
 /* ---------- shop ---------- */
 const renderShop=()=>{const x=t(),b=S.biz,ph=normPhone(b.phone);
+  {const ba=$("backAdmin"),on=/[?&]a=1(&|$)/.test(location.search);ba.hidden=!on;if(on){ba.href=BASE+"#/admin";$("tBackAdmin").textContent=x.backAdmin}}
   const used=S.cats.filter(c=>S.products.some(p=>p.cat===c));if(cat&&!used.includes(cat))cat="";
   $("chips").hidden=!used.length;$("chips").innerHTML=[["",x.all],...used.map(c=>[c,c])].map(([v,l])=>`<button type="button" data-cat="${esc(v)}" aria-pressed="${v===cat}">${esc(l)}</button>`).join("");
   const qq=query.trim().toLowerCase(),list=S.products.filter(p=>(!cat||p.cat===cat)&&(!qq||p.name.toLowerCase().includes(qq)));
   $("grid").innerHTML=!S.products.length?`<div class="box empty" style="grid-column:1/-1"><div class="ic">${BOX}</div><p style="margin:0">${esc(x.emptyShop)}</p></div>`:list.length?list.map(cardHtml).join(""):`<p class="empty" style="grid-column:1/-1;color:var(--soft)">${esc(x.empty)}</p>`;
-  $("contact").hidden=!phoneValid(ph);if(phoneValid(ph)){$("contactLink").href=waUrl(ph,"");$("contactLink").innerHTML=`<span>${esc(b.phone)}</span>${WA_ICON}`}
+  $("contact").hidden=!phoneValid(ph);if(phoneValid(ph)){$("contactLink").href=waUrl(ph,"");$("contactLink").innerHTML=`<span>${esc(niceNum(ph))}</span>${WA_ICON}`}
   $("tFoot").hidden=S.pro;$("pdfWrap").hidden=!S.pro;
   renderBar()};
 const cardHtml=p=>{const x=t(),st=stockOf(p),q=cart[p.id]||0,ph=normPhone(S.biz.phone);
@@ -799,7 +806,28 @@ const renderBar=()=>{const x=t(),lines=cartLines(S.products,cart),n=lines.reduce
   $("barTotal").textContent=money(tot);$("barCount").textContent=x.items(n);$("cartbar").hidden=!S.products.length;
   const ob=$("openCart");ob.innerHTML=WA_ICON+"<span></span>";ob.lastChild.textContent=x.order;ob.disabled=!n;
   const pg=$("prog");pg.hidden=!(min>0&&n);if(min>0){const done=tot>=min;pg.classList.toggle("done",done);$("progText").textContent=done?x.progOk:x.progLeft(fmt(min-tot));$("progBar").style.width=Math.min(100,tot/min*100)+"%"}};
-$("grid").addEventListener("click",e=>{const i=e.target.closest("[data-inc]"),d=e.target.closest("[data-dec]");if(i)setQty(i.dataset.inc,(cart[i.dataset.inc]||0)+1);if(d)setQty(d.dataset.dec,(cart[d.dataset.dec]||0)-1)});
+const niceNum=d=>/^212\d{9}$/.test(d)?"+212 "+d[3]+" "+d.slice(4).replace(/(\d\d)(?=\d)/g,"$1 "):"+"+d;
+const Z={s:1,x:0,y:0,open:false};
+const zImg=()=>$("zoomImg"),zApply=()=>{zImg().style.transform=`translate(${Z.x}px,${Z.y}px) scale(${Z.s})`};
+const zReset=()=>{Z.s=1;Z.x=0;Z.y=0;zApply()};
+const zClamp=()=>{const r=zImg(),w=r.offsetWidth,h=r.offsetHeight;Z.s=Math.min(5,Math.max(1,Z.s));if(Z.s===1){Z.x=0;Z.y=0;return}
+  Z.x=Math.min(0,Math.max(w-w*Z.s,Z.x));Z.y=Math.min(0,Math.max(h-h*Z.s,Z.y))};
+const zAt=(ns,cx,cy)=>{const r=zImg().getBoundingClientRect(),px=(cx-r.left)/Z.s,py=(cy-r.top)/Z.s;const ox=r.left-Z.x,oy=r.top-Z.y;Z.s=ns;Z.x=cx-ox-px*ns;Z.y=cy-oy-py*ns;zClamp();zApply()};
+const zOpen=src=>{zImg().src=src;zReset();$("zoomVeil").hidden=false;Z.open=true;try{history.pushState({zoom:1},"")}catch(e){}};
+const zHide=()=>{$("zoomVeil").hidden=true;Z.open=false;zImg().removeAttribute("src")};
+const zClose=()=>{if(!Z.open)return;try{if(history.state&&history.state.zoom){history.back();return}}catch(e){}zHide()};
+addEventListener("popstate",()=>{if(Z.open)zHide()});
+$("zoomX").addEventListener("click",e=>{e.stopPropagation();zClose()});
+(()=>{const v=$("zoomVeil");let t0=null,moved=false,last=null;
+  const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+  v.addEventListener("touchstart",e=>{moved=false;if(e.touches.length===2){t0={d:dist(e.touches),s:Z.s}}else if(e.touches.length===1){last={x:e.touches[0].clientX,y:e.touches[0].clientY}}},{passive:true});
+  v.addEventListener("touchmove",e=>{e.preventDefault();moved=true;if(e.touches.length===2&&t0){const cx=(e.touches[0].clientX+e.touches[1].clientX)/2,cy=(e.touches[0].clientY+e.touches[1].clientY)/2;zAt(t0.s*dist(e.touches)/t0.d,cx,cy)}
+    else if(e.touches.length===1&&last&&Z.s>1){const x=e.touches[0].clientX,y=e.touches[0].clientY;Z.x+=x-last.x;Z.y+=y-last.y;last={x,y};zClamp();zApply()}},{passive:false});
+  v.addEventListener("touchend",e=>{if(e.touches.length<2)t0=null;if(e.touches.length===1)last={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
+  v.addEventListener("click",e=>{if(moved){moved=false;return}if(e.target===zImg()){if(Z.s>1)zReset();else zAt(2.5,e.clientX,e.clientY)}else if(e.target===v){zClose()}});
+  v.addEventListener("wheel",e=>{e.preventDefault();zAt(Z.s*(e.deltaY<0?1.2:1/1.2),e.clientX,e.clientY)},{passive:false});
+})();
+$("grid").addEventListener("click",e=>{const im=e.target.closest&&e.target.closest(".card .pic img");if(im&&isImg(im.getAttribute("src"))){zOpen(im.getAttribute("src"));return}const i=e.target.closest("[data-inc]"),d=e.target.closest("[data-dec]");if(i)setQty(i.dataset.inc,(cart[i.dataset.inc]||0)+1);if(d)setQty(d.dataset.dec,(cart[d.dataset.dec]||0)-1)});
 $("grid").addEventListener("change",e=>{const f=e.target.closest("[data-q]");if(f)setQty(f.dataset.q,num(f.value))});
 $("chips").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(b){const c=b.dataset.cat;if(c===cat)return;cat=c;try{if(!c){if(navSt().cat)history.back()}else if(navSt().cat)history.replaceState({tb:1,cat:c},"");else history.pushState({tb:1,cat:c},"")}catch(er){}renderShop()}});
 $("q").addEventListener("input",()=>{query=$("q").value;renderShop()});
@@ -844,7 +872,7 @@ const renderOwner=()=>{const x=t(),v=$("viewOwner");
     $("aGo").addEventListener("click",()=>{owner.key=$("aKey").value.trim();loadOwner()});return}
   const st=r=>r.paid?x.aPaid(r.plan||""):r.active?x.aTrial(Math.max(0,Math.ceil((Date.parse(r.trial_ends_at)-Date.now())/864e5))):x.aLocked;
   v.innerHTML=`<h1>${esc(x.aTitle)}</h1><p class="sub">${esc(owner.rows.length)} · ${esc(new Date().toLocaleString())}</p><div id="aNew"></div><div class="otable" style="margin-top:12px">`+
-    (owner.rows.length?owner.rows.map(r=>`<div class="orow"><h3>${esc(r.name||r.slug)}</h3><div class="meta" dir="auto">${esc(st(r))} · ${esc(x.aProducts(r.products))} · <span class="dev">${esc(devName(r.device))}</span> · <span dir="ltr">+${esc(r.phone)}</span> · <a href="${esc(shopUrl(r.slug))}" target="_blank" rel="noopener">${esc(x.aShop)}</a></div>
+    (owner.rows.length?owner.rows.map(r=>`<div class="orow"><h3>${esc(r.name||r.slug)}</h3><div class="meta" dir="auto">${esc(st(r))} · ${esc(x.aProducts(r.products))} · <span class="dev">${esc(devName(r.device))}</span> · <span dir="ltr">+${esc(r.phone)}</span> · <a href="${esc(BASE+"?a=1#/s/"+r.slug)}">${esc(x.aShop)}</a></div>
       <div class="acts2"><button class="btn" data-a="basic" data-id="${esc(r.id)}">${esc(owner.armed==="basic"+r.id?x.aSure:x.aBasic)}</button><button class="btn" data-a="pro" data-id="${esc(r.id)}">${esc(owner.armed==="pro"+r.id?x.aSure:x.aPro)}</button>
       <button class="ghost" data-a="extend" data-id="${esc(r.id)}">${esc(x.aExtend)}</button><button class="ghost" data-a="link" data-id="${esc(r.id)}">${esc(owner.armed==="link"+r.id?x.aSure:x.aNewLink)}</button><button class="danger" data-a="lock" data-id="${esc(r.id)}">${esc(owner.armed==="lock"+r.id?x.aSure:x.aLock)}</button><button class="danger" data-a="del" data-id="${esc(r.id)}">${esc(x.aDel)}</button>${!r.paid&&Number(r.products)===0&&phoneValid(normPhone(r.phone))?`<a class="wa remind" target="_blank" rel="noopener" href="${esc(waUrl(normPhone(r.phone),remindMsg(r)))}">${WA_ICON}${esc(x.aRemind)}</a>`:""}</div>${owner.del===r.id?`<div class="delbox"><p>${esc(x.aDelAsk(r.name||r.slug))}</p><input id="aDelName" type="text" autocomplete="off" dir="auto"><div class="acts2"><button class="danger" data-a="delgo" data-id="${esc(r.id)}">${esc(x.aDelGo)}</button><button class="ghost" data-a="delno" data-id="${esc(r.id)}">${esc(x.aDelNo)}</button></div><p class="delerr" id="aDelErr"></p></div>`:""}</div>`).join(""):`<div class="box empty"><p>${esc(x.aEmpty)}</p></div>`)+`</div>`;
 };
