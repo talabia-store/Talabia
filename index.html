@@ -377,14 +377,14 @@ settings:"الإعدادات",settingsSub:"معلومات متجرك كما ير
 phoneOk:n=>"ستصلك الطلبيات على \u2066+"+n+"\u2069",phoneBad:"الرقم غير مكتمل. مثال: 06 12 34 56 78",phoneNone:"أضف رقمك لتصلك الطلبيات.",
 navP:"المنتجات",navC:"الفئات",navS:"الإعدادات",navShop:"عرض المتجر",
 onbStep:(i,n)=>i+" / "+n,onbStepTag:(i,n)=>"الخطوة "+i+" من "+n,onb1:"ما اسم متجرك؟",onb1p:"يظهر في أعلى الكتالوج. Talabia يناسب كل الأنشطة: ملابس، تجميل وعطور، إلكترونيات، قطع غيار، مواد غذائية وغيرها.",onb2:"رقم واتساب للطلبيات",onb2p:"على هذا الرقم ستصلك طلبيات زبنائك.",onb3:"متجرك جاهز!",onb3p:"هذا رابط الكتالوج. أضف منتجاتك ثم أرسله لزبنائك.",next:"التالي",skip:"تخطي هذه الخطوة",goDash:"الذهاب إلى لوحة التحكم",
-search:"ابحث عن منتج",all:"الكل",emptyShop:"لا توجد منتجات في هذا الكتالوج حاليا.",empty:"لم نجد أي منتج.",contact:"تواصل معنا",foot:"كتالوج يعمل بـ Talabia",ask:"اسأل عن هذا المنتج",askMsg:n=>"السلام عليكم، أريد معلومات عن: "+n,
+search:"ابحث عن منتج",all:"الكل",emptyShop:"لا توجد منتجات في هذا الكتالوج حاليا.",empty:"لم نجد أي منتج.",contact:"تواصل معنا",foot:"كتالوج يعمل بـ Talabia",ask:"اسأل عن هذا المنتج",askMsg:n=>"\u200Fالسلام عليكم، أريد معلومات عن:\n\u200F"+n,
 items:n=>n+" منتج",order:"إرسال الطلب",progLeft:m=>"أضف "+m+" درهم للوصول إلى الحد الأدنى",progOk:"وصلت إلى الحد الأدنى للطلب",
 cart:"طلبيتك",total:"المجموع",oShop:"اسم المحل",oName:"اسمك",oAddr:"العنوان أو الحي",oNote:"ملاحظة",preview:"عرض الرسالة",back:"رجوع",send:"إرسال عبر واتساب",waHelp:"سيفتح واتساب والطلبية مكتوبة. اضغط فقط على إرسال.",min:m=>"الحد الأدنى للطلب: "+m+" درهم",
 prod:"تعديل المنتج",newProd:"منتج جديد",photo:"صورة المنتج",pName:"اسم المنتج",price:"السعر (درهم)",unit:"الوحدة",stock:"المخزون",cat:"الفئة",noCat:"بدون فئة",stockHelp:"اتركه فارغا إذا لم تكن تتبع المخزون. 0 يعني نفد.",
 cancel:"إلغاء",del:"حذف المنتج",delAsk:"اضغط مرة أخرى للحذف",errName:"اسم المنتج مطلوب.",errPrice:"السعر يجب أن يكون رقما.",photoErr:"تعذرت قراءة الصورة.",full:"الذاكرة ممتلئة: استعمل صورا أصغر.",
 bulk:"أكمل معلومات المنتجات",bulkHelp:"اكتب اسم وثمن كل منتج.",bulkSave:"حفظ الكل",bulkErr:"اكتب الاسم والثمن لكل منتج.",
 units:{piece:"قطعة",pair:"زوج",set:"طقم",carton:"كرتونة",paquet:"علبة",kg:"كلغ",sac:"كيس",litre:"لتر"},cur:"درهم",
-msg:{hi:b=>"السلام عليكم"+(b?" "+b:"")+"،",new:"طلبية جديدة:",total:"المجموع",shop:"المحل",name:"الاسم",addr:"العنوان",note:"ملاحظة",cur:"درهم",end:"شكرا!"}},
+msg:{hi:b=>"السلام عليكم،",new:b=>"طلبية جديدة من متجر "+b+":",qty:"الكمية",total:"المجموع",shop:"المحل",name:"الاسم",addr:"العنوان",note:"ملاحظة",cur:"درهم",end:"شكرا"}},
 fr:{dir:"ltr",trialOver:"Votre essai gratuit est terminé. Choisissez une offre pour rouvrir le catalogue, il est gardé tel quel.",lockedShop:"Ce catalogue n'est pas disponible pour le moment.",missing:"Catalogue introuvable. Vérifiez le lien.",setup:"Service en cours de configuration.",
 privTitle:"Votre lien privé de gestion",privHint:"Gardez ce lien pour vous : il permet de modifier votre boutique. Il reste aussi enregistré sur ce téléphone.",copyPriv:"Copier le lien de gestion",shopTitle:"Le lien de la boutique pour vos clients",
 err:"Une erreur est survenue, réessayez.",errs:{bad_phone:"Numéro de téléphone invalide.",bad_name:"Écrivez le nom de la boutique.",too_many_for_phone:"Ce numéro a déjà plusieurs boutiques.",busy_try_later:"Beaucoup de demandes, réessayez dans quelques minutes.",slug_taken:"Ce lien est déjà pris, choisissez-en un autre.",bad_slug:"Lien invalide.",too_many_products:"Vous avez atteint la limite de produits de votre offre.",locked:"Votre essai gratuit est terminé.",bad_token:"Lien de gestion invalide.",bad_admin_key:"Clé d'administration incorrecte."},
@@ -411,7 +411,7 @@ prod:"Modifier le produit",newProd:"Nouveau produit",photo:"Photo du produit",pN
 cancel:"Annuler",del:"Supprimer le produit",delAsk:"Appuyez encore pour supprimer",errName:"Le nom est obligatoire.",errPrice:"Le prix doit être un nombre.",photoErr:"Photo illisible.",full:"Mémoire pleine : utilisez des photos plus petites.",
 bulk:"Complétez vos produits",bulkHelp:"Écrivez le nom et le prix de chaque produit.",bulkSave:"Tout enregistrer",bulkErr:"Indiquez le nom et le prix de chaque produit.",
 units:{piece:"pièce",pair:"paire",set:"lot",carton:"carton",paquet:"paquet",kg:"kg",sac:"sac",litre:"litre"},unitsPl:{piece:"pièces",pair:"paires",set:"lots",carton:"cartons",paquet:"paquets",kg:"kg",sac:"sacs",litre:"litres"},cur:"DH",
-msg:{hi:b=>"Bonjour"+(b?" "+b:"")+",",new:"Nouvelle commande :",total:"Total",shop:"Magasin",name:"Nom",addr:"Adresse",note:"Remarque",cur:"DH",end:"Merci !"}},
+msg:{hi:b=>"Bonjour,",new:b=>"Nouvelle commande pour la boutique "+b+" :",qty:"Quantité",total:"Total",shop:"Magasin",name:"Nom",addr:"Adresse",note:"Remarque",cur:"DH",end:"Merci"}},
 en:{dir:"ltr",trialOver:"Your free trial has ended. Pick a plan to reopen your catalogue, it is kept as it was.",lockedShop:"This catalogue is not available right now.",missing:"Catalogue not found. Check the link.",setup:"The service is being set up.",
 privTitle:"Your private dashboard link",privHint:"Keep this link to yourself: it lets you edit your shop. It also stays saved on this phone.",copyPriv:"Copy dashboard link",shopTitle:"Your shop link for customers",
 err:"Something went wrong, try again.",errs:{bad_phone:"Phone number is not valid.",bad_name:"Write the shop name.",too_many_for_phone:"This number already has several shops.",busy_try_later:"Lots of sign-ups right now, try again in a few minutes.",slug_taken:"This link is taken, pick another one.",bad_slug:"Link is not valid.",too_many_products:"You reached the product limit of your plan.",locked:"Your free trial has ended.",bad_token:"Dashboard link is not valid.",bad_admin_key:"Wrong admin key."},
@@ -438,7 +438,7 @@ prod:"Edit product",newProd:"New product",photo:"Product photo",pName:"Product n
 cancel:"Cancel",del:"Delete product",delAsk:"Tap again to delete",errName:"The name is required.",errPrice:"The price must be a number.",photoErr:"Photo could not be read.",full:"Storage full: use smaller photos.",
 bulk:"Complete your products",bulkHelp:"Write the name and price of each product.",bulkSave:"Save all",bulkErr:"Enter a name and price for each product.",
 units:{piece:"piece",pair:"pair",set:"set",carton:"carton",paquet:"pack",kg:"kg",sac:"bag",litre:"litre"},unitsPl:{piece:"pieces",pair:"pairs",set:"sets",carton:"cartons",paquet:"packs",kg:"kg",sac:"bags",litre:"litres"},cur:"DH",
-msg:{hi:b=>"Hello"+(b?" "+b:"")+",",new:"New order:",total:"Total",shop:"Shop",name:"Name",addr:"Address",note:"Note",cur:"DH",end:"Thank you!"}}};
+msg:{hi:b=>"Hello,",new:b=>"New order for the shop "+b+":",qty:"Quantity",total:"Total",shop:"Shop",name:"Name",addr:"Address",note:"Note",cur:"DH",end:"Thank you"}}};
 
 /* ---------- pure helpers (tested) ---------- */
 const normPhone=s=>{let d=String(s||"").replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);if(d.length===10&&d[0]==="0")d="212"+d.slice(1);if(d.length===9&&/^[5-7]/.test(d))d="212"+d;return d};
@@ -447,11 +447,12 @@ const num=v=>{const n=parseFloat(String(v??"").replace(/\s/g,"").replace(",","."
 const fmt=n=>{const r=Math.round(n*100)/100;const [i,f]=r.toFixed(2).split(".");const s=i.replace(/\B(?=(\d{3})+(?!\d))/g,"\u202f");return f==="00"?s:s+","+f};
 const cartLines=(products,cart)=>products.filter(p=>cart[p.id]>0).map(p=>({p,q:cart[p.id],sum:cart[p.id]*p.price}));
 const cartTotal=lines=>lines.reduce((a,l)=>a+l.sum,0);
-const buildMsg=(lang,biz,lines,info)=>{const m=T[lang].msg,u=T[lang].units,pl=T[lang].unitsPl||u,out=[m.hi(biz.name),m.new,""];
-  lines.forEach((l,i)=>out.push((i+1)+". "+l.p.name+" : "+l.q+" "+((l.q>1?pl:u)[l.p.unit]||l.p.unit)+" × "+fmt(l.p.price)+" "+m.cur+" = "+fmt(l.sum)+" "+m.cur));
-  out.push("",m.total+" : "+fmt(cartTotal(lines))+" "+m.cur,"");
-  [["shop",info.shop],["name",info.name],["addr",info.addr],["note",info.note]].forEach(([k,v])=>{v=String(v||"").trim();if(v)out.push(m[k]+" : "+v)});
-  out.push("",m.end);return out.join("\n")};
+const buildMsg=(lang,biz,lines,info)=>{const m=T[lang].msg,u=T[lang].units,pl=T[lang].unitsPl||u,out=[m.hi(biz.name),m.new(String(biz.name||"").trim()),""];
+  lines.forEach((l,i)=>out.push((i+1)+") "+String(l.p.name||"").trim(),m.qty+": "+l.q+" "+((l.q>1?pl:u)[l.p.unit]||l.p.unit)+" × "+fmt(l.p.price)+" "+m.cur+" = "+fmt(l.sum)+" "+m.cur,""));
+  out.push(m.total+": "+fmt(cartTotal(lines))+" "+m.cur);
+  const det=[["shop",info.shop],["name",info.name],["addr",info.addr],["note",info.note]].map(([k,v])=>[k,String(v||"").trim()]).filter(([k,v])=>v);
+  if(det.length){out.push("");det.forEach(([k,v])=>out.push(m[k]+": "+v))}
+  out.push("",m.end);return lang==="ar"?out.map(x=>x?"\u200F"+x:x).join("\n"):out.join("\n")};
 const waUrl=(phone,text)=>"https://wa.me/"+(phoneValid(phone)?phone:"")+"?text="+encodeURIComponent(text);
 const slugify=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"mon-catalogue";
 window.__talabia={normPhone,phoneValid,num,fmt,cartLines,cartTotal,buildMsg,waUrl,slugify};
