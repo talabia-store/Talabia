@@ -148,6 +148,7 @@ svg.i{width:20px;height:20px;flex:none}
 .wa{background:var(--wa);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border-radius:12px;min-height:48px;padding:0 18px;font-weight:700;font-size:15px;border:0}
 .wa svg{width:22px;height:22px}
 .mebox{border:2px solid var(--wa);border-radius:14px;padding:12px;margin:0 0 14px;background:rgba(37,211,102,.07)}
+.a2rec .menote{margin:8px 0 2px;font-weight:700;font-size:14px;line-height:1.5}
 .mebox p{margin:0 0 10px;font-weight:700;font-size:15px;line-height:1.55}
 .wa.big{width:100%;min-height:58px;font-size:17px}
 .wa[aria-disabled=true],.wa:disabled{opacity:.45;pointer-events:none}
@@ -860,7 +861,7 @@ const meTop=()=>{const m=$("meTop");if(!m)return;const ph=normPhone(S.biz.phone|
 const a2hs=()=>{const b=$("a2hs");if(!b)return;let off=false;try{off=localStorage.getItem("talabia.a2hs")==="1"||navigator.standalone===true||matchMedia("(display-mode: standalone)").matches}catch(e){}if(off||R.mode!=="edit"){b.hidden=true;try{meTop()}catch(e){}return}const x=A2HS[S.lang]||A2HS.ar,d2=TX2(),pf=plat(),ia=inApp();
   const body=ia?`<span>${esc(TX().inapp)}</span>`:pf==="ios"?iosVisual():pf==="and"?((bip||/[?&]preview=andi\b/.test(location.search))?`<button type="button" class="a2inst" id="a2hsInst">${esc(d2.install)}</button>`:andLine(false)):iosLine()+andLine(true);
   const ph=normPhone(S.biz.phone||""),wa=`<a class="wa" id="a2hsWa" style="width:100%;margin-top:6px" target="_blank" rel="noopener" href="${esc(waUrl(ph,t().meMsg(shopUrl(S.biz.slug),BASE+"#/e/"+R.token)))}">${WA_ICON}<span>${esc(t().sendMe)}</span></a>`;
-  const rc=REC[S.lang]||REC.ar;b.innerHTML=`<div class="a2head"><b>${esc(rc.t)}</b><button type="button" id="a2hsOk">${esc(x.x)}</button></div><div class="a2rec"><span class="recb"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" style="vertical-align:-2px"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg> ${esc(rc.rec)}</span>${wa}</div><div class="a2or">${esc(rc.or)}</div>`+body;b.hidden=false;try{meTop()}catch(e){}
+  const rc=REC[S.lang]||REC.ar;b.innerHTML=`<div class="a2head"><b>${esc(rc.t)}</b><button type="button" id="a2hsOk">${esc(x.x)}</button></div><div class="a2rec"><span class="recb"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" style="vertical-align:-2px"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg> ${esc(rc.rec)}</span><p class="menote">${esc(t().meNote)}</p>${wa}</div><div class="a2or">${esc(rc.or)}</div>`+body;b.hidden=false;try{meTop()}catch(e){}
   $("a2hsOk").onclick=()=>{try{localStorage.setItem("talabia.a2hs","1")}catch(e){}b.hidden=true;try{meTop()}catch(e){}};
   const ib=$("a2hsInst");if(ib)ib.onclick=async()=>{const ok=await doInstall();if(ok){try{localStorage.setItem("talabia.a2hs","1")}catch(e){}b.hidden=true;try{meTop()}catch(e){}}else a2hs()}};
 const route=()=>{if(R.mode==="shop"){show("viewShop");renderShop()}else if(R.mode==="edit"){show("viewAdmin");renderList();try{a2hs()}catch(e){}}};
