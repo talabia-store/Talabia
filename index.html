@@ -25,7 +25,7 @@
 --ok:#2A4A9A;--okSoft:#E9EEF8;--bad:#c62828;--badSoft:#fdecec;--wa:#0b7a40}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Arabic",Inter,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Arabic",Inter,system-ui,"Segoe UI",sans-serif;overflow-x:hidden;overflow-x:clip}
 html[lang=fr] body,html[lang=en] body{font-family:Inter,"IBM Plex Sans Arabic",system-ui,sans-serif}
 button,input,select,textarea{font:inherit;color:inherit}
 input,select,textarea{font-size:16px;width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
@@ -40,7 +40,7 @@ label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
 [hidden]{display:none!important}
 svg.i{width:20px;height:20px;flex:none}
 .app{max-width:560px;margin:0 auto;min-height:100vh;background:var(--bg);padding-bottom:84px}
-@media(min-width:600px){body{background:#eceef2}.app{border-inline:1px solid var(--line)}}
+@media(min-width:600px){body{background:#eceef2}.app{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
 .top{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;min-height:60px}
 .store{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
 .slogo{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;overflow:hidden;color:var(--navy);flex:none}
@@ -94,13 +94,13 @@ svg.i{width:20px;height:20px;flex:none}
 .field{margin-bottom:14px}
 .hint{font-size:13px;color:var(--soft);margin:6px 0 0}
 .prefix{display:flex;align-items:stretch;direction:ltr}
-.prefix span{display:flex;align-items:center;padding:0 10px;background:var(--tint);border:1px solid var(--line);border-inline-end:0;border-radius:12px 0 0 12px;color:var(--soft);font-size:14px}
+.prefix span{display:flex;align-items:center;padding:0 10px;background:var(--tint);border:1px solid var(--line);border-right:0;border-radius:12px 0 0 12px;color:var(--soft);font-size:14px}
 .prefix input{border-radius:0 12px 12px 0}
 .logoup{display:flex;align-items:center;gap:12px}
 .logoup .slogo{width:64px;height:64px;border-radius:14px}
 .logoup label.ghost{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;cursor:pointer;margin:0;font-size:14px}
 .logoup input{display:none}
-.tabbar{position:fixed;bottom:0;inset-inline:0;max-width:560px;margin:0 auto;z-index:12;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar{position:fixed;bottom:0;left:0;right:0;max-width:560px;margin:0 auto;z-index:12;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
 .tabbar button,.tabbar a{background:transparent;border-radius:0;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:500;color:var(--soft);text-decoration:none}
 .tabbar [aria-selected=true]{color:var(--navy);font-weight:700;box-shadow:inset 0 3px 0 var(--navy)}
 /* shop */
@@ -136,7 +136,7 @@ svg.i{width:20px;height:20px;flex:none}
 .contact a{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:600;direction:ltr;justify-content:flex-end}
 .contact a svg{width:26px;height:26px;color:var(--wa)}
 .foot{text-align:center;color:var(--soft);font-size:12.5px;padding:8px 14px 20px}
-.cartbar{position:fixed;bottom:0;inset-inline:0;max-width:560px;margin:0 auto;z-index:12;background:var(--surface);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.cartbar{position:fixed;bottom:0;left:0;right:0;max-width:560px;margin:0 auto;z-index:12;background:var(--surface);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
 .cartrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .cartbar b{font:700 18px/1.2 Inter,"IBM Plex Sans Arabic",sans-serif;display:block}
 .cartbar .cnt{font-size:13px;color:var(--soft)}
@@ -243,6 +243,51 @@ details summary{cursor:pointer;color:var(--navy);font-weight:600;min-height:40px
 .a2hs .ic.more{border-radius:50%;background:#e9e9ee;color:#111;border-color:#e9e9ee}
 .a2hs .ic.dots{color:var(--ink)}
 .a2hs .a2inst{margin:8px 0 0!important;width:100%;min-height:44px;background:var(--brand,#2A4A9A)!important;color:#fff!important;border:0!important;font-weight:700}
+
+/* old browsers (Chrome 80 / iOS 13) */
+html.nogap button>*+*{margin-inline-start:8px}
+html.nogap .top>*+*{margin-inline-start:10px}
+html.nogap .store>*+*{margin-inline-start:10px}
+html.nogap .topend>*+*{margin-inline-start:6px}
+html.nogap .onbhelp>*+*{margin-inline-start:6px}
+html.nogap .trial>*+*{margin-inline-start:10px}
+html.nogap .sharebar>*+*{margin-inline-start:8px}
+html.nogap .backbar>*+*{margin-inline-start:4px}
+html.nogap .headrow>*+*{margin-inline-start:10px}
+html.nogap .plist>*+*{margin-top:8px}
+html.nogap .acts>*+*{margin-inline-start:8px}
+html.nogap .catadd>*+*{margin-inline-start:8px}
+html.nogap .crow>*+*{margin-inline-start:10px}
+html.nogap .logoup>*+*{margin-inline-start:12px}
+html.nogap .logoup label.ghost>*+*{margin-inline-start:6px}
+html.nogap .tabbar button>*+*,html.nogap .tabbar a>*+*{margin-top:2px}
+html.nogap .searchrow>*+*{margin-inline-start:8px}
+html.nogap .chips>*+*{margin-inline-start:8px}
+html.nogap .card>*+*{margin-top:6px}
+html.nogap .card .row>*+*{margin-inline-start:6px}
+html.nogap .contact a>*+*{margin-inline-start:10px}
+html.nogap .cartrow>*+*{margin-inline-start:10px}
+html.nogap .wa>*+*{margin-inline-start:8px}
+html.nogap .lines li>*+*{margin-inline-start:10px}
+html.nogap .acts2>*+*{margin-inline-start:10px}
+html.nogap .picker>*+*{margin-inline-start:12px}
+html.nogap .onbtop>*+*{margin-inline-start:12px}
+html.nogap .trialbox .tr>*+*{margin-inline-start:10px}
+html.nogap .logobox>*+*{margin-top:10px}
+html.nogap .sugg>*+*{margin-inline-start:8px}
+html.nogap .sugg>*{margin-bottom:8px}
+html.nogap .onbfoot>*+*{margin-top:8px}
+html.nogap .plan .ph>*+*{margin-inline-start:10px}
+html.nogap .feat li>*+*{margin-inline-start:8px}
+html.nogap .otable>*+*{margin-top:10px}
+html.nogap .a2hs>*+*{margin-inline-start:10px}
+html.nogap .icsteps li>*+*{margin-inline-start:10px}
+html.nogap .a2head>*+*{margin-inline-start:10px}
+html.nogap .iosv .st>*+*{margin-inline-start:10px}
+html.nogap .iosv .st>*{margin-bottom:10px}
+html.nogap .iosv .row>*+*{margin-inline-start:10px}
+@supports not (inset-inline-start:0){html[dir=rtl] .sw::after,html[dir=rtl] .card .tag{right:3px}html[dir=ltr] .sw::after,html[dir=ltr] .card .tag{left:3px}html[dir=rtl] .card .tag{right:6px}html[dir=ltr] .card .tag{left:6px}html[dir=rtl] .zoomveil .zx{left:12px}html[dir=ltr] .zoomveil .zx{right:12px}}
+@supports not (aspect-ratio:1/1){.card .pic{display:block;height:0;padding-bottom:100%}.card .pic>img{position:absolute;top:0;left:0}.card .pic>svg{position:absolute;top:50%;left:50%;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%)}}
 </style>
 </head>
 <body>
@@ -367,6 +412,7 @@ details summary{cursor:pointer;color:var(--navy);font-weight:600;min-height:40px
 <input id="onbLogo" type="file" accept="image/*" hidden>
 
 <div class="toast" id="toast" hidden></div>
+<script>(function(){try{var d=document.createElement("div");d.style.cssText="display:flex;flex-direction:column;row-gap:1px;position:absolute;visibility:hidden";d.appendChild(document.createElement("div"));d.appendChild(document.createElement("div"));document.documentElement.appendChild(d);var ok=d.scrollHeight===1;d.parentNode.removeChild(d);if(!ok)document.documentElement.className+=" nogap"}catch(e){}})();</script>
 <script>
 {
 /* ---------- texts: Arabic (standard), French, English ---------- */
@@ -458,7 +504,7 @@ msg:{hi:b=>"Hello,",new:b=>"New order for the shop "+b+":",qty:"Quantity",total:
 /* ---------- pure helpers (tested) ---------- */
 const normPhone=s=>{let d=String(s||"").replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);if(d.length===10&&d[0]==="0")d="212"+d.slice(1);if(d.length===9&&/^[5-7]/.test(d))d="212"+d;return d};
 const phoneValid=d=>/^\d{11,15}$/.test(d);
-const num=v=>{const n=parseFloat(String(v??"").replace(/\s/g,"").replace(",","."));return isFinite(n)?n:NaN};
+const num=v=>{const n=parseFloat(String(v==null?"":v).replace(/\s/g,"").replace(",","."));return isFinite(n)?n:NaN};
 const fmt=n=>{const r=Math.round(n*100)/100;const [i,f]=r.toFixed(2).split(".");const s=i.replace(/\B(?=(\d{3})+(?!\d))/g,"\u202f");return f==="00"?s:s+","+f};
 const cartLines=(products,cart)=>products.filter(p=>cart[p.id]>0).map(p=>({p,q:cart[p.id],sum:cart[p.id]*p.price}));
 const cartTotal=lines=>lines.reduce((a,l)=>a+l.sum,0);
@@ -558,14 +604,14 @@ const fromServer=j=>{S.biz={name:j.name||"",slug:j.slug||"",phone:j.phone||"",ci
   S.cats=j.cats||[];S.trialEnds=Date.parse(j.trial_ends_at||0)||0;S.skew=j.now?Date.parse(j.now)-Date.now():0;
   S.paid=!!j.paid;S.pro=!!j.pro;S.plan=j.plan||null;S.limit=j.limit||150;S.locked=j.status==="locked";S.contact=j.contact_phone||""};
 const daysLeft=()=>Math.max(0,Math.ceil((S.trialEnds-(Date.now()+S.skew))/864e5));
-const prodPayload=p=>({id:p.id||"",name:p.name,price:p.price,unit:p.unit,stock:p.stock??"",last_stock:p.lastStock??"",cat:p.cat||""});
+const prodPayload=p=>({id:p.id||"",name:p.name,price:p.price,unit:p.unit,stock:p.stock==null?"":p.stock,last_stock:p.lastStock==null?"":p.lastStock,cat:p.cat||""});
 const pushProd=p=>api("save_product",{p_token:ptok(),p:prodPayload(p)}).catch(fail);
 const pushCats=()=>api("save_cats",{p_token:ptok(),p_cats:S.cats}).catch(fail);
 let infoT;const pushInfo=(now)=>{clearTimeout(infoT);const go=()=>api("save_info",{p_token:ptok(),p:{name:S.biz.name,slug:S.biz.slug,phone:normPhone(S.biz.phone),city:S.biz.city,min_order:num(S.biz.min)||0}})
   .then(r=>{if(r&&r.slug){S.biz.slug=r.slug;renderTop()}saveMyShop(S.biz.name,S.biz.slug);return true}).catch(e=>{fail(e);return false});if(now)return go();infoT=setTimeout(go,900)};
 const t=()=>T[S.lang];
 const $=i=>document.getElementById(i);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const isImg=v=>typeof v==="string"&&v.length<200000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v);
 const PH=`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>`;
 const STORE=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg>`;
@@ -614,9 +660,10 @@ const renderList=()=>{const x=t(),l=$("plist"),n=S.products.length;
 $("plist").addEventListener("click",e=>{const a=e.target.closest("[data-add]");if(a){a.dataset.add==="one"?openProd(null):$("bulkFile").click();return}
   const b=e.target.closest("[data-edit]");if(b)openProd(b.dataset.edit);
   const s=e.target.closest("[data-sw]");if(s){const p=S.products.find(p=>p.id===s.dataset.sw);if(!p)return;
-    if(stockOf(p)===0){p.stock=p.lastStock??null;p.lastStock=null}else{p.lastStock=p.stock;p.stock=0;delete cart[p.id]}renderList();pushProd(p)}});
+    if(stockOf(p)===0){p.stock=p.lastStock==null?null:p.lastStock;p.lastStock=null}else{p.lastStock=p.stock;p.stock=0;delete cart[p.id]}renderList();pushProd(p)}});
 $("addProd").addEventListener("click",()=>openProd(null));
-const copy=async txt=>{try{await navigator.clipboard.writeText(txt);toast(t().copied)}catch(e){toast(t().copyFail)}};
+const copyOld=txt=>{const a=document.createElement("textarea");a.value=txt;a.setAttribute("readonly","");a.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}document.body.removeChild(a);return ok};
+const copy=async txt=>{try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(txt);toast(t().copied);return}throw 0}catch(e){toast(copyOld(txt)?t().copied:t().copyFail)}};
 $("copyLink").addEventListener("click",()=>copy(shopUrl(slugOf())));
 $("copyShare").addEventListener("click",()=>copy(t().shareMsg(S.biz.name||"Talabia",shopUrl(slugOf()))));
 $("tActivate").addEventListener("click",()=>showPlans());$("openPlans").addEventListener("click",()=>showPlans());
@@ -766,9 +813,9 @@ $("onbSkip").addEventListener("click",()=>{if($("onbNext").classList.contains("b
 /* ---------- product form ---------- */
 let editId=null,draftImg=null,delArmed=false;
 const catOptions=sel=>`<option value="">${esc(t().noCat)}</option>`+S.cats.map(c=>`<option value="${esc(c)}"${c===sel?" selected":""}>${esc(c)}</option>`).join("");
-const openProd=id=>{const x=t(),p=S.products.find(p=>p.id===id);editId=id;draftImg=p?.img||null;delArmed=false;
-  $("tProdTitle").textContent=p?x.prod:x.newProd;$("pName").value=p?.name||"";$("pPrice").value=p?String(p.price).replace(".",","):"";$("pUnit").value=p?.unit||"piece";
-  $("pStock").value=p&&p.stock!==null&&p.stock!==undefined?p.stock:"";$("pCat").innerHTML=catOptions(p?.cat||"");$("pFile").value="";$("pErr").hidden=true;
+const openProd=id=>{const x=t(),p=S.products.find(p=>p.id===id);editId=id;draftImg=(p&&p.img)||null;delArmed=false;
+  $("tProdTitle").textContent=p?x.prod:x.newProd;$("pName").value=(p&&p.name)||"";$("pPrice").value=p?String(p.price).replace(".",","):"";$("pUnit").value=(p&&p.unit)||"piece";
+  $("pStock").value=p&&p.stock!==null&&p.stock!==undefined?p.stock:"";$("pCat").innerHTML=catOptions((p&&p.cat)||"");$("pFile").value="";$("pErr").hidden=true;
   $("pDel").hidden=!p;$("pDel").textContent=x.del;$("pThumb").innerHTML=p?picOf({img:draftImg}):PH;$("prodVeil").hidden=false;$("pName").focus()};
 const closeProd=()=>{$("prodVeil").hidden=true};
 $("pCancel").addEventListener("click",closeProd);
@@ -973,7 +1020,7 @@ $("viewOwner").addEventListener("click",async e=>{const ln=e.target.closest("a.w
     toast(t().saved)}catch(er){fail(er)}loadOwner()});
 
 /* ---------- start ---------- */
-const APP_VER="20261223112655";
+const APP_VER="20261223114726";
 const verCheck=()=>{if(APP_VER==="__V__"||!(R.mode==="admin"||R.mode==="edit"))return;fetch(location.pathname+"?vc="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(tx=>{const m=tx.match(/const APP_VER="([^"]+)"/);if(!m||m[1]===APP_VER||m[1]==="__V__")return;let k="";try{k=sessionStorage.getItem("talabia.vr")||""}catch(e){}if(k===m[1])return;try{sessionStorage.setItem("talabia.vr",m[1])}catch(e){}const u=new URL(location.href);u.searchParams.set("v",m[1]);location.replace(u.toString())}).catch(()=>{})};
 const boot=async()=>{setTexts();try{verCheck()}catch(e){}
   if(!CFG.url){message("Talabia",t().setup);return}
@@ -997,9 +1044,9 @@ const boot=async()=>{setTexts();try{verCheck()}catch(e){}
     if(S.locked){document.querySelector(".tabbar").hidden=true;document.querySelectorAll("[data-back]").forEach(e=>e.hidden=true);setPane("plans");renderPlans()}else{if(R.plans){setPane("plans");renderPlans()}else{setPane("products");renderList()}try{a2hs()}catch(e){}try{iconStepShow()}catch(e){}if(PIN===false)pinScreen("new",S.biz.name||"")}
     return}};
 /* ---------- keep the cart through a reload ---------- */
-const snap=()=>{try{window.claude?.hot?.snapshot(()=>({cart,info}))}catch(e){}};
+const snap=()=>{try{window.claude&&window.claude.hot&&window.claude.hot.snapshot(()=>({cart,info}))}catch(e){}};
 const start=d=>{if(d&&d.cart&&typeof d.cart==="object")cart=d.cart;if(d&&d.info)info={...info,...d.info};boot()};
-const h=window.claude?.hot;if(h&&h.ready)h.ready(start);else start(h?.data??{});
+const h=window.claude&&window.claude.hot;if(h&&h.ready)h.ready(start);else start((h&&h.data!=null)?h.data:{});
 addEventListener("claude:export",e=>e.detail.setRows("#plist",S.products.map(p=>({Produit:p.name,"Prix (DH)":fmt(p.price),Unité:unitName(p.unit),Stock:stockOf(p)===Infinity?"":String(p.stock),Catégorie:p.cat||""}))));
 }
 </script>
