@@ -151,6 +151,9 @@ svg.i{width:20px;height:20px;flex:none}
 .a2rec .menote{margin:8px 0 2px;font-weight:700;font-size:14px;line-height:1.5}
 .mebox p{margin:0 0 10px;font-weight:700;font-size:15px;line-height:1.55}
 .wa.big{width:100%;min-height:58px;font-size:17px}
+.wafb{margin:0 0 12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--warn);color:var(--warnInk)}
+.wafb p{margin:0 0 8px;font-weight:600;font-size:14px}
+.wafb textarea{width:100%;font-size:14px;margin:0 0 10px;background:var(--surface);color:var(--ink)}
 .wa[aria-disabled=true],.wa:disabled{opacity:.45;pointer-events:none}
 .acts2 .wa.remind{min-height:40px;padding:0 14px;font-size:14px;border-radius:10px}
 /* sheets and onboarding */
@@ -381,6 +384,7 @@ html.nogap .iosv .row>*+*{margin-inline-start:10px}
     <div class="field"><label for="oNote" id="tONote"></label><textarea id="oNote"></textarea></div>
     <details><summary id="tPreview"></summary><div class="preview" id="preview"></div></details>
     <p class="hint" id="tWaHelp" style="margin:0 0 12px"></p>
+    <div class="wafb" id="waFb" hidden><p id="waFbT"></p><textarea id="waFbTxt" readonly rows="6" dir="auto"></textarea><div class="acts2"><button class="ghost" id="waFbCopy" type="button"></button><a class="wa" id="waFbOpen" rel="noopener"></a></div></div>
     <div class="acts2"><button class="ghost" id="closeCart" type="button"></button><a class="wa" id="sendWa" target="_blank" rel="noopener"></a></div>
   </div>
 </div>
@@ -440,7 +444,7 @@ navP:"المنتجات",navC:"الفئات",navS:"الإعدادات",navShop:"�
 onbStep:(i,n)=>i+" / "+n,onbStepTag:(i,n)=>"الخطوة "+i+" من "+n,onb1:"ما اسم متجرك؟",onb1p:"يظهر في أعلى الكتالوج. Talabia يناسب كل الأنشطة: ملابس، تجميل وعطور، إلكترونيات، قطع غيار، مواد غذائية وغيرها.",onb2:"رقم واتساب للطلبيات",onb2p:"على هذا الرقم ستصلك طلبيات زبنائك.",onb3:"متجرك جاهز!",onb3p:"هذا رابط الكتالوج. أضف منتجاتك ثم أرسله لزبنائك.",next:"التالي",skip:"تخطي هذه الخطوة",goDash:"الذهاب إلى لوحة التحكم",
 search:"ابحث عن منتج",all:"الكل",emptyShop:"لا توجد منتجات في هذا الكتالوج حاليا.",empty:"لم نجد أي منتج.",contact:"تواصل معنا",foot:"كتالوج يعمل بـ Talabia",ask:"اسأل عن هذا المنتج",askMsg:n=>"\u200Fالسلام عليكم، أريد معلومات عن:\n\u200F"+n,
 items:n=>n?arN(n):"0 منتج",order:"إرسال الطلب",progLeft:m=>"أضف "+m+" درهم للوصول إلى الحد الأدنى",progOk:"وصلت إلى الحد الأدنى للطلب",
-cart:"طلبيتك",total:"المجموع",oShop:"اسم المحل",oName:"اسمك",oAddr:"العنوان أو الحي",oNote:"ملاحظة",preview:"عرض الرسالة",back:"رجوع",send:"إرسال عبر واتساب",waHelp:"سيفتح واتساب والطلبية مكتوبة. اضغط فقط على إرسال.",min:m=>"الحد الأدنى للطلب: "+m+" درهم",
+cart:"طلبيتك",total:"المجموع",oShop:"اسم المحل",oName:"اسمك",oAddr:"العنوان أو الحي",oNote:"ملاحظة",preview:"عرض الرسالة",back:"رجوع",send:"إرسال عبر واتساب",waHelp:"سيفتح واتساب والطلبية مكتوبة. اضغط فقط على إرسال.",waFb:p=>"إذا لم يفتح واتساب، انسخ الطلبية وأرسلها في واتساب إلى الرقم "+p+".",waFbCopy:"انسخ الطلبية",waFbOpen:"افتح واتساب",min:m=>"الحد الأدنى للطلب: "+m+" درهم",
 prod:"تعديل المنتج",newProd:"منتج جديد",photo:"صورة المنتج",pName:"اسم المنتج",price:"السعر (درهم)",unit:"الوحدة",stock:"المخزون",cat:"الفئة",noCat:"بدون فئة",stockHelp:"اتركه فارغا إذا لم تكن تتبع المخزون. 0 يعني نفد.",
 cancel:"إلغاء",del:"حذف المنتج",delAsk:"اضغط مرة أخرى للحذف",errName:"اسم المنتج مطلوب.",errPrice:"السعر يجب أن يكون رقما.",photoErr:"تعذرت قراءة الصورة.",full:"الذاكرة ممتلئة: استعمل صورا أصغر.",
 bulk:"أكمل معلومات المنتجات",bulkHelp:"اكتب اسم وثمن كل منتج.",bulkSave:"حفظ الكل",bulkErr:"اكتب الاسم والثمن لكل منتج.",
@@ -467,7 +471,7 @@ navP:"Produits",navC:"Catégories",navS:"Paramètres",navShop:"Boutique",
 onbStep:(i,n)=>i+" / "+n,onbStepTag:(i,n)=>"Étape "+i+" sur "+n,onb1:"Quel est le nom de votre commerce ?",onb1p:"Il s'affiche en haut du catalogue. Talabia convient à tous les commerces : mode, beauté et parfums, électronique, pièces auto, alimentation et plus.",onb2:"Numéro WhatsApp des commandes",onb2p:"Les commandes de vos clients arrivent sur ce numéro.",onb3:"Votre boutique est prête !",onb3p:"Voici le lien du catalogue. Ajoutez vos produits puis envoyez-le à vos clients.",next:"Suivant",skip:"Passer cette étape",goDash:"Aller au tableau de bord",
 search:"Chercher un produit",all:"Tout",emptyShop:"Aucun produit dans ce catalogue pour le moment.",empty:"Aucun produit trouvé.",contact:"Nous contacter",foot:"Catalogue propulsé par Talabia",ask:"Demander sur ce produit",askMsg:n=>"Salam, je voudrais des infos sur : "+n,
 items:n=>n+(n>1?" articles":" article"),order:"Commander",progLeft:m=>"Encore "+m+" DH pour le minimum",progOk:"Minimum de commande atteint",
-cart:"Votre commande",total:"Total",oShop:"Nom du magasin",oName:"Votre nom",oAddr:"Adresse ou quartier",oNote:"Remarque",preview:"Voir le message",back:"Retour",send:"Envoyer sur WhatsApp",waHelp:"WhatsApp s'ouvre avec la commande déjà écrite. Il reste à appuyer sur Envoyer.",min:m=>"Commande minimum : "+m+" DH",
+cart:"Votre commande",total:"Total",oShop:"Nom du magasin",oName:"Votre nom",oAddr:"Adresse ou quartier",oNote:"Remarque",preview:"Voir le message",back:"Retour",send:"Envoyer sur WhatsApp",waHelp:"WhatsApp s'ouvre avec la commande déjà écrite. Il reste à appuyer sur Envoyer.",waFb:p=>"Si WhatsApp ne s'ouvre pas, copiez la commande et envoyez-la sur WhatsApp au "+p+".",waFbCopy:"Copier la commande",waFbOpen:"Ouvrir WhatsApp",min:m=>"Commande minimum : "+m+" DH",
 prod:"Modifier le produit",newProd:"Nouveau produit",photo:"Photo du produit",pName:"Nom du produit",price:"Prix (DH)",unit:"Unité",stock:"Stock",cat:"Catégorie",noCat:"Sans catégorie",stockHelp:"Laissez vide si vous ne suivez pas le stock. 0 = rupture.",
 cancel:"Annuler",del:"Supprimer le produit",delAsk:"Appuyez encore pour supprimer",errName:"Le nom est obligatoire.",errPrice:"Le prix doit être un nombre.",photoErr:"Photo illisible.",full:"Mémoire pleine : utilisez des photos plus petites.",
 bulk:"Complétez vos produits",bulkHelp:"Écrivez le nom et le prix de chaque produit.",bulkSave:"Tout enregistrer",bulkErr:"Indiquez le nom et le prix de chaque produit.",
@@ -494,7 +498,7 @@ navP:"Products",navC:"Categories",navS:"Settings",navShop:"Shop",
 onbStep:(i,n)=>i+" / "+n,onbStepTag:(i,n)=>"Step "+i+" of "+n,onb1:"What is your business called?",onb1p:"It shows at the top of your catalogue. Talabia works for every trade: clothes, beauty and perfume, electronics, spare parts, food and more.",onb2:"WhatsApp number for orders",onb2p:"Your customers' orders arrive on this number.",onb3:"Your shop is ready!",onb3p:"This is your catalogue link. Add your products, then send it to your customers.",next:"Next",skip:"Skip this step",goDash:"Go to dashboard",
 search:"Search a product",all:"All",emptyShop:"No products in this catalogue yet.",empty:"No product found.",contact:"Contact us",foot:"Catalogue powered by Talabia",ask:"Ask about this product",askMsg:n=>"Hello, I'd like information about: "+n,
 items:n=>n+(n>1?" items":" item"),order:"Send order",progLeft:m=>m+" DH more to reach the minimum",progOk:"Minimum order reached",
-cart:"Your order",total:"Total",oShop:"Shop name",oName:"Your name",oAddr:"Address or area",oNote:"Note",preview:"See the message",back:"Back",send:"Send on WhatsApp",waHelp:"WhatsApp opens with the order already written. Just tap Send.",min:m=>"Minimum order: "+m+" DH",
+cart:"Your order",total:"Total",oShop:"Shop name",oName:"Your name",oAddr:"Address or area",oNote:"Note",preview:"See the message",back:"Back",send:"Send on WhatsApp",waHelp:"WhatsApp opens with the order already written. Just tap Send.",waFb:p=>"If WhatsApp did not open, copy the order and send it on WhatsApp to "+p+".",waFbCopy:"Copy the order",waFbOpen:"Open WhatsApp",min:m=>"Minimum order: "+m+" DH",
 prod:"Edit product",newProd:"New product",photo:"Product photo",pName:"Product name",price:"Price (DH)",unit:"Unit",stock:"Stock",cat:"Category",noCat:"No category",stockHelp:"Leave empty if you don't track stock. 0 = sold out.",
 cancel:"Cancel",del:"Delete product",delAsk:"Tap again to delete",errName:"The name is required.",errPrice:"The price must be a number.",photoErr:"Photo could not be read.",full:"Storage full: use smaller photos.",
 bulk:"Complete your products",bulkHelp:"Write the name and price of each product.",bulkSave:"Save all",bulkErr:"Enter a name and price for each product.",
@@ -909,7 +913,18 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 $("closeCart").addEventListener("click",()=>$("cartVeil").hidden=true);
 $("cartVeil").addEventListener("click",e=>{if(e.target.id==="cartVeil")$("cartVeil").hidden=true});
 ["oShop","oName","oAddr","oNote"].forEach(id=>$(id).addEventListener("input",()=>{info[{oShop:"shop",oName:"name",oAddr:"addr",oNote:"note"}[id]]=$(id).value;renderCart();snap()}));
-$("sendWa").addEventListener("click",()=>{setTimeout(()=>{cart={};info.note="";$("cartVeil").hidden=true;renderShop();snap()},400)});
+const isMob=/Android|iPhone|iPad|iPod|Mobile|Opera Mini|HeyTap|OppoBrowser/i.test(navigator.userAgent)||(navigator.maxTouchPoints||0)>1;
+const isAnd=/Android/i.test(navigator.userAgent);
+const waIntent=(ph,msg)=>"intent://send?phone="+ph+"&text="+encodeURIComponent(msg)+"#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url="+encodeURIComponent("https://api.whatsapp.com/send?phone="+ph+"&text="+encodeURIComponent(msg))+";end";
+const waApi=h=>{const m=/^https:\/\/wa\.me\/(\d*)\?text=(.*)$/.exec(h);return m?"https://api.whatsapp.com/send?phone="+m[1]+"&text="+m[2]:h};
+let waLeft=false;addEventListener("pagehide",()=>{waLeft=true});addEventListener("blur",()=>{waLeft=true});document.addEventListener("visibilitychange",()=>{if(document.hidden)waLeft=true});
+document.addEventListener("click",e=>{if(R.mode!=="shop"||!isMob||e.defaultPrevented)return;const a=e.target.closest&&e.target.closest('a[href^="https://wa.me/"]');if(!a||a.getAttribute("aria-disabled")==="true")return;e.preventDefault();waLeft=false;location.href=waApi(a.href)},true);
+const showWaFb=()=>{const x=t(),ph=normPhone(S.biz.phone),msg=$("preview").textContent;$("waFbT").textContent=x.waFb("+"+ph);$("waFbTxt").value=msg;$("waFbCopy").textContent=x.waFbCopy;
+  $("waFbOpen").innerHTML=WA_ICON+"<span></span>";$("waFbOpen").lastChild.textContent=x.waFbOpen;$("waFbOpen").href=isAnd?waIntent(ph,msg):"whatsapp://send?phone="+ph+"&text="+encodeURIComponent(msg);$("waFb").hidden=false};
+$("waFbCopy").addEventListener("click",()=>copy($("waFbTxt").value));
+$("sendWa").addEventListener("click",()=>{if($("sendWa").getAttribute("aria-disabled")==="true")return;$("waFb").hidden=true;
+  if(isMob&&isAnd)setTimeout(()=>{if(!waLeft){try{location.href=waIntent(normPhone(S.biz.phone),$("preview").textContent)}catch(e){}}},1200);
+  setTimeout(()=>{if(waLeft||!isMob){cart={};info.note="";$("cartVeil").hidden=true;$("waFb").hidden=true;renderShop();snap()}else showWaFb()},isMob?3200:400)});
 addEventListener("keydown",e=>{if(e.key==="Escape"){["cartVeil","prodVeil","bulkVeil"].forEach(i=>$(i).hidden=true)}});
 
 /* ---------- views, language ---------- */
@@ -1021,7 +1036,7 @@ $("viewOwner").addEventListener("click",async e=>{const ln=e.target.closest("a.w
     toast(t().saved)}catch(er){fail(er)}loadOwner()});
 
 /* ---------- start ---------- */
-const APP_VER="20261223144015";
+const APP_VER="20261223150439";
 const verCheck=()=>{if(APP_VER==="__V__"||!(R.mode==="admin"||R.mode==="edit"))return;fetch(location.pathname+"?vc="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(tx=>{const m=tx.match(/const APP_VER="([^"]+)"/);if(!m||m[1]===APP_VER||m[1]==="__V__")return;let k="";try{k=sessionStorage.getItem("talabia.vr")||""}catch(e){}if(k===m[1])return;try{sessionStorage.setItem("talabia.vr",m[1])}catch(e){}const u=new URL(location.href);u.searchParams.set("v",m[1]);location.replace(u.toString())}).catch(()=>{})};
 const boot=async()=>{setTexts();try{verCheck()}catch(e){}
   if(!CFG.url){message("Talabia",t().setup);return}
