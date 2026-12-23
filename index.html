@@ -961,14 +961,15 @@ const stageOf=r=>{if(r.paid||isTest(r)||!phoneValid(normPhone(r.phone)))return "
 const stageKinds={trial:["remind"],ending:["ending"],over:["pay","extra"]};
 const stageMsg=(k,r,dash)=>{const n=String(r.name||r.slug||"").trim(),u=shopUrl(r.slug),P=dash?dash+"/plans":"";
   const D=dash?"🔒 من هنا تدخل دائما إلى لوحة التحكم في الكتالوج (خاص بك، لا تشاركه مع أحد):\n"+dash+(r.has_pin===true?"\nعند الدخول، تطلب منك لوحة التحكم رمزك السري (4 أرقام).":r.has_pin===false?"\nعند أول دخول، اختر رمزا سريا من 4 أرقام واحفظه، لأن لوحة التحكم ستطلبه منك بعد ذلك.":""):"";
-  const ND="لإضافة منتجاتك، افتح رابط لوحة التحكم الذي حفظته عند التسجيل. إذا لم تجده، أجبني هنا وأرسله لك.";
+  const NL=dash?"":"إذا لم تجد رابط لوحة التحكم، يمكنك إنشاء متجرك من جديد في دقائق من هنا:\nhttps://talabia-store.github.io/Talabia/";
+  const ND="لإضافة منتجاتك، افتح رابط لوحة التحكم الذي حفظته عند التسجيل.\n"+NL;
   const SH="رابط متجرك لزبنائك: "+u,H="إذا واجهتك أي صعوبة، أجبني هنا وسأساعدك.",PAY=P?"صفحة التفعيل والخطط:\n"+P:"للتفعيل، أجبني هنا وأرسل لك الطريقة.";
   const J=a=>a.filter(Boolean).join("\n\n");
   if(k==="remind")return Number(r.products)===0
     ?J(["السلام عليكم،\nمتجرك \""+n+"\" على Talabia جاهز، لكنه ما زال بدون منتجات.\nفترتك المجانية (3 أيام) ما زالت سارية، فاستغلها: أضف منتجاتك بالصور في دقائق، وابدأ في استقبال طلبات زبنائك على الواتساب بطريقة احترافية.",D||ND,SH,H])
     :J(["السلام عليكم،\nتذكير من Talabia: أضف كل منتجاتك وأرسل رابط متجرك \""+n+"\" إلى زبنائك، واستفد من مدتك المجانية.",D||ND,SH,H]);
-  if(k==="ending")return J(["السلام عليكم،\nمدتك التجريبية لمتجرك \""+n+"\" على Talabia على وشك الانتهاء، المرجو التحقق.\nلتبقى طلبات زبنائك تصلك، فعّل متجرك بدفعة واحدة فقط، بدون اشتراك شهري.",PAY,D,SH,H]);
-  if(k==="pay")return J(["السلام عليكم،\nانتهت المدة التجريبية لمتجرك \""+n+"\" على Talabia، ومتجرك ما زال محفوظا كما هو.\nلإعادة فتحه، فعّله بدفعة واحدة فقط، بدون اشتراك شهري.",PAY,D,"إذا أردت المساعدة في الدفع، أجبني هنا."]);
+  if(k==="ending")return J(["السلام عليكم،\nمدتك التجريبية لمتجرك \""+n+"\" على Talabia على وشك الانتهاء، المرجو التحقق.\nلتبقى طلبات زبنائك تصلك، فعّل متجرك بدفعة واحدة فقط، بدون اشتراك شهري.",PAY,D||NL,SH,H]);
+  if(k==="pay")return J(["السلام عليكم،\nانتهت المدة التجريبية لمتجرك \""+n+"\" على Talabia، ومتجرك ما زال محفوظا كما هو.\nلإعادة فتحه، فعّله بدفعة واحدة فقط، بدون اشتراك شهري.",PAY,D||NL,"إذا أردت المساعدة في الدفع، أجبني هنا."]);
   return J(["السلام عليكم،\nأضفنا لمتجرك \""+n+"\" يوما تجريبيا آخر مجانا على Talabia، لتضيف منتجاتك وترسل متجرك لزبنائك.",D||ND,SH,P?"وللتفعيل بعد ذلك:\n"+P:"",H])};
 const stageBtns=(r,x)=>{const ks=(stageKinds[stageOf(r)]||[]).slice(),rem=owner.rem&&owner.rem.id===r.id?owner.rem:null;let h="";
   if(rem)h+=`<a class="wa remind" data-k="${esc(rem.k)}" target="_blank" rel="noopener" href="${esc(rem.href)}">${WA_ICON}${esc(x.aSendNow)}</a>`;
@@ -1020,7 +1021,7 @@ $("viewOwner").addEventListener("click",async e=>{const ln=e.target.closest("a.w
     toast(t().saved)}catch(er){fail(er)}loadOwner()});
 
 /* ---------- start ---------- */
-const APP_VER="20261223114726";
+const APP_VER="20261223144015";
 const verCheck=()=>{if(APP_VER==="__V__"||!(R.mode==="admin"||R.mode==="edit"))return;fetch(location.pathname+"?vc="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(tx=>{const m=tx.match(/const APP_VER="([^"]+)"/);if(!m||m[1]===APP_VER||m[1]==="__V__")return;let k="";try{k=sessionStorage.getItem("talabia.vr")||""}catch(e){}if(k===m[1])return;try{sessionStorage.setItem("talabia.vr",m[1])}catch(e){}const u=new URL(location.href);u.searchParams.set("v",m[1]);location.replace(u.toString())}).catch(()=>{})};
 const boot=async()=>{setTexts();try{verCheck()}catch(e){}
   if(!CFG.url){message("Talabia",t().setup);return}
