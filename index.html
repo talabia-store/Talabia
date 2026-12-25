@@ -221,7 +221,8 @@ details summary{cursor:pointer;color:var(--navy);font-weight:600;min-height:40px
 .feat li.n{color:var(--soft)}
 .feat li.n i{background:var(--badSoft);color:var(--bad)}
 .planlink{width:100%;margin-top:10px}
-.msgbox{text-align:center;padding:60px 20px}.msgbox h2{margin:0 0 8px;color:var(--navy)}.msgbox p{color:var(--soft);margin:0 0 16px}
+.msgbox{text-align:center;padding:60px 20px}
+.lockplans{text-align:start;margin-top:18px}.msgbox h2{margin:0 0 8px;color:var(--navy)}.msgbox p{color:var(--soft);margin:0 0 16px}
 .keyline{background:var(--warn);color:var(--warnInk);border-radius:12px;padding:12px;font-size:14px;margin:0 0 12px}
 .otable{display:flex;flex-direction:column;gap:10px}.orow{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
 .orow h3{margin:0;font-size:16px}.orow .meta{color:var(--soft);font-size:13.5px;margin:2px 0 8px}.orow .acts2{flex-wrap:wrap}
@@ -436,7 +437,7 @@ html.nogap .iosv .row>*+*{margin-inline-start:10px}
 const arN=n=>n===1?"منتج واحد":n===2?"منتجان":(n>=3&&n<=10)?n+" منتجات":n+" منتج";
 const arD=d=>d<=1?"يوم واحد":d===2?"يومان":(d<=10)?d+" أيام":d+" يوما";
 const T={
-ar:{dir:"rtl",trialOver:"انتهت التجربة المجانية. اختر خطة لإعادة فتح الكتالوج، فهو محفوظ كما هو.",lockedShop:"هذا الكتالوج غير متاح حاليا.",missing:"لم نجد هذا الكتالوج. تأكد من الرابط.",setup:"الخدمة قيد الإعداد.",
+ar:{dir:"rtl",trialOver:"انتهت التجربة المجانية. اختر خطة لإعادة فتح الكتالوج، فهو محفوظ كما هو.",lockedShop:"هذا الكتالوج غير متاح حاليا.",lockT:"الفترة التجريبية انتهت",lockSub:"اختر واحدة من الخطط لإعادة فتح متجرك. الكتالوج ومنتجاتك محفوظة كما هي، والدفع يتم عبر واتساب.",lockShopP:"إذا كنت صاحب هذا المتجر، اختر واحدة من الخطط لإعادة فتحه. الكتالوج ومنتجاتك محفوظة كما هي.",missing:"لم نجد هذا الكتالوج. تأكد من الرابط.",setup:"الخدمة قيد الإعداد.",
 privTitle:"رابط لوحة التحكم الخاص بك",privHint:"احفظ هذا الرابط ولا ترسله لأحد: هو مفتاح تعديل متجرك. ستجده أيضا في هذا الهاتف.",copyPriv:"نسخ رابط لوحة التحكم",shopTitle:"رابط المتجر لزبنائك",
 err:"وقع خطأ، حاول مرة أخرى.",errs:{bad_phone:"رقم الهاتف غير صحيح.",bad_name:"اكتب اسم المتجر.",too_many_for_phone:"لهذا الرقم متاجر كثيرة.",busy_try_later:"ضغط كبير الآن، حاول بعد دقائق.",slug_taken:"هذا الرابط مستعمل، اختر غيره.",bad_slug:"الرابط غير صالح.",too_many_products:"وصلت إلى الحد الأقصى للمنتجات في خطتك.",locked:"انتهت التجربة المجانية.",bad_token:"رابط لوحة التحكم غير صالح.",bad_pin:"الرمز يجب أن يكون 4 أرقام.",bad_admin_key:"مفتاح الإدارة غير صحيح."},
 pdf:"تحميل الكتالوج PDF",bColor:"لون الكتالوج",paidBasic:"الخطة الأساسية مفعلة",paidPro:"الخطة المحترفة مفعلة",
@@ -463,7 +464,7 @@ cancel:"إلغاء",del:"حذف المنتج",delAsk:"اضغط مرة أخرى �
 bulk:"أكمل معلومات المنتجات",bulkHelp:"اكتب اسم وثمن كل منتج.",bulkSave:"حفظ الكل",bulkErr:"اكتب الاسم والثمن لكل منتج.",
 units:{piece:"قطعة",pair:"زوج",set:"طقم",carton:"كرتونة",paquet:"علبة",kg:"كلغ",sac:"كيس",litre:"لتر"},cur:"درهم",
 msg:{hi:b=>"السلام عليكم،",new:b=>"طلبية جديدة من متجر "+b+":",qty:"الكمية",total:"المجموع",shop:"المحل",name:"الاسم",addr:"العنوان",note:"ملاحظة",cur:"درهم",end:"شكرا"}},
-fr:{dir:"ltr",trialOver:"Votre essai gratuit est terminé. Choisissez une offre pour rouvrir le catalogue, il est gardé tel quel.",lockedShop:"Ce catalogue n'est pas disponible pour le moment.",missing:"Catalogue introuvable. Vérifiez le lien.",setup:"Service en cours de configuration.",
+fr:{dir:"ltr",trialOver:"Votre essai gratuit est terminé. Choisissez une offre pour rouvrir le catalogue, il est gardé tel quel.",lockedShop:"Ce catalogue n'est pas disponible pour le moment.",lockT:"La période d'essai est terminée",lockSub:"Choisissez une offre pour rouvrir votre boutique. Le catalogue et vos produits sont gardés tels quels, le paiement se fait sur WhatsApp.",lockShopP:"Si vous êtes le propriétaire de cette boutique, choisissez une offre pour la rouvrir. Le catalogue et vos produits sont gardés tels quels.",missing:"Catalogue introuvable. Vérifiez le lien.",setup:"Service en cours de configuration.",
 privTitle:"Votre lien privé de gestion",privHint:"Gardez ce lien pour vous : il permet de modifier votre boutique. Il reste aussi enregistré sur ce téléphone.",copyPriv:"Copier le lien de gestion",shopTitle:"Le lien de la boutique pour vos clients",
 err:"Une erreur est survenue, réessayez.",errs:{bad_phone:"Numéro de téléphone invalide.",bad_name:"Écrivez le nom de la boutique.",too_many_for_phone:"Ce numéro a déjà plusieurs boutiques.",busy_try_later:"Beaucoup de demandes, réessayez dans quelques minutes.",slug_taken:"Ce lien est déjà pris, choisissez-en un autre.",bad_slug:"Lien invalide.",too_many_products:"Vous avez atteint la limite de produits de votre offre.",locked:"Votre essai gratuit est terminé.",bad_token:"Lien de gestion invalide.",bad_admin_key:"Clé d'administration incorrecte."},
 pdf:"Télécharger le catalogue PDF",bColor:"Couleur du catalogue",paidBasic:"Offre Essentiel active",paidPro:"Offre Pro active",
@@ -490,7 +491,7 @@ cancel:"Annuler",del:"Supprimer le produit",delAsk:"Appuyez encore pour supprime
 bulk:"Complétez vos produits",bulkHelp:"Écrivez le nom et le prix de chaque produit.",bulkSave:"Tout enregistrer",bulkErr:"Indiquez le nom et le prix de chaque produit.",
 units:{piece:"pièce",pair:"paire",set:"lot",carton:"carton",paquet:"paquet",kg:"kg",sac:"sac",litre:"litre"},unitsPl:{piece:"pièces",pair:"paires",set:"lots",carton:"cartons",paquet:"paquets",kg:"kg",sac:"sacs",litre:"litres"},cur:"DH",
 msg:{hi:b=>"Bonjour,",new:b=>"Nouvelle commande pour la boutique "+b+" :",qty:"Quantité",total:"Total",shop:"Magasin",name:"Nom",addr:"Adresse",note:"Remarque",cur:"DH",end:"Merci"}},
-en:{dir:"ltr",trialOver:"Your free trial has ended. Pick a plan to reopen your catalogue, it is kept as it was.",lockedShop:"This catalogue is not available right now.",missing:"Catalogue not found. Check the link.",setup:"The service is being set up.",
+en:{dir:"ltr",trialOver:"Your free trial has ended. Pick a plan to reopen your catalogue, it is kept as it was.",lockedShop:"This catalogue is not available right now.",lockT:"The free trial has ended",lockSub:"Choose a plan to reopen your shop. The catalogue and your products are kept as they are; payment is done on WhatsApp.",lockShopP:"If you own this shop, choose a plan to reopen it. The catalogue and your products are kept as they are.",missing:"Catalogue not found. Check the link.",setup:"The service is being set up.",
 privTitle:"Your private dashboard link",privHint:"Keep this link to yourself: it lets you edit your shop. It also stays saved on this phone.",copyPriv:"Copy dashboard link",shopTitle:"Your shop link for customers",
 err:"Something went wrong, try again.",errs:{bad_phone:"Phone number is not valid.",bad_name:"Write the shop name.",too_many_for_phone:"This number already has several shops.",busy_try_later:"Lots of sign-ups right now, try again in a few minutes.",slug_taken:"This link is taken, pick another one.",bad_slug:"Link is not valid.",too_many_products:"You reached the product limit of your plan.",locked:"Your free trial has ended.",bad_token:"Dashboard link is not valid.",bad_admin_key:"Wrong admin key."},
 pdf:"Download catalogue as PDF",bColor:"Catalogue colour",paidBasic:"Basic plan active",paidPro:"Pro plan active",
@@ -711,7 +712,7 @@ const renderPlans=()=>{const x=t(),li=(arr,y)=>arr.map(f=>`<li class="${y?"y":"n
     <div class="pr">${PRICES[key]} <small>${esc(x.curShort)}</small></div><div class="once">${esc(x.once)}</div>
     <a class="wa" href="${esc(waUrl(OWNER_WA,x.planMsg(name)+" ("+(S.biz.name||"")+" · "+shopUrl(slugOf())+")"))}" target="_blank" rel="noopener">${WA_ICON}<span>${esc(x.contactUs)}</span></a>
     <h4>${esc(pro?x.plusBasic:x.included)}</h4><ul class="feat">${pro?li(x.fb.filter((f,i)=>i!==1),true)+li(x.fp,true):li(x.fb,true)+li(x.fbNo,false)}</ul></div>`;
-  $("plansBox").innerHTML=card("basic",x.planBasic,false)+card("pro",x.planPro,true)};
+  $("plansBox").innerHTML=card("basic",x.planBasic,false)+card("pro",x.planPro,true);if(S.locked){$("tPlans").textContent=x.lockT;$("tPlansSub").textContent=x.lockSub}};
 const showPlans=()=>{if(S.locked){setPane("plans")}else{goPane("plans",true)}renderPlans();scrollTo(0,0)};
 const planName=()=>S.plan==="pro"?t().paidPro:t().paidBasic;
 
@@ -953,7 +954,7 @@ const isAnd=/Android/i.test(navigator.userAgent);
 const waIntent=(ph,msg)=>"intent://send?phone="+ph+"&text="+encodeURIComponent(msg)+"#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url="+encodeURIComponent("https://api.whatsapp.com/send?phone="+ph+"&text="+encodeURIComponent(msg))+";end";
 const waApi=h=>{const m=/^https:\/\/wa\.me\/(\d*)\?text=(.*)$/.exec(h);return m?"https://api.whatsapp.com/send?phone="+m[1]+"&text="+m[2]:h};
 let waLeft=false;addEventListener("pagehide",()=>{waLeft=true});addEventListener("blur",()=>{waLeft=true});document.addEventListener("visibilitychange",()=>{if(document.hidden)waLeft=true});
-document.addEventListener("click",e=>{if(R.mode!=="shop"||!isMob||e.defaultPrevented)return;const a=e.target.closest&&e.target.closest('a[href^="https://wa.me/"]');if(!a||a.getAttribute("aria-disabled")==="true")return;e.preventDefault();waLeft=false;if(a.id==="sendWa")logOrder();location.href=waApi(a.href)},true);
+document.addEventListener("click",e=>{if(!(R.mode==="shop"||(R.mode==="edit"&&e.target.closest&&e.target.closest("#plansBox")))||!isMob||e.defaultPrevented)return;const a=e.target.closest&&e.target.closest('a[href^="https://wa.me/"]');if(!a||a.getAttribute("aria-disabled")==="true")return;e.preventDefault();waLeft=false;if(a.id==="sendWa")logOrder();location.href=waApi(a.href)},true);
 const showWaFb=()=>{const x=t(),ph=normPhone(S.biz.phone),msg=$("preview").textContent;$("waFbT").textContent=x.waFb("+"+ph);$("waFbTxt").value=msg;$("waFbCopy").textContent=x.waFbCopy;
   $("waFbOpen").innerHTML=WA_ICON+"<span></span>";$("waFbOpen").lastChild.textContent=x.waFbOpen;$("waFbOpen").href=isAnd?waIntent(ph,msg):"whatsapp://send?phone="+ph+"&text="+encodeURIComponent(msg);$("waFb").hidden=false};
 $("waFbCopy").addEventListener("click",()=>copy($("waFbTxt").value));
@@ -1071,7 +1072,7 @@ $("viewOwner").addEventListener("click",async e=>{const ln=e.target.closest("a.w
     toast(t().saved)}catch(er){fail(er)}loadOwner()});
 
 /* ---------- start ---------- */
-const APP_VER="20261223154648";
+const APP_VER="20261225001633";
 const verCheck=()=>{if(APP_VER==="__V__"||!(R.mode==="admin"||R.mode==="edit"))return;fetch(location.pathname+"?vc="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(tx=>{const m=tx.match(/const APP_VER="([^"]+)"/);if(!m||m[1]===APP_VER||m[1]==="__V__")return;let k="";try{k=sessionStorage.getItem("talabia.vr")||""}catch(e){}if(k===m[1])return;try{sessionStorage.setItem("talabia.vr",m[1])}catch(e){}const u=new URL(location.href);u.searchParams.set("v",m[1]);location.replace(u.toString())}).catch(()=>{})};
 const boot=async()=>{setTexts();try{verCheck()}catch(e){}
   if(!CFG.url){message("Talabia",t().setup);return}
@@ -1082,7 +1083,7 @@ const boot=async()=>{setTexts();try{verCheck()}catch(e){}
   if(R.mode==="shop"){let j;try{j=await api("get_shop",{p_slug:R.slug})}catch(e){message("Talabia",t().err);return}
     if(j.status==="missing"){message("Talabia",t().missing);return}
     fromServer(j);S.pro=!!j.pro;
-    if(j.status==="locked"){renderTop();message(S.biz.name||"Talabia",t().lockedShop);return}
+    if(j.status==="locked"){if(!S.biz.slug)S.biz.slug=R.slug;renderTop();S.locked=true;renderPlans();const x=t();$("viewMsg").innerHTML=`<h2>${esc(x.lockT)}</h2><p class="pinshop">${esc(S.biz.name||"")}</p><p>${esc(x.lockShopP)}</p><div class="lockplans">${$("plansBox").innerHTML}</div>`;show("viewMsg");document.title=(S.biz.name||"Talabia")+" · Talabia";return}
     if(S.pro&&/^#[0-9a-f]{6}$/.test(j.color||"")){const r=document.documentElement.style;r.setProperty("--brand",j.color);r.setProperty("--wa",j.color);r.setProperty("--brandDark",j.color)}
     document.title=(S.biz.name||"Talabia")+" · Talabia";renderTop();route();logVisit();return}
   if(R.mode==="edit"){let j;try{j=await api("get_edit",{p_token:ptok()})}catch(e){message("Talabia",t().err);return}
